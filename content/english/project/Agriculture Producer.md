@@ -42,6 +42,6 @@ We were chosen as he offered unique services to provide process excellence that:
 5. Proven methodology supported by deep knowledge and experience of processes and systems.
 
 ### Conclusion
-We offered a uniquely different and data-driven way of understanding business requirements and generating an ideal state for new systems. Rowan provided a process structure template using APQC's Process Classification Framework® to align processes with an industry-standard taxonomy. This provided them with a guiding structure for capturing current-state processes as well as potentially value-adding processes universally accepted as industry standards. By following this structure, they could be easily translated into system requirements that many solutions align to.
+We offered a uniquely different and data-driven way of understanding business requirements and generating an ideal state for new systems. Zen Consulting provided a process structure template using APQC's Process Classification Framework® to align processes with an industry-standard taxonomy. This provided them with a guiding structure for capturing current-state processes as well as potentially value-adding processes universally accepted as industry standards. By following this structure, they could be easily translated into system requirements that many solutions align to.
 
 If you’re wanting a trusted advisor for process excellence, with a difference, [**contact us**](https://zenconsulting.co.nz/contact/).

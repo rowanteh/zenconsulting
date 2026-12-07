@@ -31,7 +31,7 @@ Our engagement helped TDC achieve the following outcomes:
 4. Coaching and guiding Project Managers, Business Analysts, Product Owners and Project Sponsors on refinements to benefits management.
 
 
->*"Working with Zen Consulting has helped us take a significant leap forward with our benefits management approach. Rowan Teh ‘read the room’ well and provided significant uplift support across our programme, including sponsors, business analysts, product owners and project managers.  We have seen business owners and team members apply the learning immediately and we’ve made significant progress in an area we were struggling with before.”*
+>*"Working with Zen Consulting has helped us take a significant leap forward with our benefits management approach. Zen Consulting ‘read the room’ well and provided significant uplift support across our programme, including sponsors, business analysts, product owners and project managers.  We have seen business owners and team members apply the learning immediately and we’ve made significant progress in an area we were struggling with before.”*
 >**Chris Blythe (Programme Manager - Digital Services, Tasman District Council)**
 
 ### Our Difference

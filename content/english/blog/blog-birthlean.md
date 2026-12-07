@@ -16,7 +16,7 @@ categories: ["Process Excellence"]
 tags: []
 ---
 
-Beyond the horizon an opportunity exists for businesses to embrace a new normal. Companies need to focus on protecting their core business and minimising costs to deliver their products and/or services. In 2019, Gartner's CEO Survey ranked 'Productivity and Efficiency' as amongst the top most strategic business priorities for 2020 and beyond, and stating "organisations need to lean up for more efficiency and scale".
+Beyond the horizon an opportunity exists for businesses to embrace a new normal. Companies need to focus on protecting their core business and minimising costs to deliver their products and/or services.
 
 But, where do companies start? How do they know what is core or non-core in their business? And ultimately, how can they be confident that their decisions won't compromise any competitive advantage making them worse off?
 

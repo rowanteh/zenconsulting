@@ -23,10 +23,10 @@ The organisation maintains and operates both the electricity distribution and fi
 ### The Challenge
 Driving consistent service delivery to customers across different contracting branches comes with challenges. There are always opportunities for the different teams to learn from each other and apply better practices and innovations. An area of growing concern has been how ‘design estimation’ are made with customers. Design estimation is the upfront process that provides a quote to customers and determines the work to be delivered by project managers and engineers. It is a complex process that not only varies by geographical region, but also by the different types of jobs.
 
-They needed external help that could act independently and bring together its teams to facilitate sessions from a position of neutrality. Rowan Teh was engaged to drive consistency and efficiency in the design estimation process. A key challenge for Rowan was bringing together stakeholders from various geographies to standardise the design estimation process and make it Lean.
+They needed external help that could act independently and bring together its teams to facilitate sessions from a position of neutrality. Zen Consulting was engaged to drive consistency and efficiency in the design estimation process. A key challenge for Zen Consulting was bringing together stakeholders from various geographies to standardise the design estimation process and make it Lean.
 
 ### Key Outcomes
-We produced a clear roadmap for making improvements to the design estimation process based on data-driven decisions. Following Rowan's process improvement approach enabled them to:
+We produced a clear roadmap for making improvements to the design estimation process based on data-driven decisions. Following Zen Consulting's process improvement approach enabled them to:
 1. Unite stakeholders across all regional offices on a common definition for major, minor and customer tender project work as well as their current-state processes
 2. Identify measurable value-add, non-value add and waiting times and associated cost to the business
 3. Capture, prioritise and track progress of completing improvements
@@ -39,6 +39,6 @@ We were the chosen partner for the organisation, offering unique services for pr
 3. Supported working in a virtual work environment embracing the use of digital tools. We used digital tools to capture inputs from workshop participants by walking through the end-to-end current-state of the design estimation process.
 
 ### Conclusion
-We simply offered a uniquely different and data-driven way of understanding business requirements and generating an ideal-state. Rowan provided an electricity benchmarked process structure template to align the their processes with an industry standard taxonomy. This provided them with a guiding structure for capturing current-state processes as well as potentially value-adding processes universally accepted as industry standards. By following this structure, they could be easily translated into system requirements that many solutions align to.
+We simply offered a uniquely different and data-driven way of understanding business requirements and generating an ideal-state. Zen Consulting provided an electricity benchmarked process structure template to align the their processes with an industry standard taxonomy. This provided them with a guiding structure for capturing current-state processes as well as potentially value-adding processes universally accepted as industry standards. By following this structure, they could be easily translated into system requirements that many solutions align to.
 
 If you’re looking for a trusted advisor for process excellence, with a difference, [**contact us**](https://zenconsulting.co.nz/contact/).
