@@ -7,3 +7,4 @@ public
 resources
 .hugo_build.lock
 hugo_stats.json
+azure-function/local.settings.json

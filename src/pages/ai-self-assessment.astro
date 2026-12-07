@@ -92,7 +92,7 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
   const sets = [...quiz.querySelectorAll<HTMLElement>(".question")];
   let role = "exec";
   let current = 0;
-  let outcome = { band: "", percent: 0, scores: [] as { area: string; percent: number; level: string }[], answers: [] as { question: string; answer: string }[] };
+  let outcome = { band: "", percent: 0, scores: [] as { area: string; level: string }[], answers: [] as number[] };
 
   const version = (i: number) => (role === "board" && questions[i].board ? "board" : "exec");
   const setFor = (i: number) => sets.find((s) => s.dataset.question === String(i) && s.dataset.role === version(i))!;
@@ -124,10 +124,7 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
       return { area: a.name, id: a.id, percent, level: band(percent) };
     });
     const percent = percentOf(values);
-    outcome = {
-      band: band(percent), percent, scores: scores.map(({ area, percent, level }) => ({ area, percent, level })),
-      answers: questions.map((q, i) => { const v = q[version(i)]!; return { question: v.q, answer: v.a[values[i]] }; }),
-    };
+    outcome = { band: band(percent), percent, scores: scores.map(({ area, level }) => ({ area, level })), answers: values };
 
     $("r-band").textContent = outcome.band;
     $("r-text").textContent = bandText[band(percent)];
@@ -174,7 +171,7 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
   connectForm({
     form: summary,
     success: "Thank you. Your summary is on its way to your inbox.",
-    payload: () => ({ type: "assessment", role, ...data(), ...outcome }),
+    payload: () => ({ type: "assessment", role, ...data(), answers: outcome.answers }),
     email: () => {
       const d = data();
       const lines = outcome.scores.map((s) => `${s.area}: ${s.level}`).join("\n");

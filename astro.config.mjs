@@ -1,12 +1,15 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import { satteri } from "@astrojs/markdown-satteri";
+import { redirects } from "./src/data/redirects.mjs";
 
 export default defineConfig({
   site: "https://zenconsulting.co.nz",
-  // Reuse the existing Hugo static folder (images, favicon, CNAME) as Astro's public folder.
+  // Images, the domain name file and anything else served as it is.
   publicDir: "./static",
   trailingSlash: "always",
+  redirects,
   // Leave punctuation exactly as written: the case study wording is client-approved.
-  markdown: { smartypants: false },
+  markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
   build: { format: "directory" },
 });

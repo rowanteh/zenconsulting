@@ -10,6 +10,7 @@ export const links = {
   assessment: "/ai-self-assessment/",
   contact: "/contact/",
   privacy: "/privacy-policy/",
+  terms: "/terms/",
   transformation: "/services/transformation-erp/",
   bookCall: "/contact/",
   linkedinRowan: "https://www.linkedin.com/in/rowanteh/",
@@ -65,5 +66,6 @@ export const footerNav = [
   { label: "Insights", href: links.insights },
   { label: "Contact", href: links.contact },
   { label: "Privacy policy", href: links.privacy },
+  { label: "Terms of service", href: links.terms },
   { label: "LinkedIn", href: links.linkedin, external: true },
 ];

@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { structuredData } from "../lib/structuredData";
 
 interface Props {
   title?: string;
@@ -11,6 +12,8 @@ interface Props {
   noindex?: boolean;
   // Simple header and footer, for the self-assessment.
   minimal?: boolean;
+  // Extra structured data for search engines and AI assistants.
+  schema?: Record<string, unknown>[];
 }
 
 const {
@@ -19,12 +22,14 @@ const {
   image = "/images/logo.png",
   noindex = false,
   minimal = false,
+  schema = [],
 } = Astro.props;
 
 const siteName = "Zen Consulting";
 const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | Make AI pay off, safely`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
+const jsonLd = structuredData({ path: Astro.url.pathname, title, schema });
 ---
 
 <!doctype html>
@@ -45,6 +50,7 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="en_NZ" />
     <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>

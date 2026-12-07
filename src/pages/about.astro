@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageCta from "../components/PageCta.astro";
 import WorkWithYou from "../components/WorkWithYou.astro";
 import { links } from "../data/site";
+import { founder } from "../lib/structuredData";
 
 const experience = [
   { count: 20, text: "enterprise transformations, including ERP rollouts" },
@@ -18,7 +19,7 @@ const recognition = [
 ];
 ---
 
-<BaseLayout title="About" description="Zen Consulting was founded by Rowan Teh in 2009. Nearly 30 years of advising CEOs, CFOs and boards on strategy, process and technology, and now on making AI pay off safely.">
+<BaseLayout title="About" description="Zen Consulting was founded by Rowan Teh in 2009. Nearly 30 years of advising CEOs, CFOs and boards on strategy, process and technology, and now on making AI pay off safely." schema={[founder]}>
   <section class="hero">
     <img class="photo" src="/images/about/rowan-teh-whiteboard.jpg" alt="Rowan Teh working at a whiteboard" width="2400" height="1600" />
     <div class="fade" aria-hidden="true"></div>

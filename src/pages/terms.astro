@@ -1,0 +1,14 @@
+---
+// Wording: src/content/terms.md
+import LegalPage from "../components/LegalPage.astro";
+import * as terms from "../content/terms.md";
+---
+
+<LegalPage
+  title="Terms of service"
+  heading="Our Terms And Conditions"
+  eyebrow="Terms"
+  description="The terms and conditions for using the Zen Consulting website."
+  html={await terms.compiledContent()}
+  headings={terms.getHeadings()}
+/>

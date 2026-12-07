@@ -3,6 +3,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import InsightCard from "../../components/InsightCard.astro";
 import { links, services } from "../../data/site";
+import { articleSchema } from "../../lib/structuredData";
 import { articleHtml, getInsights, longDate, readingTime, type Insight } from "../../lib/content";
 
 export async function getStaticPaths() {
@@ -16,7 +17,7 @@ const { title, category, date, image, summary, serviceTitle } = article.data;
 const service = services.find((s) => s.name === article.data.service)!;
 ---
 
-<BaseLayout title={title} description={summary} image={image}>
+<BaseLayout title={title} description={summary} image={image} schema={[articleSchema({ title, summary, date, image, path: Astro.url.pathname })]}>
   <article>
     <header class="hero">
       <div class="hero-inner">

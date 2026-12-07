@@ -6,6 +6,7 @@ import ClientQuote from "../../components/ClientQuote.astro";
 import PageCta from "../../components/PageCta.astro";
 import ServiceMethodDiagram from "../../components/ServiceMethodDiagram.astro";
 import { links } from "../../data/site";
+import { serviceSchema } from "../../lib/structuredData";
 import { servicePages, type ServicePage } from "../../data/servicePages";
 
 export function getStaticPaths() {
@@ -24,7 +25,7 @@ const reportRows = [
 ];
 ---
 
-<BaseLayout title={page.name} description={page.description}>
+<BaseLayout title={page.name} description={page.description} schema={[serviceSchema({ name: page.name, description: page.description, path: Astro.url.pathname })]}>
   <section class="hero" data-reveal>
     <div class="wrap hero-inner">
       <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <a href="/#services">Services</a> / <span aria-current="page">{page.name}</span></nav>
