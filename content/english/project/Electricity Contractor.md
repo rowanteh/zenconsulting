@@ -18,7 +18,7 @@ status : "Completed"
 draft: false
 ---
 
-The organisation maintains and operates both the electricity distribution and fibre networks in the North Island, New Zealand. Its contracting business provides construction and maintenance services to some of NZ’s largest electricity networks and prides itself as continually redefining service delivery to driver performance to help communities thrive.
+The organisation maintains and operates both the electricity distribution and fibre networks in the North Island, New Zealand. Its contracting business provides construction and maintenance services to some of NZ’s largest electricity networks and prides itself as continually redefining service delivery  to help communities thrive.
 
 ### The Challenge
 Driving consistent service delivery to customers across different contracting branches comes with challenges. There are always opportunities for the different teams to learn from each other and apply better practices and innovations. An area of growing concern has been how ‘design estimation’ are made with customers. Design estimation is the upfront process that provides a quote to customers and determines the work to be delivered by project managers and engineers. It is a complex process that not only varies by geographical region, but also by the different types of jobs.
@@ -39,6 +39,6 @@ We were the chosen partner for the organisation, offering unique services for pr
 3. Supported working in a virtual work environment embracing the use of digital tools. We used digital tools to capture inputs from workshop participants by walking through the end-to-end current-state of the design estimation process.
 
 ### Conclusion
-We simply offered a uniquely different and data-driven way of understanding business requirements and generating an ideal-state. Rowan provided an electricity benchmarked process structure template to align the their processes with an industry standard taxonomy. This provided them with a guiding structure for capturing current-state processes as well as potentially value-adding processes universally accepted as industry standards. By following this structure, they could be easily translated into system requirements that many solutions align to.
+We simply offered a uniquely different and data-driven way of understanding business requirements and generating an ideal-state. Rowan provided an electricity benchmarked process structure template to align their processes with an industry standard taxonomy. This provided them with a guiding structure for capturing current-state processes as well as potentially value-adding processes universally accepted as industry standards. By following this structure, they could be easily translated into system requirements that many solutions align to.
 
 If you’re looking for a trusted advisor for process excellence, with a difference, [**contact us**](https://zenconsulting.co.nz/contact/).

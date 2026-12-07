@@ -9,7 +9,7 @@ location: "New Zealand"
 status: "Completed"
 ---
 
-The organisation maintains and operates both the electricity distribution and fibre networks in the North Island, New Zealand. Its contracting business provides construction and maintenance services to some of NZ’s largest electricity networks and prides itself as continually redefining service delivery to driver performance to help communities thrive.
+The organisation maintains and operates both the electricity distribution and fibre networks in the North Island, New Zealand. Its contracting business provides construction and maintenance services to some of NZ’s largest electricity networks and prides itself as continually redefining service delivery to help communities thrive.
 
 ### The Challenge
 Driving consistent service delivery to customers across different contracting branches comes with challenges. There are always opportunities for the different teams to learn from each other and apply better practices and innovations. An area of growing concern has been how ‘design estimation’ are made with customers. Design estimation is the upfront process that provides a quote to customers and determines the work to be delivered by project managers and engineers. It is a complex process that not only varies by geographical region, but also by the different types of jobs.

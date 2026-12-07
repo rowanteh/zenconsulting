@@ -24,7 +24,7 @@ The organisation is synonymous with innovative print and imaging technology, wit
 A major challenge for their digital transformation journey was modernising its core finance and operations to optimise their supply chain. They knew they had to introduce new systems as well as re-engineer their processes to industry leading best practices. But, where to start and how to collaborate with all stakeholders to align to new systems and practices? They needed leadership and support to understand what good would look like in their business to overcome inefficiencies and governance during the digital transformation.
 
 ### Key Outcomes
-They have realised the benefits from their digital transformation focusing on value-add and removing waste. More specifically,we enabled them to achieve:
+They have realised the benefits from their digital transformation focusing on value-add and removing waste. More specifically, we enabled them to achieve:
 1. A clear understanding of their ideal-state from the digital transformation, supported by processes and systems design
 2. Project governance to continue identifying, measuring and tracking inefficiencies in processes during the digital transformation
 3. An approach that collaborated and aligned stakeholders to clearly understanding their requirements before jumping to a solution.

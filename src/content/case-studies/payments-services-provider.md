@@ -12,7 +12,7 @@ status: "Completed"
 The organisation, a payments services and solutions provider, needed to implement a global Digital Strategy/Roadmap, Target Operating Model (TOM) and derive a future-state Enterprise Architecture for key product platforms.  
 
 ### The Challenge
-1. Contined growth through acquisitions globally has placed strain on internal IT governance, support and systems
+1. Continued growth through acquisitions globally has placed strain on internal IT governance, support and systems
 2. Subsidiaries varies significantly in their maturity of IT support processes and systems
 3. Limited view of future IT investments for managing their internal IT support to promote scalability and innovation
 4. Leveraging public cloud hosting options to minimise internal infrastructure overhead

@@ -24,7 +24,6 @@ NBS (Nelson Building Society) has been providing financial services to residenti
 With increasing competition and digital disruption facing non-bank deposit takers, NBS is constantly looking for ways to drive cost down and scale for growth. NBS needed a trusted partner that could work along with their business, whilst acting independently, to strategise opportunities for efficiencies and growth.
 
 ### Key Outcomes
-Our engagement helped them achieve the following outcomes:
 Through our engagement, NBS was able to achieve the following outcomes: 
 1. Review and benchmark core banking processes to identify opportunities for improvement, enabled by technology.
 2. Understand cost to serve measures for better decision-making.
