@@ -1,0 +1,41 @@
+---
+import { footerNav } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="wrap inner">
+    <div class="about">
+      <img src="/images/logo.png" alt="Zen Consulting" width="108" height="56" class="logo" />
+      <span>Est. 2009 · Auckland, New Zealand</span>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        {footerNav.map((item) => (
+          <li>
+            {item.external ? (
+              <a href={item.href} target="_blank" rel="noopener">{item.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
+            ) : (
+              <a href={item.href}>{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="legal">Copyright © 2027 Zen Consulting Limited. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy); color: var(--lavender-pale); }
+  .inner {
+    padding-top: 56px; padding-bottom: 32px; display: flex; flex-wrap: wrap; gap: 32px;
+    justify-content: space-between; font-size: 14px;
+  }
+  .about { display: flex; flex-direction: column; gap: 12px; }
+  /* The logo file is indigo; render it white on the dark footer. */
+  .logo { height: 56px; width: auto; display: block; align-self: flex-start; filter: brightness(0) invert(1); }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 24px; max-width: 760px; }
+  nav a { color: #fff; }
+  nav a:hover { color: var(--lavender-pale); }
+  .legal { flex: 1 1 100%; border-top: 1px solid #2e3a52; padding-top: 20px; font-size: 13px; }
+</style>

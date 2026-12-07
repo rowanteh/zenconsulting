@@ -1,21 +1,15 @@
 {
-  "name": "bexer-hugo",
-  "version": "3.2.0",
-  "license": "UNLICENSED",
-  "author": "gethugothemes",
+  "name": "zenconsulting",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
   "scripts": {
-    "dev": "hugo server",
-    "build": "hugo --gc --minify --templateMetrics --templateMetricsHints --buildExpired --buildFuture --forceSyncStatic",
-    "test": "hugo server --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --buildExpired --buildFuture --watch --forceSyncStatic -e production --minify",
-    "dev:example": "cd exampleSite; hugo server --themesDir ../..",
-    "build:example": "cd exampleSite; hugo --themesDir ../.. --gc --minify --templateMetrics --templateMetricsHints --buildExpired --buildFuture --forceSyncStatic",
-    "test:example": "cd exampleSite; hugo server --themesDir ../.. --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --buildExpired --buildFuture --watch --forceSyncStatic -e production --minify",
-    "project-setup": "node ./scripts/projectSetup.js",
-    "theme-setup": "node ./scripts/themeSetup.js",
-    "format": "prettier -w ."
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
-  "devDependencies": {
-    "prettier": "^2.8.7",
-    "prettier-plugin-go-template": "0.0.13"
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "astro": "^7.4.14"
   }
 }

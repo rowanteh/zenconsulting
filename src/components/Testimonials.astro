@@ -1,0 +1,141 @@
+---
+import { testimonials } from "../data/testimonials";
+---
+
+<section id="testimonials" aria-labelledby="testimonials-title" class="testimonials">
+  <div class="wrap section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">What clients say</span>
+        <h2 id="testimonials-title" class="h2">In their words</h2>
+      </div>
+      <div class="controls">
+        <button type="button" class="tnav" data-t="pause" aria-label="Pause rotation">
+          <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+          <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="tnav" data-t="prev" aria-label="Previous testimonial">←</button>
+        <button type="button" class="tnav" data-t="next" aria-label="Next testimonial">→</button>
+      </div>
+    </div>
+
+    <div class="spotlight" aria-roledescription="carousel" aria-label="Client testimonials">
+      <div class="slides" aria-live="off">
+        {testimonials.map((t, i) => (
+          <figure class:list={["slide", { "is-active": i === 0 }]} aria-roledescription="slide" aria-label={`${i + 1} of ${testimonials.length}`}>
+            <svg aria-hidden="true" width="48" height="38" viewBox="0 0 40 32"><path d="M0 32V18C0 8 6 2 16 0l2 4C11 6 8 10 8 16h8v16zm22 0V18c0-10 6-16 16-18l2 4c-7 2-10 6-10 12h8v16z" fill="#A9AAD6"/></svg>
+            <blockquote>“{t.quote}”</blockquote>
+            <figcaption>
+              <div class="tlogo"><img src={t.logo} alt={t.logoAlt} loading="lazy" /></div>
+              <div>
+                <div class="name">{t.name}</div>
+                <div class="role">{t.role}</div>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="dots">
+        {testimonials.map((t, i) => (
+          <button type="button" class="dot" data-i={i} aria-label={`Testimonial from ${t.name}`} aria-current={i === 0 ? "true" : undefined}></button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials { background: var(--ground); }
+  .controls { display: flex; gap: 10px; }
+  .tnav {
+    width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--lavender-pale); background: #fff;
+    color: var(--indigo); font-size: 20px; cursor: pointer; font-family: inherit; display: inline-flex;
+    align-items: center; justify-content: center; transition: border-color 0.2s, transform 0.2s;
+  }
+  .tnav:hover { border-color: var(--indigo); transform: translateY(-1px); }
+  .tnav .i-play { display: none; }
+  .tnav.paused .i-play { display: block; }
+  .tnav.paused .i-pause { display: none; }
+  .spotlight {
+    background: var(--indigo); border-radius: 20px; padding: 56px 64px; min-height: 420px;
+    display: flex; flex-direction: column; gap: 28px; justify-content: space-between;
+  }
+  .slides { display: flex; flex-direction: column; gap: 48px; }
+  .slide { margin: 0; display: flex; flex-direction: column; gap: 28px; }
+  :global(.js) .slide:not(.is-active) { display: none; }
+  :global(.js) .slide.is-active { animation: tfade 0.6s ease-out; }
+  @keyframes tfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  blockquote { margin: 0; font-size: 26px; line-height: 1.5; color: #fff; font-weight: 500; max-width: 960px; }
+  figcaption { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .tlogo {
+    width: 180px; height: 72px; background: #fff; border-radius: 10px; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tlogo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .name { font-weight: 600; color: #fff; font-size: 17px; }
+  .role { font-size: 14px; color: var(--lavender-pale); }
+  .dots { display: flex; gap: 10px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 999px; border: 0; padding: 0; cursor: pointer;
+    background: rgba(255, 255, 255, 0.4); transition: width 0.3s, background-color 0.3s;
+  }
+  .dot[aria-current] { width: 32px; background: #fff; }
+  /* Controls only work with JS; without it, all quotes are listed. */
+  :global(html:not(.js)) .controls, :global(html:not(.js)) .dots { display: none; }
+
+  @media (max-width: 900px) {
+    .spotlight { padding: 40px 32px; min-height: 0; }
+    blockquote { font-size: 21px; }
+  }
+  @media (max-width: 560px) {
+    .spotlight { padding: 32px 24px; }
+    blockquote { font-size: 18px; }
+    .tlogo { width: 150px; height: 60px; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById("testimonials");
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>(".slide")];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>(".dot")];
+    const live = root.querySelector<HTMLElement>(".slides");
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-t="pause"]');
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let index = 0;
+    let timer: number | undefined;
+    let userPaused = reduce;
+    let hoverPaused = false;
+
+    const show = (i: number) => {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => s.classList.toggle("is-active", n === index));
+      dots.forEach((d, n) => (n === index ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+    };
+    const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; };
+    const start = () => {
+      stop();
+      if (!userPaused && !hoverPaused) timer = window.setInterval(() => show(index + 1), 8000);
+    };
+    const updatePauseBtn = () => {
+      pauseBtn?.classList.toggle("paused", userPaused);
+      pauseBtn?.setAttribute("aria-label", userPaused ? "Play rotation" : "Pause rotation");
+    };
+    // Announce changes only when the visitor moves the carousel themselves.
+    const userMove = (i: number) => { live?.setAttribute("aria-live", "polite"); show(i); start(); };
+
+    root.querySelector('[data-t="prev"]')?.addEventListener("click", () => userMove(index - 1));
+    root.querySelector('[data-t="next"]')?.addEventListener("click", () => userMove(index + 1));
+    dots.forEach((d, n) => d.addEventListener("click", () => userMove(n)));
+    pauseBtn?.addEventListener("click", () => { userPaused = !userPaused; updatePauseBtn(); start(); });
+
+    const spotlight = root.querySelector(".spotlight");
+    spotlight?.addEventListener("mouseenter", () => { hoverPaused = true; stop(); });
+    spotlight?.addEventListener("mouseleave", () => { hoverPaused = false; start(); });
+    spotlight?.addEventListener("focusin", () => { hoverPaused = true; stop(); });
+    spotlight?.addEventListener("focusout", () => { hoverPaused = false; start(); });
+
+    updatePauseBtn();
+    start();
+  }
+</script>
