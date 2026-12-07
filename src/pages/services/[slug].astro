@@ -1,0 +1,295 @@
+---
+// Shared template for the five AI service pages. Content: src/data/servicePages.ts
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseCard from "../../components/CaseCard.astro";
+import ClientQuote from "../../components/ClientQuote.astro";
+import PageCta from "../../components/PageCta.astro";
+import ServiceMethodDiagram from "../../components/ServiceMethodDiagram.astro";
+import { links } from "../../data/site";
+import { servicePages, type ServicePage } from "../../data/servicePages";
+
+export function getStaticPaths() {
+  return servicePages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+interface Props { page: ServicePage }
+const { page } = Astro.props;
+const { panel, why } = page;
+const faqs = page.faqs.filter((f) => f.a);
+
+const reportRows = [
+  { label: "Customer service assistant", status: "Low risk", tone: "ok" },
+  { label: "Invoice data extraction", status: "Review due", tone: "warn" },
+  { label: "Unapproved tools in use", status: "Action needed", tone: "alert" },
+];
+---
+
+<BaseLayout title={page.name} description={page.description}>
+  <section class="hero" data-reveal>
+    <div class="wrap hero-inner">
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <a href="/#services">Services</a> / <span aria-current="page">{page.name}</span></nav>
+      <div class="hero-cols">
+        <div class="hero-copy">
+          <span class="eyebrow">{page.name}</span>
+          <h1>{page.headline}</h1>
+          <p class="lede">{page.lede}</p>
+          <p class="built-on">{page.builtOn}{page.builtOnLink && <Fragment>{" "}<a href={page.builtOnLink.href}>{page.builtOnLink.label}</a></Fragment>}</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href={links.bookCall}>{page.heroCta}</a>
+            <a class="btn btn-outline-navy" href={links.assessment}>Check your readiness</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          {panel.kind !== "report" && <span class="eyebrow panel-label">{panel.label}</span>}
+
+          {panel.kind === "diagram" && <ServiceMethodDiagram method={panel.method} />}
+
+          {panel.kind === "checklist" && (
+            <ul class="card panel-card checklist">
+              {panel.items.map((item, i) => (
+                <li class="si" style={`animation-delay:${(i + 1) * 0.3}s`}>
+                  <span class="tick" aria-hidden="true">✓</span>
+                  <div><strong>{item.title}</strong><div class="small">{item.text}</div></div>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {panel.kind === "report" && (
+            <div class="card panel-card">
+              <div class="report-row report-head"><strong>Board AI report · Q3</strong><span class="tiny">Example</span></div>
+              {reportRows.map((row, i) => (
+                <div class="report-row si" style={`animation-delay:${(i + 1) * 0.3}s`}>
+                  <span>{row.label}</span><span class:list={["pill", row.tone]}>{row.status}</span>
+                </div>
+              ))}
+              <div class="report-nums si" style="animation-delay:1.2s">
+                <div><b>7</b><span class="tiny">AI uses registered</span></div>
+                <div><b>1</b><span class="tiny">decision for the board</span></div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {why && (
+    <section aria-labelledby="why-title" class="bg-white rule-y">
+      <div class="wrap why">
+        <div class="why-copy">
+          <span class="eyebrow">Why it matters</span>
+          <h2 id="why-title">{why.title}</h2>
+          <p>{why.text}</p>
+        </div>
+        {why.stat && (
+          <div class="stat">
+            <div class="stat-num">
+              <span data-count={why.stat.value} data-suffix="%">{why.stat.value}%</span>
+              {why.stat.versus !== undefined && (
+                <Fragment> <span class="vs">vs</span> <span class="navy" data-count={why.stat.versus} data-suffix="%">{why.stat.versus}%</span></Fragment>
+              )}
+            </div>
+            <p>{why.stat.text}</p>
+            <a href={why.stat.href} target="_blank" rel="noopener">{why.stat.source}<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="points-title" class:list={[{ "rule-t": !why }]}>
+    <div class="wrap section">
+      <div class="head">
+        <span class="eyebrow">{page.points.eyebrow}</span>
+        <h2 id="points-title" class="h2">{page.points.title}</h2>
+        {page.points.text && <p class="head-text">{page.points.text}</p>}
+      </div>
+      <div class="points">
+        {page.points.items.map((item) => (
+          <div class="card lift point"><strong>{item.title}</strong><p>{item.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="deliver-title" class="bg-tint">
+    <div class="wrap section">
+      <div class="head">
+        <span class="eyebrow">What we deliver</span>
+        <h2 id="deliver-title" class="h2">{page.deliver.title}</h2>
+      </div>
+      <div class="grid deliver">
+        {page.deliver.items.map((item) => (
+          <div class="card lift"><strong class="deliver-title">{item.title}</strong><span class="card-text">{item.text}</span></div>
+        ))}
+      </div>
+      {page.deliver.note && <p class="note">{page.deliver.note}</p>}
+    </div>
+  </section>
+
+  <section aria-labelledby="steps-title">
+    <div class="wrap section">
+      <div class="head">
+        <span class="eyebrow">How we work</span>
+        <h2 id="steps-title" class="h2">{page.steps.title}</h2>
+      </div>
+      <ol class="steps">
+        {page.steps.items.map((item, i) => (
+          <li><span class="num" aria-hidden="true">{i + 1}</span><strong>{item.title}</strong><span class="card-text">{item.text}</span></li>
+        ))}
+      </ol>
+      <div class="card method" data-reveal>
+        <div class="method-art"><ServiceMethodDiagram method={page.method.id} /></div>
+        <div class="method-copy">
+          <span class="eyebrow eyebrow-sm">Our method</span>
+          <strong>{page.method.name}</strong>
+          <p>{page.method.text}</p>
+          <a class="more" href={links.approach}>See all our methods →</a>
+        </div>
+      </div>
+      {page.insight && (
+        <a class="card insight" href={page.insight.href}>
+          <span class="eyebrow eyebrow-sm">Related insight</span>
+          <strong>{page.insight.title}</strong>
+          <span class="small">{page.insight.date}</span>
+          <span class="more">Read →</span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  {page.cases && (
+    <section aria-labelledby="cases-title" class="bg-white rule-t">
+      <div class="wrap section cases">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Related experience</span>
+            <h2 id="cases-title">{page.cases.title}</h2>
+          </div>
+          <a class="more" href={links.caseStudies}>All case studies →</a>
+        </div>
+        <div class="grid">
+          {page.cases.items.map((card) => <CaseCard card={card} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.testimonial && <ClientQuote name={page.testimonial} />}
+
+  {faqs.length > 0 && (
+    <section aria-labelledby="faq-title" class="bg-white rule-t">
+      <div class="wrap faqs">
+        <h2 id="faq-title">Common questions</h2>
+        {faqs.map((f) => (
+          <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <PageCta title={page.cta} />
+</BaseLayout>
+
+<style>
+  .hero { background: linear-gradient(180deg, #fff 0%, var(--ground) 100%); }
+  .hero-inner { padding-top: 40px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 40px; }
+  .crumbs { font-size: 14px; color: var(--text-muted); }
+  .crumbs a { color: inherit; }
+  .crumbs span { color: var(--navy); }
+  .hero-cols { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .hero-copy { flex: 1 1 540px; display: flex; flex-direction: column; gap: 24px; }
+  h1 { font-size: 58px; line-height: 1.08; }
+  .lede { font-size: 20px; line-height: 1.6; color: var(--text-soft); }
+  .built-on { font-size: 14px; color: var(--text-muted); }
+  .built-on a { font-weight: 600; text-decoration: none; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .panel { flex: 1 1 400px; min-width: 0; background: var(--tint); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .panel :global(.diagram) { background: #fff; border-radius: 14px; }
+  .panel-label { color: #4a4d8c; }
+  .panel-card { padding: 24px; gap: 14px; box-shadow: 0 18px 40px rgba(23, 34, 49, 0.08); }
+  .small { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+  .tiny { font-size: 12px; color: var(--text-muted); }
+  .checklist { list-style: none; margin: 0; gap: 2px; }
+  .checklist li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; }
+  .checklist li + li { border-top: 1px solid var(--tint); }
+  .checklist strong { font-size: 15px; color: var(--navy); }
+  .tick { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--indigo); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .report-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; padding: 12px 0; border-top: 1px solid var(--tint); }
+  .report-row.report-head { padding: 0; border: 0; font-size: 16px; }
+  .report-row.report-head strong { color: var(--navy); }
+  .pill { border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .pill.ok { background: #e7f4ec; color: #1f6b3a; }
+  .pill.warn { background: #fff4e0; color: #8a5300; }
+  .pill.alert { background: #fbe9e9; color: #9b2c2c; }
+  .report-nums { display: flex; gap: 12px; padding-top: 12px; border-top: 1px solid var(--tint); }
+  .report-nums > div { flex: 1; background: var(--ground); border-radius: 8px; padding: 12px; }
+  .report-nums b { display: block; font-size: 22px; color: var(--indigo); }
+
+  .why { padding-top: 72px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .why-copy { flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px; }
+  .why h2 { font-size: 38px; line-height: 1.2; }
+  .why-copy p { font-size: 17px; line-height: 1.7; color: var(--text-soft); max-width: 760px; }
+  .stat { flex: 1 1 360px; border-top: 3px solid var(--indigo); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .stat-num { font-size: 56px; font-weight: 600; line-height: 1; color: var(--indigo); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .vs { color: var(--lavender-light); font-weight: 500; }
+  .navy { color: var(--navy); }
+  .stat a { font-size: 13px; color: var(--text-muted); }
+
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  .head-text { font-size: 17px; line-height: 1.7; color: var(--text-soft); }
+  .points { display: flex; flex-wrap: wrap; gap: 20px; }
+  .point { flex: 1 1 200px; padding: 24px; border-top: 3px solid var(--indigo); gap: 8px; }
+  .point:hover { border-top-color: var(--indigo); }
+  .point strong { font-size: 17px; color: var(--navy); }
+  .point p { font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+  .deliver > * { flex-basis: 320px; gap: 10px; }
+  .deliver-title { font-size: 21px; line-height: 1.3; color: var(--navy); }
+  .note { font-size: 14px; color: #4a4d8c; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
+  .steps li { flex: 1 1 230px; display: flex; flex-direction: column; gap: 10px; }
+  .steps strong { font-size: 18px; color: var(--navy); }
+  .num { width: 44px; height: 44px; border-radius: 50%; background: var(--indigo); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .steps li:last-child .num { background: var(--navy); }
+  .method { flex-direction: row; flex-wrap: wrap; gap: 40px; align-items: center; padding: 36px; margin-top: 16px; }
+  .method-art { flex: 0 1 440px; width: 440px; min-width: 0; }
+  .method-copy { flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .method-copy strong { font-size: 26px; line-height: 1.25; color: var(--navy); }
+  .method-copy p { font-size: 16px; line-height: 1.65; color: var(--text-soft); }
+  .insight { gap: 10px; }
+  .insight strong { font-size: 21px; color: var(--navy); }
+
+  .cases { padding-top: 80px; padding-bottom: 80px; gap: 28px; }
+  .cases h2 { font-size: 34px; line-height: 1.2; }
+  .faqs { max-width: 880px; padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 14px; }
+  .faqs h2 { font-size: 38px; margin-bottom: 12px; }
+  .faq { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--indigo); }
+  .faq[open] summary::after { content: "–"; }
+  .faq p { margin-top: 12px; font-size: 15px; line-height: 1.7; color: var(--text-soft); }
+
+  @media (max-width: 900px) {
+    .hero-inner { padding-bottom: 64px; }
+    .hero-cols { gap: 40px; }
+    h1 { font-size: 46px; }
+    .why h2, .cases h2, .faqs h2 { font-size: 30px; }
+  }
+  @media (max-width: 560px) {
+    .hero-inner { padding-top: 28px; padding-bottom: 48px; gap: 28px; }
+    .hero-copy, .panel, .why-copy, .stat, .method-copy, .method-art { flex-basis: 100%; }
+    h1 { font-size: 38px; }
+    .lede { font-size: 18px; }
+    .hero-ctas .btn { flex: 1 1 100%; }
+    .panel { padding: 20px; }
+    .method { padding: 22px; gap: 24px; }
+    .deliver > * { flex-basis: 100%; }
+    .why, .cases, .faqs { padding-top: 56px; padding-bottom: 56px; }
+    .why h2, .cases h2, .faqs h2 { font-size: 27px; }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import type { CaseCardData } from "../data/caseStudyCards";
+interface Props { card: CaseCardData; compact?: boolean }
+const { card, compact = false } = Astro.props;
+---
+
+<a class:list={["card", "case-card", { compact }]} href={card.href}>
+  <div class="duo"><img src={card.image} alt="" loading="lazy" /></div>
+  <div class="body">
+    <span class="eyebrow eyebrow-sm">{card.industry}</span>
+    <strong>{card.title}</strong>
+    {!compact && <span class="more">Read the case study →</span>}
+  </div>
+</a>
+
+<style>
+  .case-card { padding: 0; overflow: hidden; gap: 0; }
+  .case-card:not(.compact) { max-width: 380px; }
+  .body { padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  strong { font-size: 19px; color: var(--navy); line-height: 1.3; }
+  .compact .body { padding: 16px 18px; gap: 4px; }
+  .compact strong { font-size: 16px; }
+  .compact .duo { height: 150px; }
+  @media (max-width: 560px) { .case-card:not(.compact) { max-width: none; } }
+</style>

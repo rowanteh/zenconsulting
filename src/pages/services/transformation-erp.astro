@@ -1,0 +1,165 @@
+---
+// Transformation & ERP services: one page, four sections.
+// Section ids are the targets for the old /service/... redirects (stage 5), so keep them stable.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseCard from "../../components/CaseCard.astro";
+import ClientQuote from "../../components/ClientQuote.astro";
+import PageCta from "../../components/PageCta.astro";
+import { caseCards } from "../../data/caseStudyCards";
+import { links } from "../../data/site";
+
+const sections = [
+  {
+    id: "business-analysis",
+    name: "Business Analysis",
+    title: "Requirements that solve the right problem",
+    text: "A key success factor for digital transformations is having well-defined requirements based on a clear vision and measurable criteria. Too often digital transformations are technology-led, without a clear understanding of the problem to be solved. Traditional ways of defining requirements can encourage blue sky thinking, missing what truly matters in the organisation. Defining a valid set of requirements needs great facilitation skills based on knowledge of the business, best practices and solutions.",
+    services: [
+      "Implement a highly collaborative approach for stakeholders buy-in",
+      "Provide frameworks for structuring functional and non-functional requirements",
+      "Approach requirements from an end-to-end process perspective, not leaving any stones unturned",
+      "Drive requirements to address root causes, not symptoms",
+      "Align requirements to strategies for management support",
+      "Apply measures for quantifying the benefit of requirements",
+      "Ensure traceability of requirements with use cases",
+    ],
+    cases: [caseCards.agriculture, caseCards.printers],
+  },
+  {
+    id: "process-excellence",
+    name: "Process Excellence",
+    title: "Lean Six Sigma, accelerated",
+    text: "Now more than ever, organisations are focusing on raising productivity and efficiency. If this is you, we need to talk. We bring the best Black Belt Lean Six Sigma practitioners, combined with digital tools, to accelerate the optimisation of processes.",
+    services: [
+      "An accelerated approach that utilises a rightsizing of Lean Six Sigma methodology with digital tools or data analysis",
+      "Adoption of process taxonomies based on global standards using best practice and industry templates",
+      "Well-defined requirements based on areas of inefficiencies in processes",
+      "Highly collaborative workshops for working through value stream analysis with stakeholders",
+      "Alignment of improvements to the organisation culture and appetite for change",
+    ],
+    cases: [caseCards.contractor, caseCards.bank],
+  },
+  {
+    id: "project-governance",
+    name: "Project Governance",
+    title: "Protect your investment",
+    text: "Your investment in a project is an important decision. Beyond that of the financial risk, consequences on the reputation of individuals and the entire organisation may be compromised. Often the reputational risk can be substantial to someone’s career as well as an organisation’s market position. With proper governance, the risk can be reduced significantly.",
+    services: [
+      "Measured definition of outcome(s)",
+      "Concise business case criteria for success",
+      "Established governance structure",
+      "Well-defined roles and responsibilities",
+      "Agreed escalation process",
+      "Aligned stakeholder to objectives",
+    ],
+    cases: [caseCards.forest, caseCards.infrastructure],
+  },
+  {
+    id: "organisational-change",
+    name: "Organisational Change",
+    title: "Change that people adopt",
+    text: "Managing change with people requires a rightsized strategy that is based on your organisation’s culture and appetite for change. It also needs to be well-executed from creating awareness through to sustaining the change. This is easier said than done and very few people successfully execute well, resulting in unrealised value from transformational initiatives. We bring a balanced approach of applying world class methodology suited to your unique organisation culture.",
+    services: [
+      "Proven methodology that combines world class techniques with lessons learned in your organisation",
+      "Position your change well from the start using a vision alignment exercise with stakeholders",
+      "Apply a balance of qualitative and quantitative measures to track the change journey",
+      "Understand technology solutions and impacts for targeted messaging to stakeholders",
+    ],
+    cases: [caseCards.utilities],
+  },
+];
+---
+
+<BaseLayout
+  title="Transformation & ERP services"
+  description="Business analysis, process excellence, project governance and organisational change for enterprise transformations and ERP projects."
+>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <a href="/#services">Services</a> / <span aria-current="page">Transformation &amp; ERP</span></nav>
+      <div class="hero-copy">
+        <span class="eyebrow">Transformation &amp; ERP services</span>
+        <h1>Large-scale change, delivered with care.</h1>
+        <p class="lede">The foundation of our AI work: nearly 30 years helping organisations define what they need, improve how work flows, govern major projects and bring people through change, including 20+ enterprise transformations and ERP rollouts.</p>
+      </div>
+      <nav class="jumps" aria-label="On this page">
+        {sections.map((s, i) => (
+          <a class="card jump" href={`#${s.id}`}>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <strong>{s.name}</strong>
+            <span class="jump-text">{s.title}</span>
+            <span class="more">Read more ↓</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {sections.map((s, i) => (
+    <section id={s.id} aria-labelledby={`${s.id}-title`} class:list={["rule-t", { "bg-white": i % 2 === 0 }]}>
+      <div class="wrap detail">
+        <div class="main-col">
+          <span class="eyebrow">0{i + 1} · {s.name}</span>
+          <h2 id={`${s.id}-title`}>{s.title}</h2>
+          <p>{s.text}</p>
+          <h3 class="label">Value-added services</h3>
+          <ul class="ticks">
+            {s.services.map((item) => <li><span class="tick" aria-hidden="true">✓</span><span>{item}</span></li>)}
+          </ul>
+        </div>
+        <div class="side-col">
+          <h3 class="label">{s.cases.length > 1 ? "Related case studies" : "Related case study"}</h3>
+          {s.cases.map((card) => <CaseCard card={card} compact />)}
+          <a class="btn btn-primary talk" href={links.bookCall}>Talk to us about {s.name.toLowerCase()}</a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <ClientQuote name="Ross McMillan" tint />
+  <PageCta title="Planning a transformation or ERP project?" />
+</BaseLayout>
+
+<style>
+  .hero { background: linear-gradient(180deg, #fff 0%, var(--ground) 100%); }
+  .hero-inner { padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
+  .crumbs { font-size: 14px; color: var(--text-muted); }
+  .crumbs a { color: inherit; }
+  .crumbs span { color: var(--navy); }
+  .hero-copy { display: flex; flex-direction: column; gap: 20px; max-width: 820px; }
+  h1 { font-size: 56px; line-height: 1.08; }
+  .lede { font-size: 20px; line-height: 1.6; color: var(--text-soft); }
+  .jumps { display: flex; flex-wrap: wrap; gap: 20px; }
+  .jump { flex: 1 1 220px; padding: 22px; gap: 8px; }
+  .jump strong { font-size: 18px; color: var(--navy); }
+  .jump-text { font-size: 14px; color: var(--text-soft); }
+  .jump .more { margin-top: auto; }
+  .num { width: 36px; height: 36px; border-radius: 50%; background: var(--indigo); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+
+  .detail { padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 56px; }
+  .main-col { flex: 2 1 560px; display: flex; flex-direction: column; gap: 16px; }
+  .side-col { flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px; }
+  h2 { font-size: 38px; line-height: 1.15; }
+  .main-col p { font-size: 17px; line-height: 1.7; color: var(--text-soft); }
+  .label { font-size: 13px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .main-col .label { margin-top: 8px; }
+  .ticks { list-style: none; margin: 0; padding: 0; }
+  .ticks li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 15.5px; line-height: 1.55; }
+  .tick { color: var(--indigo); font-weight: 700; }
+  .talk { align-self: flex-start; }
+
+  @media (max-width: 900px) {
+    h1 { font-size: 44px; }
+    h2 { font-size: 30px; }
+    .detail { gap: 40px; padding-top: 64px; padding-bottom: 64px; }
+  }
+  @media (max-width: 560px) {
+    .hero-inner { padding-top: 28px; padding-bottom: 48px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 27px; }
+    .lede { font-size: 18px; }
+    .main-col, .side-col { flex-basis: 100%; }
+    .detail { padding-top: 48px; padding-bottom: 48px; }
+    .talk { align-self: stretch; }
+  }
+</style>
