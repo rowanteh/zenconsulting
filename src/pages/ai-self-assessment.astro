@@ -2,7 +2,7 @@
 // AI Self-Assessment: start, ten questions, results. Wording and scoring: src/data/assessment.ts
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { areas, questions } from "../data/assessment";
-import { links } from "../data/site";
+import { bookingsUrl, links } from "../data/site";
 
 
 const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
@@ -74,7 +74,7 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
           </div>
           <div class="trap" aria-hidden="true"><label>Leave this blank<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <label class="consent"><input type="checkbox" name="consent" required /><span>I agree Zen Consulting can store my results and contact me about them. <a href={links.privacy} target="_blank">Privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></span></label>
-          <div class="r-ctas"><button type="submit" class="btn btn-primary">Email my summary</button><a class="btn btn-outline-navy" href={links.bookCall}>Book a call to discuss</a></div>
+          <div class="r-ctas"><button type="submit" class="btn btn-primary">Email my summary</button><a class="btn btn-outline-navy" href={bookingsUrl || links.bookCall} target={bookingsUrl ? "_blank" : undefined} rel={bookingsUrl ? "noopener" : undefined}>Book a call to discuss{bookingsUrl && <span class="visually-hidden"> (opens in a new tab)</span>}</a></div>
           <p class="form-status" role="status"></p>
         </form>
         <button type="button" class="again" id="again">Start again</button>
