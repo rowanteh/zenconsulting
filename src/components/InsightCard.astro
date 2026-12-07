@@ -1,0 +1,26 @@
+---
+import { insightHref, readingTime, shortDate, type Insight } from "../lib/content";
+interface Props { article: Insight }
+const { article } = Astro.props;
+---
+
+<a class="card insight-card" href={insightHref(article)}>
+  <div class="duo"><img src={article.data.image} alt="" loading="lazy" /></div>
+  <div class="body">
+    <div class="meta"><span class="eyebrow">{article.data.category}</span><span class="date">{shortDate(article.data.date)} · {readingTime(article)}</span></div>
+    <h3>{article.data.title}</h3>
+    <span class="card-text">{article.data.summary}</span>
+    <span class="more">Read →</span>
+  </div>
+</a>
+
+<style>
+  .insight-card { padding: 0; overflow: hidden; gap: 0; flex: 1; min-width: 0; }
+  .duo { height: 200px; flex: none; }
+  .body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; }
+  .meta .eyebrow { font-size: 11.5px; }
+  .date { font-size: 12.5px; color: var(--text-muted); }
+  h3 { font-size: 21px; line-height: 1.3; letter-spacing: 0; }
+  .more { margin-top: auto; }
+</style>

@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Testimonials from "../components/Testimonials.astro";
 import MethodDiagram from "../components/MethodDiagram.astro";
 import { links, services } from "../data/site";
+import { slugify } from "../lib/content";
 
 const stats = [
   {
@@ -209,7 +210,7 @@ const zenCrmStory = articles[0].href;
         <ul class="industry-tiles">
           {industries.map((ind, i) => (
             <li>
-              <a class="card lift fi industry" href={links.caseStudies} style={`animation-delay:${(i + 1) / 10}s`}>
+              <a class="card lift fi industry" href={`${links.caseStudies}?industry=${slugify(ind.name)}`} style={`animation-delay:${(i + 1) / 10}s`}>
                 <span class="industry-icon">
                   <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
                     <g fill="none" stroke="#2E3092" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={ind.icon} />
