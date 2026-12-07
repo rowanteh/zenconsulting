@@ -19,7 +19,7 @@ export const links = {
 
 // Stage 5 and launch settings. While these are blank, the pages fall back to email.
 export const formEndpoint = ""; // Azure function address for the contact and self-assessment forms
-export const bookingsUrl = ""; // Microsoft Bookings page
+export const bookingsUrl = "https://bookings.cloud.microsoft/book/ZenConsultingBookings@zenconsulting.co.nz/"; // Microsoft Bookings page
 export const privacyUpdated = ""; // shown on the privacy policy, for example "1 March 2027"
 export const contactEmail = "hello@zenconsulting.co.nz";
 
