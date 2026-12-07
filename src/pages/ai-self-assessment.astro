@@ -1,0 +1,266 @@
+---
+// AI Self-Assessment: start, ten questions, results. Wording and scoring: src/data/assessment.ts
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { areas, questions } from "../data/assessment";
+import { links } from "../data/site";
+
+
+const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
+---
+
+<BaseLayout title="AI Self-Assessment" description="How AI-ready is your organisation? Ten questions, about five minutes. See your readiness band and where to focus next." minimal>
+  <div class="page">
+    <div class="inner">
+      <section class="panel" id="start" aria-labelledby="start-title">
+        <span class="eyebrow">AI Self-Assessment</span>
+        <h1 id="start-title" tabindex="-1">How AI-ready is your organisation?</h1>
+        <p class="lede">Ten questions, about five minutes. You'll see your readiness band and where to focus next straight away.</p>
+        <form id="role-form">
+          <fieldset>
+            <legend>I'm answering as</legend>
+            <div class="roles">
+              <label class="role"><input type="radio" name="role" value="exec" checked /><span class="btn">An executive or manager</span></label>
+              <label class="role"><input type="radio" name="role" value="board" /><span class="btn">A board director</span></label>
+            </div>
+          </fieldset>
+          <p class="hint">Directors get a few questions swapped for board-oversight ones.</p>
+          <button type="submit" class="btn btn-primary">Start</button>
+        </form>
+        <p class="hint">Your answers stay in your browser unless you ask us to email your summary.</p>
+        <noscript><p>The self-assessment needs JavaScript. Please <a href={links.contact}>contact us</a> instead.</p></noscript>
+      </section>
+
+      <form class="panel" id="quiz" hidden>
+        <div class="q-top"><span class="label" id="q-count"></span><span class="area" id="q-area"></span></div>
+        <div class="track" aria-hidden="true"><div class="fill" id="q-fill"></div></div>
+        {questions.map((item, i) => (
+          [["exec", item.exec], ["board", item.board]] as const).map(([role, question]) => question && (
+            <fieldset class="question" data-question={i} data-role={role} data-area={areaName(item.area)} hidden>
+              <legend><h2 tabindex="-1">{question.q}</h2></legend>
+              <div class="opts">
+                {question.a.map((label, v) => <label class="opt"><input type="radio" name={`q${i}-${role}`} value={v} /><span>{label}</span></label>)}
+              </div>
+            </fieldset>
+          ))
+        )}
+        <p class="error" id="q-error" role="alert"></p>
+        <div class="q-nav"><button type="button" class="btn btn-quiet" id="q-back">Back</button><button type="submit" class="btn btn-primary" id="q-next">Next</button></div>
+      </form>
+
+      <section class="panel results" id="results" aria-labelledby="results-title" hidden>
+        <h1 id="results-title" class="results-title" tabindex="-1">Your results</h1>
+        <div class="band-row">
+          <div class="band"><span>Readiness band</span><strong id="r-band"></strong></div>
+          <p id="r-text"></p>
+        </div>
+        <ul class="scores">
+          {areas.map((a) => (
+            <li data-area={a.id}><span class="s-name">{a.name}</span><span class="s-track" aria-hidden="true"><span class="s-bar"></span></span><span class="s-level"></span></li>
+          ))}
+        </ul>
+        {areas.map((a) => (
+          <div class="focus" data-focus={a.id} hidden>
+            <div><h2>Where to focus next: {a.service}</h2><p><span class="why">Your lowest area.</span> {a.focus}</p></div>
+            <a class="btn btn-outline" href={a.href}>Explore {a.service}</a>
+          </div>
+        ))}
+        <form class="form" id="summary-form" aria-labelledby="summary-title">
+          <h2 id="summary-title">Get your detailed summary by email</h2>
+          <p class="form-intro">Includes your scores by area and suggested first steps.</p>
+          <div class="form-row">
+            <label class="field">Name<input type="text" name="name" autocomplete="name" required /></label>
+            <label class="field">Work email<input type="email" name="email" autocomplete="email" required /></label>
+            <label class="field">Organisation<input type="text" name="organisation" autocomplete="organization" /></label>
+          </div>
+          <div class="trap" aria-hidden="true"><label>Leave this blank<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="consent"><input type="checkbox" name="consent" required /><span>I agree Zen Consulting can store my results and contact me about them. <a href={links.privacy} target="_blank">Privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a></span></label>
+          <div class="r-ctas"><button type="submit" class="btn btn-primary">Email my summary</button><a class="btn btn-outline-navy" href={links.bookCall}>Book a call to discuss</a></div>
+          <p class="form-status" role="status"></p>
+        </form>
+        <button type="button" class="again" id="again">Start again</button>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { areas, band, bandText, questions } from "../data/assessment";
+  import { connectForm } from "../scripts/forms";
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const start = $("start"), quiz = $<HTMLFormElement>("quiz"), results = $("results");
+  const sets = [...quiz.querySelectorAll<HTMLElement>(".question")];
+  let role = "exec";
+  let current = 0;
+  let outcome = { band: "", percent: 0, scores: [] as { area: string; percent: number; level: string }[], answers: [] as { question: string; answer: string }[] };
+
+  const version = (i: number) => (role === "board" && questions[i].board ? "board" : "exec");
+  const setFor = (i: number) => sets.find((s) => s.dataset.question === String(i) && s.dataset.role === version(i))!;
+  const chosen = (i: number) => setFor(i).querySelector<HTMLInputElement>("input:checked");
+
+  function show(panel: HTMLElement, heading: HTMLElement) {
+    [start, quiz, results].forEach((p) => (p.hidden = p !== panel));
+    scrollTo(0, 0);
+    heading.focus({ preventScroll: true });
+  }
+
+  function ask(i: number) {
+    current = i;
+    const set = setFor(i);
+    sets.forEach((s) => (s.hidden = s !== set));
+    $("q-count").textContent = `Question ${i + 1} of ${questions.length}`;
+    $("q-area").textContent = `Area: ${set.dataset.area}`;
+    $("q-fill").style.width = `${((i + 1) / questions.length) * 100}%`;
+    $("q-next").textContent = i === questions.length - 1 ? "See my results" : "Next";
+    $("q-error").textContent = "";
+    show(quiz, set.querySelector("h2")!);
+  }
+
+  function finish() {
+    const values = questions.map((_, i) => Number(chosen(i)!.value));
+    const percentOf = (list: number[]) => Math.round((list.reduce((a, b) => a + b, 0) / (list.length * 3)) * 100);
+    const scores = areas.map((a) => {
+      const percent = percentOf(values.filter((_, i) => questions[i].area === a.id));
+      return { area: a.name, id: a.id, percent, level: band(percent) };
+    });
+    const percent = percentOf(values);
+    outcome = {
+      band: band(percent), percent, scores: scores.map(({ area, percent, level }) => ({ area, percent, level })),
+      answers: questions.map((q, i) => { const v = q[version(i)]!; return { question: v.q, answer: v.a[values[i]] }; }),
+    };
+
+    $("r-band").textContent = outcome.band;
+    $("r-text").textContent = bandText[band(percent)];
+    scores.forEach((s) => {
+      const row = results.querySelector<HTMLElement>(`[data-area="${s.id}"]`)!;
+      row.dataset.level = s.level;
+      row.querySelector<HTMLElement>(".s-bar")!.style.width = `${Math.max(4, s.percent)}%`;
+      row.querySelector(".s-level")!.textContent = s.level;
+    });
+    const lowest = scores.reduce((a, b) => (b.percent < a.percent ? b : a));
+    const tied = scores.filter((s) => s.percent === lowest.percent).length > 1;
+    results.querySelectorAll<HTMLElement>(".focus").forEach((f) => {
+      f.hidden = f.dataset.focus !== lowest.id;
+      f.querySelector(".why")!.textContent = tied ? "A good place to start." : "Your lowest area.";
+    });
+    show(results, $("results-title"));
+  }
+
+  $<HTMLFormElement>("role-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    role = String(new FormData(e.currentTarget as HTMLFormElement).get("role"));
+    ask(0);
+  });
+  quiz.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!chosen(current)) {
+      $("q-error").textContent = "Please choose an answer.";
+      return;
+    }
+    if (current < questions.length - 1) ask(current + 1);
+    else finish();
+  });
+  quiz.addEventListener("change", () => ($("q-error").textContent = ""));
+  $("q-back").addEventListener("click", () => (current ? ask(current - 1) : show(start, $("start-title"))));
+  $("again").addEventListener("click", () => {
+    quiz.reset();
+    summary.reset();
+    summary.querySelector(".form-status")!.textContent = "";
+    show(start, $("start-title"));
+  });
+
+  const summary = $<HTMLFormElement>("summary-form");
+  const data = () => Object.fromEntries(new FormData(summary)) as Record<string, string>;
+  connectForm({
+    form: summary,
+    success: "Thank you. Your summary is on its way to your inbox.",
+    payload: () => ({ type: "assessment", role, ...data(), ...outcome }),
+    email: () => {
+      const d = data();
+      const lines = outcome.scores.map((s) => `${s.area}: ${s.level}`).join("\n");
+      return { subject: "AI Self-Assessment summary", body: `Please send me my detailed summary.\n\nReadiness band: ${outcome.band}\n${lines}\n\n${d.name}\n${d.organisation}\n${d.email}` };
+    },
+  });
+</script>
+
+<style>
+  .page { background: linear-gradient(180deg, var(--tint) 0%, var(--ground) 420px); }
+  .inner { max-width: 944px; margin: 0 auto; padding: 56px var(--gutter) 96px; min-height: calc(100vh - 160px); }
+  .panel { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 40px; box-shadow: 0 10px 30px rgba(23, 34, 49, 0.05); display: flex; flex-direction: column; gap: 22px; }
+  .panel[hidden], .question[hidden], .focus[hidden] { display: none; }
+  h1 { font-size: 48px; line-height: 1.1; }
+  h1:focus, .question h2:focus { outline: none; }
+  .lede { font-size: 18px; line-height: 1.6; color: var(--text-soft); }
+  .hint { font-size: 14px; color: var(--text-muted); }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  #role-form { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  :global(html:not(.js)) #role-form { display: none; }
+  #role-form legend { font-weight: 600; color: var(--navy); margin-bottom: 12px; padding: 0; }
+  .roles { display: flex; flex-wrap: wrap; gap: 12px; }
+  .role { position: relative; cursor: pointer; }
+  .role input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+  .role .btn { background: #fff; color: var(--navy); border-color: var(--lavender-pale); }
+  .role input:checked + .btn { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+  .role input:focus-visible + .btn { outline: 3px solid var(--lavender); outline-offset: 3px; }
+
+  .q-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .area { font-size: 13px; font-weight: 600; color: var(--indigo); background: var(--tint); border-radius: 999px; padding: 5px 12px; }
+  .track { height: 8px; background: var(--tint); border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; background: var(--indigo); border-radius: 999px; transition: width 0.4s ease; }
+  .question legend { padding: 0; margin-bottom: 22px; }
+  .question h2 { font-size: 28px; line-height: 1.3; }
+  .opts { display: flex; flex-direction: column; gap: 12px; }
+  .opt { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 12px 20px; border: 1.5px solid var(--border); border-radius: 12px; cursor: pointer; line-height: 1.4; transition: border-color 0.2s, background 0.2s; }
+  .opt:hover { border-color: var(--lavender); }
+  .opt:has(input:checked) { border-color: var(--indigo); background: var(--tint); color: var(--navy); font-weight: 600; }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--lavender); outline-offset: 2px; }
+  .opt input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--indigo); outline: none; }
+  .error { color: #9b2c2c; font-size: 14px; font-weight: 600; }
+  .error:empty { display: none; }
+  .q-nav { display: flex; justify-content: space-between; gap: 12px; }
+  .btn-quiet { background: #fff; color: var(--navy); border-color: var(--lavender-pale); }
+
+  .results { gap: 28px; }
+  .results-title { font-size: 32px; }
+  .band-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
+  .band { background: var(--indigo); color: #fff; border-radius: 16px; padding: 20px 32px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+  .band span { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lavender-pale); }
+  .band strong { font-size: 36px; font-weight: 600; line-height: 1.2; }
+  .band-row p { flex: 1 1 340px; font-size: 17px; line-height: 1.6; color: var(--text-soft); }
+  .scores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .scores li { display: flex; align-items: center; gap: 14px; }
+  .s-name { flex: 0 0 190px; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .s-track { flex: 1; height: 12px; background: var(--tint); border-radius: 999px; overflow: hidden; }
+  .s-bar { display: block; height: 100%; border-radius: 999px; background: var(--indigo); transform-origin: left; animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .s-level { flex: 0 0 84px; font-size: 13px; font-weight: 600; color: var(--indigo); }
+  .scores li[data-level="Exploring"] .s-bar { background: var(--lavender); }
+  .scores li[data-level="Exploring"] .s-level { color: #5b5d9e; }
+  .scores li[data-level="Scaling"] .s-bar { background: var(--navy); }
+  .scores li[data-level="Scaling"] .s-level { color: var(--navy); }
+  .focus { background: var(--tint); border-radius: 14px; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .focus > div { flex: 1 1 340px; }
+  .focus h2 { font-size: 17px; letter-spacing: 0; }
+  .focus p { margin-top: 6px; font-size: 15px; color: var(--text-soft); }
+  .form { border-top: 1px solid var(--border); padding-top: 28px; position: relative; overflow: hidden; }
+  .form h2 { font-size: 22px; }
+  .form-intro { font-size: 15px; color: var(--text-soft); }
+  .r-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .again { align-self: flex-start; background: none; border: 0; padding: 8px 0; font: 600 14px var(--font); color: var(--indigo); text-decoration: underline; cursor: pointer; }
+
+  @media (max-width: 560px) {
+    .inner { padding-top: 24px; padding-bottom: 56px; }
+    .panel { padding: 24px 20px; }
+    h1 { font-size: 34px; }
+    .results-title { font-size: 28px; }
+    .question h2 { font-size: 22px; }
+    .roles, .role, .role .btn, #role-form > .btn { width: 100%; }
+    .band { width: 100%; }
+    .scores li { flex-wrap: wrap; gap: 6px 12px; }
+    .s-name { flex: 1 1 auto; }
+    .s-level { flex: none; }
+    .s-track { order: 3; flex: 1 1 100%; }
+    .form-row > .field, .r-ctas .btn, .focus .btn { flex-basis: 100%; }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+// Wording: src/content/privacy-policy.md
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { links, privacyUpdated } from "../data/site";
+import * as policy from "../content/privacy-policy.md";
+
+const html = (await policy.compiledContent())
+  .replace(/<(\/?)h([345])/g, (_: string, slash: string, n: string) => `<${slash}h${Number(n) - 1}`)
+  .replaceAll('href="https://zenconsulting.co.nz/contact/"', `href="${links.contact}"`);
+const headings = policy.getHeadings().filter((h: { depth: number }) => h.depth <= 4);
+---
+
+<BaseLayout title="Privacy policy" description="How Zen Consulting collects, holds, uses and protects your personal information.">
+  <section class="page-hero">
+    <div class="wrap hero-inner">
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <span aria-current="page">Privacy policy</span></nav>
+      <span class="eyebrow">Privacy</span>
+      <h1>Our Privacy Policy</h1>
+      {privacyUpdated && <p class="updated">Last updated: {privacyUpdated}</p>}
+    </div>
+  </section>
+  <div class="wrap cols">
+    <nav class="card toc" aria-labelledby="toc-title">
+      <h2 id="toc-title" class="eyebrow">On this page</h2>
+      {headings.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+    </nav>
+    <div class="prose" set:html={html} />
+  </div>
+</BaseLayout>
+
+<style>
+  .hero-inner { padding-top: 40px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: 52px; line-height: 1.1; }
+  .updated { font-size: 14px; color: var(--text-muted); }
+  .cols { padding-top: 16px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .toc { flex: 0 1 280px; padding: 24px; gap: 10px; background: var(--ground); }
+  .toc .eyebrow { font-size: 11.5px; letter-spacing: 0.12em; }
+  .toc a { font-size: 14px; line-height: 1.4; text-decoration: none; padding: 2px 0; }
+  .toc a:hover { text-decoration: underline; }
+  .prose { flex: 1 1 560px; min-width: 0; max-width: 760px; line-height: 1.75; }
+  .prose :global(h2) { font-size: 24px; margin: 36px 0 8px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h3) { font-size: 18px; margin: 28px 0 6px; }
+  .prose :global(h4) { font-size: 16px; margin: 20px 0 4px; letter-spacing: 0; }
+  .prose :global(p + p) { margin-top: 12px; }
+  .prose :global(ul) { padding-left: 22px; margin: 8px 0; }
+  @media (max-width: 900px) { .toc, .prose { flex: 1 1 100%; } .cols { gap: 32px; } }
+  @media (max-width: 560px) { .hero-inner { padding-top: 28px; } h1 { font-size: 36px; } .cols { padding-bottom: 56px; } }
+</style>

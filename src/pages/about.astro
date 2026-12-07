@@ -1,0 +1,118 @@
+---
+// About is kept general on purpose: no past employers, client industries or company names.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageCta from "../components/PageCta.astro";
+import WorkWithYou from "../components/WorkWithYou.astro";
+import { links } from "../data/site";
+
+const experience = [
+  { count: 20, text: "enterprise transformations, including ERP rollouts" },
+  { count: 30, text: "Lean Six Sigma process optimisation projects" },
+  { word: "Boards", text: "Strategies and business cases for boards across industries" },
+  { word: "Director", text: "level roles at global management and technology consulting firms" },
+];
+const recognition = [
+  { title: "Patent co-inventor", text: "Co-inventor of a patented organisational realignment approach, developed on a major international transformation." },
+  { title: "International speaker", text: "Global change management, Six Sigma and operational excellence conferences, including in Orlando, Boston and Chicago." },
+  { title: "Global Six Sigma Award nominee", text: "Nominated for best achievement in integrating Lean and Six Sigma at the Global Six Sigma Awards." },
+];
+---
+
+<BaseLayout title="About" description="Zen Consulting was founded by Rowan Teh in 2009. Nearly 30 years of advising CEOs, CFOs and boards on strategy, process and technology, and now on making AI pay off safely.">
+  <section class="hero">
+    <img class="photo" src="/images/about/rowan-teh-whiteboard.jpg" alt="Rowan Teh working at a whiteboard" width="2400" height="1600" />
+    <div class="fade" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">About Zen Consulting</span>
+        <h1>Helping you drive value from change, calmly.</h1>
+        <p class="lede">Rowan Teh founded Zen Consulting in 2009. With nearly 30 years across New Zealand, Australia, the USA and the Middle East, he advises CEOs, CFOs and boards on strategy, process and technology, and now on making AI pay off safely.</p>
+        <p class="lede point">His point of difference is Lean + AI: fix the process before you automate it.</p>
+        <ul class="chips">
+          <li>Anthropic Claude certified</li><li>Lean Six Sigma Black Belt</li><li>PMP</li><li>ICAgile</li><li>ISO 9001 Internal Auditor</li>
+        </ul>
+        <a class="more" href={links.linkedinRowan} target="_blank" rel="noopener">Connect on LinkedIn →<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy" aria-labelledby="exp-title">
+    <div class="wrap exp">
+      <h2 id="exp-title">Experience you can rely on</h2>
+      <div class="exp-grid">
+        {experience.map((e) => (
+          <div>
+            {e.count ? <div class="big" data-count={e.count} data-suffix="+">{e.count}+</div> : <div class="big">{e.word}</div>}
+            <p>{e.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rec-title">
+    <div class="wrap section">
+      <div class="head"><span class="eyebrow">Recognition</span><h2 id="rec-title" class="h2">Experience recognised by peers</h2></div>
+      <div class="grid">
+        {recognition.map((r) => <div class="card lift rec"><h3>{r.title}</h3><p class="card-text">{r.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <WorkWithYou />
+
+  <section aria-labelledby="net-title">
+    <div class="wrap section network">
+      <span class="eyebrow">Our network</span>
+      <h2 id="net-title">Specialists when you need them</h2>
+      <p>A trusted network of specialists in governance, business analysis, process and change, people Rowan has worked with first-hand.</p>
+    </div>
+  </section>
+
+  <PageCta title="Let's talk" text="A 30-minute conversation, no obligation." />
+</BaseLayout>
+
+<style>
+  .hero { position: relative; min-height: 740px; display: flex; align-items: center; background: #f4f5f7; overflow: hidden; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right top; }
+  .fade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(251, 250, 246, 0.96) 0%, rgba(251, 250, 246, 0.88) 38%, rgba(251, 250, 246, 0) 62%); }
+  .hero-inner { position: relative; width: 100%; padding-top: 88px; padding-bottom: 88px; }
+  .hero-copy { max-width: 600px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  h1 { font-size: 56px; line-height: 1.08; }
+  .lede { font-size: 19px; line-height: 1.65; color: var(--text-soft); }
+  .point { color: var(--navy); font-weight: 500; border-left: 3px solid var(--indigo); padding-left: 16px; }
+
+  .exp { padding-top: 80px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 36px; }
+  .exp h2 { font-size: 40px; line-height: 1.2; color: #fff; }
+  .exp-grid { display: flex; flex-wrap: wrap; gap: 24px; }
+  .exp-grid > div { flex: 1 1 240px; border-top: 2px solid var(--lavender); padding-top: 18px; }
+  .big { font-size: 52px; font-weight: 600; line-height: 1; color: #fff; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .exp p { margin-top: 10px; font-size: 15px; color: var(--lavender-pale); }
+
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  .grid > * { flex-basis: 300px; }
+  .rec, .rec:hover { border-top: 3px solid var(--indigo); }
+  .rec h3 { font-size: 20px; line-height: 1.3; }
+  .network { gap: 12px; }
+  .network h2 { font-size: 38px; line-height: 1.2; }
+  .network p { font-size: 17px; line-height: 1.7; color: var(--text-soft); max-width: 720px; }
+
+  @media (max-width: 1024px) {
+    /* Photo above the words, so neither covers the other. */
+    .hero { flex-direction: column; align-items: stretch; min-height: 0; background: var(--ground); }
+    .photo { position: static; height: auto; aspect-ratio: 4 / 3; object-position: 88% top; max-height: 520px; }
+    .fade { display: none; }
+    .hero-inner { padding-top: 48px; padding-bottom: 64px; }
+    .hero-copy { max-width: 720px; }
+    h1 { font-size: 44px; }
+  }
+  @media (max-width: 560px) {
+    .hero-inner { padding-top: 32px; padding-bottom: 48px; }
+    h1 { font-size: 36px; }
+    .lede { font-size: 18px; }
+    .exp { padding-top: 56px; padding-bottom: 56px; }
+    .exp-grid > div { flex-basis: 100%; }
+    .exp h2, .network h2 { font-size: 30px; }
+    .big { font-size: 44px; }
+  }
+</style>

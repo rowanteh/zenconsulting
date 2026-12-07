@@ -11,10 +11,16 @@ export const links = {
   contact: "/contact/",
   privacy: "/privacy-policy/",
   transformation: "/services/transformation-erp/",
-  // Replace with the Microsoft Bookings page in stage 5.
   bookCall: "/contact/",
+  linkedinRowan: "https://www.linkedin.com/in/rowanteh/",
   linkedin: "https://www.linkedin.com/company/596895",
 };
+
+// Stage 5 and launch settings. While these are blank, the pages fall back to email.
+export const formEndpoint = ""; // Azure function address for the contact and self-assessment forms
+export const bookingsUrl = ""; // Microsoft Bookings page
+export const privacyUpdated = ""; // shown on the privacy policy, for example "1 March 2027"
+export const contactEmail = "hello@zenconsulting.co.nz";
 
 export const services = [
   {

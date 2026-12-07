@@ -25,7 +25,7 @@ We were engaged to generate a significant number of detailed requirements that a
 7. Create a current-state blueprint as input to the solution design.
 
 ### Our Difference
-We were chosen as he offered unique services to provide process excellence that:
+We were chosen as they offered unique services to provide process excellence that:
 1. Adopted industry-standard processes and taxonomy useful in the selection of new systems
 2. Automated the capturing and value stream analysis of processes saving time and cost
 3. Surfaced key areas of inefficiencies to generate improvements based on process data

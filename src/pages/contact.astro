@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { bookingsUrl, contactEmail, links, services } from "../data/site";
+
+const booking = bookingsUrl
+  ? { text: "Pick a time that suits you. You’ll get a Teams invite straight away.", label: "See available times", href: bookingsUrl }
+  : { text: "Email us a couple of times that suit you and we’ll send a Teams invite.", label: "Email us to book", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Book a 30-minute call")}` };
+const details = [
+  { label: "Email", value: contactEmail, href: `mailto:${contactEmail}`, icon: `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>` },
+  { label: "Mobile", value: "+64 21 880 920", href: "tel:+6421880920", icon: `<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>` },
+  { label: "Based in", value: "New Zealand · working nationwide", icon: `<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>` },
+  { label: "LinkedIn", value: "Zen Consulting", href: links.linkedin, icon: `<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>` },
+];
+const topics = ["Not sure yet", ...services.map((s) => s.name), "Transformation & ERP"];
+---
+
+<BaseLayout title="Contact" description="Book a 30-minute conversation with Zen Consulting, or send a message and we’ll reply within one working day.">
+  <section class="page-hero">
+    <div class="wrap hero-inner">
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <span aria-current="page">Contact</span></nav>
+      <span class="eyebrow">Contact</span>
+      <h1>Let’s talk</h1>
+      <p class="lede">Book a 30-minute conversation, or send a message and we’ll reply within one working day. No obligation.</p>
+    </div>
+  </section>
+
+  <div class="wrap cols">
+    <div class="side">
+      <section class="book" aria-labelledby="book-title">
+        <span class="icon white"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E3092" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /><path d="M9 15l2 2 4-4" /></svg></span>
+        <h2 id="book-title">Book a 30-minute call</h2>
+        <p>{booking.text}</p>
+        <a class="btn btn-white" href={booking.href}>{booking.label}</a>
+        {bookingsUrl && <span class="powered">Powered by Microsoft Bookings</span>}
+      </section>
+      <ul class="details">
+        {details.map((d) => {
+          const Tag = d.href ? "a" : "div";
+          return (
+            <li>
+              <Tag class="detail" href={d.href}>
+                <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E3092" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={d.icon} /></span>
+                <span class="detail-text"><span class="label">{d.label}</span><span class="value">{d.value}</span></span>
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <form class="card form" id="contact-form" aria-labelledby="form-title">
+      <h2 id="form-title">Send a message</h2>
+      <div class="form-row">
+        <label class="field">Name<input type="text" name="name" autocomplete="name" required /></label>
+        <label class="field">Work email<input type="email" name="email" autocomplete="email" required /></label>
+      </div>
+      <div class="form-row">
+        <label class="field">Organisation<input type="text" name="organisation" autocomplete="organization" /></label>
+        <label class="field">What can we help with?<select name="topic">{topics.map((t) => <option>{t}</option>)}</select></label>
+      </div>
+      <label class="field">Message<textarea name="message" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>Leave this blank<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <label class="consent"><input type="checkbox" name="consent" required /><span>I agree Zen Consulting can store my details and contact me about this enquiry. <a href={links.privacy}>Privacy policy</a></span></label>
+      <button type="submit" class="btn btn-primary send">Send message</button>
+      <p class="form-status" role="status"></p>
+      <noscript><p>This form needs JavaScript. Please email <a href={`mailto:${contactEmail}`}>{contactEmail}</a> instead.</p></noscript>
+    </form>
+  </div>
+
+  <section class="bg-tint" aria-labelledby="ready-title">
+    <div class="wrap ready">
+      <div><h2 id="ready-title">Not ready to talk yet?</h2><p>Ten quick questions show where you stand with AI and where to focus first.</p></div>
+      <a class="btn btn-primary" href={links.assessment}>Take the AI Self-Assessment</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { connectForm } from "../scripts/forms";
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  const data = () => Object.fromEntries(new FormData(form)) as Record<string, string>;
+  connectForm({
+    form,
+    success: "Thank you. Your message has been sent, and we’ll reply within one working day.",
+    payload: () => ({ type: "contact", ...data() }),
+    email: () => {
+      const d = data();
+      return { subject: `Website enquiry: ${d.topic}`, body: `${d.message}\n\n${d.name}\n${d.organisation}\n${d.email}` };
+    },
+  });
+</script>
+
+<style>
+  .hero-inner { padding-top: 40px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 18px; }
+  h1 { font-size: 56px; line-height: 1.08; }
+  .lede { font-size: 19px; line-height: 1.65; color: var(--text-soft); max-width: 680px; }
+  .cols { padding-top: 24px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  .side { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .book { background: var(--indigo); border-radius: 16px; padding: 32px; color: #e4e4f4; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .book h2 { font-size: 22px; color: #fff; }
+  .book p { font-size: 15px; line-height: 1.6; }
+  .powered { font-size: 12px; color: var(--lavender-pale); }
+  .icon { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--tint); display: flex; align-items: center; justify-content: center; }
+  .icon.white { background: #fff; }
+  .details { list-style: none; margin: 0; padding: 0; }
+  .detail { display: flex; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--border); text-decoration: none; }
+  .detail-text { min-width: 0; display: flex; flex-direction: column; }
+  .label { font-size: 13px; color: var(--text-muted); }
+  .value { font-size: 17px; font-weight: 600; color: var(--navy); overflow-wrap: anywhere; }
+  a.detail:hover .value { color: var(--indigo); text-decoration: underline; }
+  .form { flex: 1.4 1 480px; min-width: 0; padding: 36px; position: relative; overflow: hidden; }
+  .form h2 { font-size: 26px; }
+  /* Fields in the column layout keep their own height. */
+  .form > .field { flex: none; }
+  .send { align-self: flex-start; }
+  .ready { padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .ready > div { flex: 1 1 480px; display: flex; flex-direction: column; gap: 6px; color: var(--text-soft); }
+  .ready h2 { font-size: 22px; }
+  @media (max-width: 900px) { h1 { font-size: 44px; } .side, .form { flex-basis: 100%; } .cols { padding-bottom: 72px; } }
+  @media (max-width: 560px) {
+    .hero-inner { padding-top: 28px; }
+    h1 { font-size: 36px; }
+    .form { padding: 24px 20px; }
+    .form-row > .field { flex-basis: 100%; }
+    .send { align-self: stretch; }
+    .ready > div, .ready .btn { flex-basis: 100%; }
+    .cols { padding-bottom: 56px; }
+  }
+</style>

@@ -30,6 +30,6 @@ We enabled the organisation to:
 5. Quickly capture a consolidated view of the asset lifecycle stages, information and data, processes, systems and roles.
 
 ### Conclusion
-We simply offered a uniquely different approach to understand and designing the end-to-end asset lifecycle enabled by an ERP system. We provided an asset lifefycle process structure template to align their processes with an industry standard taxonomy. This provided them with a guiding structure for capturing the asset lifecycle processes. By following this structure, they could be easily translated into system requirements that many solutions align to.
+We simply offered a uniquely different approach to understand and designing the end-to-end asset lifecycle enabled by an ERP system. We provided an asset lifecycle process structure template to align their processes with an industry standard taxonomy. This provided them with a guiding structure for capturing the asset lifecycle processes. By following this structure, they could be easily translated into system requirements that many solutions align to.
 
 If you’re looking for a trusted advisor for process excellence, with a difference, [**contact us**](https://zenconsulting.co.nz/contact/).

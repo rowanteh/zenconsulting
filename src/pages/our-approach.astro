@@ -1,0 +1,189 @@
+---
+// Our approach: the journey map and the six methods.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServiceMethodDiagram from "../components/ServiceMethodDiagram.astro";
+import WorkWithYou from "../components/WorkWithYou.astro";
+import { links } from "../data/site";
+
+const service = (slug: string) => `/services/${slug}/`;
+const methods = [
+  {
+    id: "lean", diagram: "lean-before-ai", stage: "Fix the process", name: "Lean before AI",
+    text: "AI makes bad processes faster and more expensive. Simplify first.",
+    steps: [["Simplify", "Remove waste and variation first."], ["Digitise", "One standard process, end to end in systems."], ["Automate with AI", "Where the value is proven."]],
+    used: "AI Process Readiness", href: service("ai-process-readiness"),
+  },
+  {
+    id: "decide", diagram: "five-ai-decisions", stage: "Set the rules", name: "The five AI decisions",
+    text: "AI can lay out the options. Choosing between them, and owning the choice, stays with your leadership.",
+    steps: [["Tools", "Which platforms, for whom, at what cost."], ["Scope", "What AI should and shouldn’t touch."], ["Data rules", "What data goes where, and what’s protected."], ["Accountability", "Who owns each AI-assisted decision."], ["Oversight", "How AI risk and value reach the board."]],
+    used: "AI Governance", href: service("ai-governance"),
+  },
+  {
+    id: "see", diagram: "see-it-then-decide", stage: "Build safely", name: "See it, then decide",
+    text: "Working versions in minutes, so decisions are made on something real.",
+    steps: [["Describe", "You explain what you need in plain words."], ["See", "A working version appears in minutes."], ["React", "You respond to something real, not a document."], ["Adjust", "We refine it and go round again."]],
+    used: "AI Build", href: service("ai-build"),
+  },
+  {
+    id: "data", diagram: "protecting-the-data", stage: "Build safely", name: "Protecting the data",
+    text: "Every change to live data is backed up, staged and checked.",
+    steps: [["Back up", "A copy is taken before anything changes."], ["Stage", "Changes are tested on a safe copy first."], ["Check", "Figures are reconciled before and after."], ["Go live", "Released only once the checks pass."]],
+    used: "AI Build", href: service("ai-build"),
+  },
+  {
+    id: "adopt", diagram: "align-equip-sustain", stage: "Bring people along", name: "Align, equip, sustain",
+    text: "Change sticks when people share the purpose, have the skills, and keep going after launch, with progress measured all the way.",
+    steps: [["Align", "A shared vision for AI, agreed with stakeholders from the start."], ["Equip", "Awareness, skills and confidence, built on real work."], ["Sustain", "New habits embedded, so the change lasts."], ["Measure throughout", "A balance of people measures and numbers."]],
+    used: "AI Adoption", href: service("ai-adoption"),
+  },
+  {
+    id: "evidence", diagram: "evidence-before-commitment", stage: "Check first", name: "Evidence before commitment",
+    text: "Test the assumptions while it is still cheap to change course.",
+    steps: [["Scope", "Agree the decision you need to make."], ["Evidence", "Review documents, data and demos."], ["Test", "Check the findings with stakeholders."], ["Recommend", "Clear findings, risks and next steps."]],
+    used: "AI Independent Review", href: service("ai-independent-review"),
+  },
+] as const;
+
+const journey = [
+  { stage: "Assess", name: "AI Self-Assessment", href: links.assessment, methods: [{ name: "Ten quick questions", href: links.assessment }] },
+  { stage: "Fix the process", name: "AI Process Readiness", href: service("ai-process-readiness"), methods: [{ name: "Lean before AI", href: "#lean" }] },
+  { stage: "Set the rules", name: "AI Governance", href: service("ai-governance"), methods: [{ name: "The five AI decisions", href: "#decide" }] },
+  { stage: "Build safely", name: "AI Build", href: service("ai-build"), methods: [{ name: "See it, then decide", href: "#see" }, { name: "Protecting the data", href: "#data" }] },
+  { stage: "Bring people along", name: "AI Adoption", href: service("ai-adoption"), methods: [{ name: "Align, equip, sustain", href: "#adopt" }] },
+  { stage: "Check first", name: "AI Independent Review", href: service("ai-independent-review"), methods: [{ name: "Evidence before commitment", href: "#evidence" }] },
+];
+---
+
+<BaseLayout title="Our approach" description="Six simple, repeatable methods, one for each stage of your AI journey: fix the process, set the rules, build safely, bring people along, and check before you commit.">
+  <section class="page-hero">
+    <div class="wrap hero-inner">
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <span aria-current="page">Our approach</span></nav>
+      <div class="hero-copy">
+        <span class="eyebrow">Our approach</span>
+        <h1>Proven methods, built from real projects</h1>
+        <p class="lede">Simple, repeatable ways of working, one for each stage of your AI journey: fix the process, set the rules, build safely, bring people along, and check before you commit.</p>
+      </div>
+      <nav class="jumps" aria-label="On this page">
+        {methods.map((m) => <a class="card jump" href={`#${m.id}`}><span class="eyebrow">{m.stage}</span><strong>{m.name}</strong></a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="bg-white rule-t" aria-labelledby="journey-title">
+    <div class="wrap journey-wrap">
+      <div class="head">
+        <span class="eyebrow">How it fits together</span>
+        <h2 id="journey-title">One journey, a method for each step</h2>
+        <p>Start wherever you are. Each service uses the method built for that stage, so the work connects from first assessment to independent review.</p>
+      </div>
+      <ol class="journey">
+        {journey.map((j, i) => (
+          <li>
+            <div class="marker" aria-hidden="true"><span class="num">{i + 1}</span><span class="line"></span></div>
+            <span class="stage">{j.stage}</span>
+            <a class="svc" href={j.href}>{j.name}</a>
+            <div class="uses">{j.methods.map((m) => <a href={m.href}>{m.name}</a>)}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {methods.map((m, i) => (
+    <section id={m.id} class:list={["rule-t", "method", { "bg-white": i % 2 === 0, flip: i % 2 === 1 }]} aria-labelledby={`${m.id}-title`} data-reveal>
+      <div class="wrap method-inner">
+        <div class="art"><ServiceMethodDiagram method={m.diagram} /></div>
+        <div class="copy">
+          <span class="eyebrow">{m.stage}</span>
+          <h2 id={`${m.id}-title`}>{m.name}</h2>
+          <p>{m.text}</p>
+          <ol class="steps">
+            {m.steps.map(([title, text], n) => <li><span class="num" aria-hidden="true">{n + 1}</span><div><strong>{title}</strong><span>{text}</span></div></li>)}
+          </ol>
+          <a class="more" href={m.href}>Used in {m.used} →</a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <WorkWithYou eyebrow="What guides us" />
+
+  <section class="bg-indigo" aria-labelledby="cta-title">
+    <div class="wrap cta">
+      <div class="cta-copy"><h2 id="cta-title">See where you stand</h2><p>Ten quick questions show which method to start with.</p></div>
+      <div class="cta-buttons"><a class="btn btn-white" href={links.assessment}>Take the self-assessment</a><a class="btn btn-ghost-white" href={links.bookCall}>Book a call</a></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-inner { padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
+  .hero-copy { display: flex; flex-direction: column; gap: 20px; max-width: 820px; }
+  h1 { font-size: 56px; line-height: 1.08; }
+  .lede { font-size: 20px; line-height: 1.6; color: var(--text-soft); }
+  .jumps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .jump { padding: 18px; gap: 6px; }
+  .jump .eyebrow { font-size: 11px; }
+  .jump strong { font-size: 16px; line-height: 1.3; color: var(--navy); }
+
+  .journey-wrap { padding-top: 80px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 32px; }
+  .head { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+  .head p { font-size: 17px; line-height: 1.65; color: var(--text-soft); }
+  h2 { font-size: 40px; line-height: 1.15; }
+  .journey { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .journey li { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .marker { display: flex; align-items: center; gap: 8px; }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--indigo); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; }
+  .journey li:first-child .num { background: var(--navy); }
+  .line { flex: 1; height: 2px; background: var(--lavender-pale); }
+  .stage { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+  .svc { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--navy); text-decoration: none; }
+  .svc:hover { color: var(--indigo); }
+  .uses { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+  .uses a { font-size: 13.5px; line-height: 1.4; text-decoration: none; background: var(--tint); border-radius: 8px; padding: 8px 10px; }
+
+  .method { scroll-margin-top: 16px; }
+  .method-inner { padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .flip .method-inner { flex-direction: row-reverse; }
+  .art { flex: 1 1 440px; min-width: 0; background: var(--tint); border-radius: 20px; padding: 36px; }
+  .art :global(.diagram) { background: #fff; border-radius: 14px; padding: 24px 20px 12px; }
+  .copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .copy p { font-size: 18px; line-height: 1.65; color: var(--text-soft); }
+  .steps { list-style: none; margin: 0; padding: 0; width: 100%; }
+  .steps li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); }
+  .steps .num { width: 32px; height: 32px; }
+  .steps strong { display: block; font-size: 17px; color: var(--navy); }
+  .steps div > span { font-size: 15px; color: var(--text-soft); }
+
+  .cta { padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+  .cta-copy { display: flex; flex-direction: column; gap: 10px; flex: 1 1 480px; }
+  .cta h2 { color: #fff; }
+  .cta p { color: #e4e4f4; font-size: 18px; }
+  .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 1100px) {
+    .jumps, .journey { grid-template-columns: repeat(3, 1fr); }
+    .journey { row-gap: 36px; }
+  }
+  @media (max-width: 900px) {
+    h1 { font-size: 44px; }
+    h2 { font-size: 32px; }
+    .method-inner { padding-top: 64px; padding-bottom: 64px; gap: 36px; }
+    .art, .copy { flex-basis: 100%; }
+  }
+  @media (max-width: 560px) {
+    .hero-inner { padding-top: 28px; padding-bottom: 48px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
+    .lede { font-size: 18px; }
+    .jumps { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .jump { padding: 14px; }
+    .journey { grid-template-columns: 1fr; row-gap: 28px; }
+    .journey-wrap, .cta { padding-top: 56px; padding-bottom: 56px; }
+    .method-inner { padding-top: 48px; padding-bottom: 48px; }
+    .art { padding: 18px; }
+    .art :global(.diagram) { padding: 18px 10px 10px; }
+    .cta-copy, .cta-buttons .btn { flex-basis: 100%; }
+  }
+</style>
