@@ -26,7 +26,6 @@ const organisation = {
   foundingDate: "2009",
   founder: { "@type": "Person", "@id": founder["@id"], name: founder.name },
   email: contactEmail,
-  telephone: "+64 21 880 920",
   address: { "@type": "PostalAddress", addressLocality: "Auckland", addressCountry: "NZ" },
   areaServed: { "@type": "Country", name: "New Zealand" },
   sameAs: [links.linkedin],
