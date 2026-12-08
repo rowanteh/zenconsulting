@@ -4,7 +4,7 @@ date: 2022-12-31
 industry: "Agriculture"
 services: ["AI Process Readiness"]
 image: "/images/project/agriculture.webp"
-engagement: "Process excellence"
+engagement: "Business analysis"
 location: "New Zealand"
 status: "Completed"
 ---

@@ -17,13 +17,20 @@ export const contactReply = (d) => ({
   html: page(`<p>${greeting(d.name)}</p><p>Thank you for your message. We'll reply within one working day.</p><p>If you didn't send us a message, please ignore this email.</p>${signOff}`),
 });
 
+const call = (words) => `<a href="${bookings}" style="color:#2E3092">${words}</a>`;
+const talk = `If you'd like to talk it through, ${call("book a 30-minute call")} or reply to this email.`;
+const decide = `You don't need to tackle these all at once. A ${call("30-minute call")} can help you decide what to do first, or just reply to this email.`;
+
 export const assessmentSummary = (d, result) => ({
   subject: `Your AI Self-Assessment summary: ${result.band}`,
   html: page(
     `<p>${greeting(d.name)}</p><p>Thank you for completing the AI Self-Assessment. Your readiness band is <strong>${result.band}</strong>.</p>` +
       `<p><strong>Your results by area</strong></p>${rows(result.areas.map((a) => [a.name, `${a.level} (${a.percent}%)`]))}` +
       `<p><strong>Where to focus first: ${escape(result.focus.name)}</strong></p><ol>${result.focus.steps.map((s) => `<li>${escape(s)}</li>`).join("")}</ol>` +
-      `<p>We help with this through <a href="${result.focus.href}" style="color:#2E3092">${escape(result.focus.service)}</a>. If you'd like to talk it through, <a href="${bookings}" style="color:#2E3092">book a 30-minute call</a> or reply to this email.</p>` +
+      `<p>We help with this through <a href="${result.focus.href}" style="color:#2E3092">${escape(result.focus.service)}</a>. ${result.also.length ? "" : talk}</p>` +
+      (result.also.length
+        ? `<p><strong>Also worth a look</strong></p><ul>${result.also.map((a) => `<li><strong>${escape(a.name)}:</strong> ${escape(a.focus)} <a href="${a.href}" style="color:#2E3092">${escape(a.service)}</a></li>`).join("")}</ul><p>${result.several ? decide : talk}</p>`
+        : "") +
       `<p>If you didn't ask for this summary, please ignore this email.</p>${signOff}`
   ),
 });

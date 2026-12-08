@@ -4,7 +4,7 @@ date: 2018-12-31
 industry: "Financial services"
 services: ["AI Governance"]
 image: "/images/project/payments.webp"
-engagement: "Process excellence"
+engagement: "Digital strategy & IT governance"
 location: "New Zealand"
 status: "Completed"
 ---

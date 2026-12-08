@@ -24,7 +24,7 @@ We collect and hold different categories of information depending on our relatio
 The types of personal information we collect may include:
 - Identifying information such as full name;
 - Professional information such as position/job title, work address, work telephone number, work email address (particularly for our customers or suppliers);
-- Marketing and communications information such as marketing and communications preferences, tracking data on whether you have read marketing communications from us;
+- Marketing and communications information such as marketing and communications preferences;
 - Electronic monitoring information to the extent the law allows, we may record and monitor your electronic communications with us;
 - and services information such as invoice and payment details to and from you, details of services we provided to you, or you provided to us (particularly for our customers or suppliers).
 
@@ -38,10 +38,10 @@ We collect personal information in a number of ways, including:
 - when you or your employer provide (or update) personal information in connection with products and services we offer to you or them (for example, this could simply be your contact details on an invoice to your company);
 - when you provide (or update) personal information in connection with products and services we offer to you, or that you offer to us;
 - when you enquire or apply for employment with us;
-- and when you use our website or interact with us through various digital platforms including social media (including subscribing to newsletters, downloading reports, or responding to surveys); and from publicly available information.
+- and when you use our website or interact with us through various digital platforms including social media (including downloading reports or responding to surveys); and from publicly available information.
 
 #### AI Self-Assessment and contact forms
-When you complete the AI Self-Assessment or our contact form, we collect your name, work email, organisation and, for the self-assessment, your answers and results. We use this to send you your summary, to respond to your enquiry, and to follow up about how we might help.
+When you complete the AI Self-Assessment or our contact form, we collect your name, work email, organisation, what you ask us in the contact form and, for the self-assessment, your answers and results. If you book a call, we collect the details you give when you book. We use this to send you your summary, to respond to your enquiry, and to follow up about how we might help.
 
 This information is stored securely in our Microsoft 365 environment, including our client relationship records. It is not sold or shared with third parties for their marketing. You can ask us to access, correct or delete it at any time by emailing hello@zenconsulting.co.nz.
 
@@ -59,11 +59,6 @@ Our websites and digital platforms may contain links to websites and digital pla
 ##### Cookies
 Cookies are small data files that websites store on your computer or device. This website doesn't set any. Other websites we link to, such as our Microsoft Bookings page and LinkedIn, may set their own.
 
-##### Email lists, registrations, and feedback
-We will collect information that you give us when signing up to mailing lists and registering for our events, or when submitting feedback on your experience with our website.
-
-When subscribing to our mailing lists, you will be asked to give your express consent that we may use your data for analytics purposes. Analytics are performed when you open an email and click on links in the email.
-
 ##### Social networking services
 We use social networking services such as LinkedIn to communicate with the public. When you interact with us using these services, we may collect your personal information and use it for our marketing. The social networking service will also handle your personal information for its own purpose, and you should refer to their privacy policy for details.
 
@@ -75,7 +70,7 @@ You do not have to give us your personal information. However, if you do not pro
 - administration of the relationship you have with us may be impacted (e.g. Billing and payments, evaluation of suitability of employment, etc).
 
 #### 7. Anonymity and pseudonymity
-Where appropriate and practical, you can deal with us without providing any personal information or by providing a pseudonym (e.g. You can call us to inquire generally about our services and products without providing any personal information, you can interact with us on digital and social platforms using a pseudonym, etc).
+Where appropriate and practical, you can deal with us without providing any personal information or by providing a pseudonym (e.g. You can email us a general question about our services and products without providing any personal information, you can interact with us on digital and social platforms using a pseudonym, etc).
 
 Naturally, using a pseudonym may result in our security filters or processes blocking or limiting your access or our responses to you.
 
@@ -102,6 +97,8 @@ We may disclose your personal information as applicable law or regulation requir
 
 We may disclose your personal information to third party partners and suppliers, confidentially, as a necessary part of delivering our services and products to customers, suppliers or as part of an employment process (for example, where you are going to work on a particular customer account).
 
+We use Microsoft and other online services, which may store or process information outside New Zealand. We choose providers that protect it to a standard comparable to New Zealand's.
+
 #### 10. How long do we keep your personal information?
 We aim to keep your personal information for only as long as we need it or required by law, then we will take reasonable steps to destroy it or dispose of it in a secure manner.
 
@@ -116,12 +113,15 @@ You may, at any time, choose to not receive marketing communications by using th
 
 We commit to ensuring that you stop receiving any unwanted communications as soon as possible.
 
-#### 12. If you have a privacy complaint
+#### 12. Seeing and correcting your information
+You can ask to see the personal information we hold about you, and ask us to correct it, by emailing hello@zenconsulting.co.nz.
+
+#### 13. If you have a privacy complaint
 If you would like to make a complaint about how we manage or protect your personal information, you can provide your written complaint by mail or email using the contact details outlined below in the section 'Contact us'.
 
 We make reasonable efforts to investigate your complaint and advise you of the outcome as soon as possible.
 
-You can also complain to a competent authority with jurisdiction over privacy and data protection laws relating to your personal information that may apply. Please contact us for further details.
+You can also complain to the Office of the Privacy Commissioner at [privacy.org.nz](https://www.privacy.org.nz/).
 
 #### Contact us
 Contact us if you have any questions or concerns in relation to this site or this privacy policy, [**contact us**](https://zenconsulting.co.nz/contact/).

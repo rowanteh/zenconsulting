@@ -4,7 +4,7 @@ date: 2019-12-31
 industry: "Healthcare"
 services: ["AI Process Readiness"]
 image: "/images/project/child-healthcare.webp"
-engagement: "Process excellence"
+engagement: "Digital strategy"
 location: "New Zealand"
 status: "Completed"
 ---

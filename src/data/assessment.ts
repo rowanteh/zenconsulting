@@ -119,8 +119,17 @@ export const questions: { area: string; exec: Question; board?: Question }[] = [
 
 export const band = (percent: number): Band => (percent <= 40 ? "Exploring" : percent <= 75 ? "Building" : "Scaling");
 
+// Up to two more areas to suggest, besides the main focus: the lowest of those in the Exploring band.
+// Three or more Exploring areas in all also brings up a line suggesting a call.
+export function suggest<T extends { percent: number }>(scores: T[]) {
+  const focus = scores.reduce((a, b) => (b.percent < a.percent ? b : a));
+  const exploring = scores.filter((s) => band(s.percent) === "Exploring");
+  const also = exploring.filter((s) => s !== focus).sort((a, b) => a.percent - b.percent).slice(0, 2);
+  return { focus, also, several: exploring.length >= 3 };
+}
+
 export const bandText: Record<Band, string> = {
   Exploring: "You’re at the start of your AI journey. The next step is choosing where AI can genuinely help, and agreeing the ground rules before you invest.",
-  Building: "You’re using AI and seeing early value. The next step is making it repeatable and well governed.",
+  Building: "You have some good foundations for AI. The next step is making them consistent and well governed, so the value is repeatable.",
   Scaling: "You have strong foundations for AI. The next step is extending what works, and checking independently that it keeps paying off.",
 };

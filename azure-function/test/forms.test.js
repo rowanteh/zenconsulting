@@ -53,6 +53,28 @@ test("scoring matches the website", () => {
   assert.deepEqual(score(assessment.answers).areas.map((a) => a.percent), [67, 17, 50, 50, 83]);
 });
 
+test("extra suggestions match the website, for every mix of scores", () => {
+  assert.deepEqual(areas.map((a) => a.focus), site.areas.map((a) => a.focus));
+  for (let n = 0; n < 7 ** 5; n++) {
+    const sums = [0, 1, 2, 3, 4].map((i) => Math.floor(n / 7 ** i) % 7);
+    const here = score(sums.flatMap((t) => [Math.min(t, 3), Math.max(0, t - 3)]));
+    const there = site.suggest(here.areas);
+    assert.deepEqual([here.focus, here.also, here.several], [there.focus, there.also, there.several]);
+    assert.ok(here.also.length <= 2 && here.also.every((a) => a.percent <= 40 && a !== here.focus));
+  }
+});
+test("summary suggests up to two more services, only for low scores", async () => {
+  const html = async (answers) => (await send({ ...assessment, answers })).mail[1].html;
+  const one = await html(assessment.answers); // only Governance is low
+  assert.ok(!one.includes("Also worth a look") && one.includes("If you'd like to talk it through"));
+  const two = await html([3, 3, 0, 1, 0, 2, 3, 3, 3, 3]); // Governance, then People
+  assert.match(two, /Where to focus first: Governance.*Also worth a look.*People &amp; adoption:.*AI Adoption.*talk it through/s);
+  assert.ok(!two.includes("all at once"));
+  const all = await html(Array(10).fill(0));
+  assert.match(all, /Where to focus first: Process.*Also worth a look.*Governance:.*People &amp; adoption:.*all at once/s);
+  assert.ok(!all.includes("/services/ai-build/"));
+});
+
 test("service links in the summary match the website's pages", () => {
   assert.deepEqual(areas.map((a) => [a.service, a.href]), services.map((s) => [s.name, `https://zenconsulting.co.nz${s.href}`]));
 });

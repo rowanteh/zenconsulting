@@ -64,6 +64,13 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
             <a class="btn btn-outline" href={a.href}>Explore {a.service}</a>
           </div>
         ))}
+        <div class="also" id="also" hidden>
+          <h2>Also worth a look</h2>
+          <ul>
+            {areas.map((a) => <li data-also={a.id} hidden><strong>{a.name}</strong><span>{a.focus} <a href={a.href}>{a.service}</a></span></li>)}
+          </ul>
+          <p id="also-call" hidden>You don't need to tackle these all at once. A <a href={bookingsUrl || links.bookCall} target={bookingsUrl ? "_blank" : undefined} rel={bookingsUrl ? "noopener" : undefined}>30-minute call{bookingsUrl && <span class="visually-hidden"> (opens in a new tab)</span>}</a> can help you decide what to do first.</p>
+        </div>
         <form class="form" id="summary-form" aria-labelledby="summary-title">
           <h2 id="summary-title">Get your detailed summary by email</h2>
           <p class="form-intro">Includes your scores by area and suggested first steps.</p>
@@ -84,7 +91,7 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
 </BaseLayout>
 
 <script>
-  import { areas, band, bandText, questions } from "../data/assessment";
+  import { areas, band, bandText, questions, suggest } from "../data/assessment";
   import { connectForm } from "../scripts/forms";
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -134,12 +141,21 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
       row.querySelector<HTMLElement>(".s-bar")!.style.width = `${Math.max(4, s.percent)}%`;
       row.querySelector(".s-level")!.textContent = s.level;
     });
-    const lowest = scores.reduce((a, b) => (b.percent < a.percent ? b : a));
+    const { focus: lowest, also, several } = suggest(scores);
     const tied = scores.filter((s) => s.percent === lowest.percent).length > 1;
     results.querySelectorAll<HTMLElement>(".focus").forEach((f) => {
       f.hidden = f.dataset.focus !== lowest.id;
       f.querySelector(".why")!.textContent = tied ? "A good place to start." : "Your lowest area.";
     });
+    const list = results.querySelector("#also ul")!;
+    list.querySelectorAll<HTMLElement>("li").forEach((li) => (li.hidden = true));
+    also.forEach((s) => {
+      const li = list.querySelector<HTMLElement>(`[data-also="${s.id}"]`)!;
+      li.hidden = false;
+      list.append(li); // lowest first
+    });
+    $("also").hidden = also.length === 0;
+    $("also-call").hidden = !several;
     show(results, $("results-title"));
   }
 
@@ -184,7 +200,7 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
   .page { background: linear-gradient(180deg, var(--tint) 0%, var(--ground) 420px); }
   .inner { max-width: 944px; margin: 0 auto; padding: 56px var(--gutter) 96px; min-height: calc(100vh - 160px); }
   .panel { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 40px; box-shadow: 0 10px 30px rgba(23, 34, 49, 0.05); display: flex; flex-direction: column; gap: 22px; }
-  .panel[hidden], .question[hidden], .focus[hidden] { display: none; }
+  .panel[hidden], .question[hidden], .focus[hidden], .also[hidden], .also li[hidden] { display: none; }
   h1 { font-size: 48px; line-height: 1.1; }
   h1:focus, .question h2:focus { outline: none; }
   .lede { font-size: 18px; line-height: 1.6; color: var(--text-soft); }
@@ -240,6 +256,11 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
   .focus > div { flex: 1 1 340px; }
   .focus h2 { font-size: 17px; letter-spacing: 0; }
   .focus p { margin-top: 6px; font-size: 15px; color: var(--text-soft); }
+  .also { display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
+  .also h2 { font-size: 17px; letter-spacing: 0; }
+  .also ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .also li { display: flex; flex-direction: column; border-left: 3px solid var(--lavender); padding-left: 14px; }
+  .also strong { color: var(--navy); }
   .form { border-top: 1px solid var(--border); padding-top: 28px; position: relative; overflow: hidden; }
   .form h2 { font-size: 22px; }
   .form-intro { font-size: 15px; color: var(--text-soft); }
