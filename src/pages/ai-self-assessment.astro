@@ -54,8 +54,8 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
           <p id="r-text"></p>
         </div>
         <ul class="scores">
-          {areas.map((a) => (
-            <li data-area={a.id}><span class="s-name">{a.name}</span><span class="s-track" aria-hidden="true"><span class="s-bar"></span></span><span class="s-level"></span></li>
+          {areas.map((a, i) => (
+            <li data-area={a.id}><span class="s-name">{a.name}</span><span class="s-track" aria-hidden="true"><span class="s-bar" style={`animation-delay:${0.3 + i * 0.15}s`}></span></span><span class="s-level"></span></li>
           ))}
         </ul>
         {areas.map((a) => (
@@ -227,11 +227,11 @@ const areaName = (id: string) => areas.find((a) => a.id === id)!.name;
   .band-row p { flex: 1 1 340px; font-size: 17px; line-height: 1.6; color: var(--text-soft); }
   .scores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
   .scores li { display: flex; align-items: center; gap: 14px; }
-  .s-name { flex: 0 0 190px; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .s-name { flex: 0 0 210px; font-size: 15px; font-weight: 600; color: var(--navy); }
   .s-track { flex: 1; height: 12px; background: var(--tint); border-radius: 999px; overflow: hidden; }
-  .s-bar { display: block; height: 100%; border-radius: 999px; background: var(--indigo); transform-origin: left; animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards; }
+  .s-bar { display: block; height: 100%; border-radius: 999px; background: var(--indigo); transform-origin: left; animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
   @keyframes grow { from { transform: scaleX(0); } }
-  .s-level { flex: 0 0 84px; font-size: 13px; font-weight: 600; color: var(--indigo); }
+  .s-level { flex: 0 0 96px; font-size: 13px; font-weight: 600; color: var(--indigo); }
   .scores li[data-level="Exploring"] .s-bar { background: var(--lavender); }
   .scores li[data-level="Exploring"] .s-level { color: #5b5d9e; }
   .scores li[data-level="Scaling"] .s-bar { background: var(--navy); }

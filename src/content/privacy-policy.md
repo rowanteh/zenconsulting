@@ -24,7 +24,7 @@ We collect and hold different categories of information depending on our relatio
 The types of personal information we collect may include:
 - Identifying information such as full name;
 - Professional information such as position/job title, work address, work telephone number, work email address (particularly for our customers or suppliers);
-- Marketing and communications information such as marketing and communications preferences, tracking data on whether you have read marketing communications from us, web analytics about your interactions with the Zen Consulting website;
+- Marketing and communications information such as marketing and communications preferences, tracking data on whether you have read marketing communications from us;
 - Electronic monitoring information to the extent the law allows, we may record and monitor your electronic communications with us;
 - and services information such as invoice and payment details to and from you, details of services we provided to you, or you provided to us (particularly for our customers or suppliers).
 
@@ -51,21 +51,13 @@ As a general rule, personal information you give us beyond the information we as
 If we can keep this unsolicited personal information under applicable law, we will handle it as lawfully collected personal information. If the unsolicited personal information has no legitimate business purpose, we will destroy or de-identify the information in due course.
 
 #### 5. Collecting through our website and digital platforms
-##### Web analytics
-We collect data about your interactions with Zen Consulting's website and other digital platforms including social media. The main purpose of this is to improve your experience when using our sites and to support marketing efforts.
-
-The types of data we may collect include:
-- your device’s IP address and geographic location;
-- search terms and pages visited, downloads, time spent on a page;
-- date and time pages are accessed;
-- device type, operating system, and browser information;
-- other details relating to your visit which are available through the use of cookies and other tracking tools; 
-- and if your web browser has Do Not Track / Incognito enabled, we will not track your visit.
+##### Website visits
+We don't use analytics or tracking tools on this website. GitHub, which hosts the website, and Microsoft, which runs our forms and booking page, may record technical details such as your IP address to keep their services secure and working.
 
 Our websites and digital platforms may contain links to websites and digital platforms external to Zen Consulting. We are not responsible for the content or privacy policies that govern these external sites.
 
 ##### Cookies
-Cookies are small data files transferred on to computers or devices by websites for record-keeping purposes and to enhance functionality on the website. Most browsers allow you to choose whether to accept cookies or not. If you do not wish to have cookies placed on your computer, please set your browser preferences to reject all cookies before accessing our website.
+Cookies are small data files that websites store on your computer or device. This website doesn't set any. Other websites we link to, such as our Microsoft Bookings page and LinkedIn, may set their own.
 
 ##### Email lists, registrations, and feedback
 We will collect information that you give us when signing up to mailing lists and registering for our events, or when submitting feedback on your experience with our website.
@@ -105,26 +97,26 @@ We use your personal information for the following purposes:
 ##### Other external third parties (including visitors to Zen Consulting's website and social media platforms)
 Contact third parties for valid business reasons, e.g., Reporting under legislative requirements. Direct and indirect marketing activities.
 
-#### 8. Who do we share your personal information with?
+#### 9. Who do we share your personal information with?
 We may disclose your personal information as applicable law or regulation requires or allows (e.g., Court, enforcement body, regulatory body, government agency).
 
 We may disclose your personal information to third party partners and suppliers, confidentially, as a necessary part of delivering our services and products to customers, suppliers or as part of an employment process (for example, where you are going to work on a particular customer account).
 
-#### 9. How long do we keep your personal information?
+#### 10. How long do we keep your personal information?
 We aim to keep your personal information for only as long as we need it or required by law, then we will take reasonable steps to destroy it or dispose of it in a secure manner.
 
-#### 10. Marketing
+#### 11. Marketing
 We will only engage in direct marketing practices in accordance with the laws of the relevant country or jurisdiction.
 
 We may use your personal information to communicate with you to promote our services and products that we think may be of interest to you.
 
-Personal information collected from our websites and digital platforms may be used to support our marketing activities unless you opt-out of this in our cookie settings.
+Personal information collected from our websites and digital platforms may be used to support our marketing activities unless you opt out by contacting us.
 
-You may, at any time, chose to not receive marketing communications by using the opt-out facilities we provide in the communications, cookie settings on our website and digital platforms, or by contacting us directly using the contact details below (in the section 'How to contact us').
+You may, at any time, choose to not receive marketing communications by using the opt-out facilities we provide in the communications, or by contacting us directly using the contact details below (in the section 'Contact us').
 
 We commit to ensuring that you stop receiving any unwanted communications as soon as possible.
 
-#### 11. If you have a privacy complaint
+#### 12. If you have a privacy complaint
 If you would like to make a complaint about how we manage or protect your personal information, you can provide your written complaint by mail or email using the contact details outlined below in the section 'Contact us'.
 
 We make reasonable efforts to investigate your complaint and advise you of the outcome as soon as possible.
