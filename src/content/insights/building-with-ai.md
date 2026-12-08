@@ -134,3 +134,11 @@ If you're thinking about building with AI, a good way to start is:
 - **Go-live and handover.** Backups, access, and simple notes so you can keep improving it.
 
 You bring the knowledge of your business. AI brings the speed. An advisor makes sure the two meet.
+
+***How can Zen Consulting help?***
+
+Zen Consulting helps New Zealand organisations make AI pay off, safely. Whether you're choosing your first use case, scaling a pilot that stalled, or making sure your board can stand behind how AI is used, we'll help you get the groundwork right so the investment delivers.
+
+- [**Explore our AI services**](/#services)
+- [**Take the 5-minute AI Self-Assessment**](/ai-self-assessment/)
+- [**Book a 30-minute call**](/contact/)

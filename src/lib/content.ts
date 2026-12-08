@@ -108,7 +108,8 @@ export function articleHtml(article: Insight) {
     if (!bold) return wasFirst ? `<p class="lede">${inner}</p>` : whole;
     const t = bold[1].replace(/<\/?em>/g, "");
     if (wasFirst) return `<p class="lede">${t}</p>`;
-    return hasHeadings || /^\d+\./.test(t) ? `<h3>${t}</h3>` : `<h2>${t}</h2>`;
+    // The closing section's heading is the same size in every article.
+    return hasHeadings || t === "How can Zen Consulting help?" || /^\d+\./.test(t) ? `<h3>${t}</h3>` : `<h2>${t}</h2>`;
   });
   html = html.replace(/<table>[\s\S]*?<\/table>/g, (t) => `<div class="table-wrap" tabindex="0" role="region" aria-label="Table">${t}</div>`);
   const pull = article.data.pullQuote;

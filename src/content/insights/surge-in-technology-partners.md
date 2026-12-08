@@ -37,19 +37,10 @@ As an alliance of partners, ensuring our customers understand their productivity
 
 If you are not actively looking outside your walls for innovation allies, you are already behind. The businesses that will thrive in these uncertain times will be the ones that utilise the vibrant ecosystem of specialist partners. Learn more by viewing the Mahi Tahi Collective website [**here**](https://mahitahi.tech).
 
-Zen Consulting helps organisations realise value in digital transformations. We support you in understanding your “why” in technology investments so you can deliver successfully the “how” and “what”. To find more information [**contact us**](https://zenconsulting.co.nz/contact/) or email us directly hello@zenconsulting.co.nz.
-
-
 ***How can Zen Consulting help?***
 
-We provide:
+Zen Consulting helps New Zealand organisations make AI pay off, safely. Whether you're choosing your first use case, scaling a pilot that stalled, or making sure your board can stand behind how AI is used, we'll help you get the groundwork right so the investment delivers.
 
-- *Business Analysis Support to Define Requirements*, [**read more**](/service/business-analysis/)
-
-- *Leadership to Facilitation the Lean Journey*, [**read more**](/service/process-excellence/)
-
-- *Governance to De-Risk Process Transformation Projects*, [**read more**](/service/project-governance/)
-
-- *Organisational Change Guidance to Manage Stakeholders*, [**read more**](/service/organisational-change/)
- 
-
+- [**Explore our AI services**](/#services)
+- [**Take the 5-minute AI Self-Assessment**](/ai-self-assessment/)
+- [**Book a 30-minute call**](/contact/)

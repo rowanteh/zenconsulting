@@ -1,6 +1,6 @@
 # Zen Consulting website (zenconsulting.co.nz)
 
-Astro site, replacing the old Hugo site. Not live yet: launch is stage 6 of the rebuild. Progress and decisions are in the "Zen Website" project on claude.ai (build-progress.md, website-build-plan.md).
+Astro site, live since 8 December 2026 (it replaced the old Hugo site). Progress and decisions are in the "Zen Website" project on claude.ai (build-progress.md, website-build-plan.md).
 
 ## Where things are
 - GitHub repo: rowanteh/zenconsulting. This folder is a git worktree of ../zenconsulting, on the `astro-site` branch.
@@ -20,9 +20,16 @@ Astro site, replacing the old Hugo site. Not live yet: launch is stage 6 of the 
 - Explain git and GitHub in plain language.
 
 ## Releasing
-- **The live site is still the Hugo site**, served by GitHub Pages from the `gh-pages` branch. Pushing `astro-site` doesn't change it.
-- `test` is frozen until launch. Don't release from it, and don't copy case studies from it: `src/content/case-studies` here is the master copy.
-- `.github/workflows/main.yml` publishes from `main`, but GitHub Actions isn't enabled on the repo yet. Fix that at launch, then update this section.
+GitHub Pages publishes from `main` using GitHub Actions (`.github/workflows/main.yml`). **Anything merged into `main` goes live within a minute or so.**
+1. Rowan runs `npm run build`, checks the preview, then commits and pushes `astro-site` in VS Code.
+2. Claude checks `astro-site` on GitHub has his latest commit, and says in plain words what will go live.
+3. On Rowan's OK, Claude opens a pull request from `astro-site` into `main` and merges it. Keep the `astro-site` branch afterwards.
+4. Claude watches the Actions run finish and checks the live site.
+
+- `test` holds the old Hugo site and is retired. Never merge it into `main`: that would publish.
+- `gh-pages` no longer feeds the live site.
+- Old site backups: tag `hugo-final-2026` (source), branch `hugo-site-archive` (as published), and zenconsulting.zip in OneDrive (Marketing/Website).
+- To bring the old site back, only with Rowan's OK: GitHub Settings > Pages, Source "Deploy from a branch", `hugo-site-archive`, / (root).
 
 ## Rules
 - Never commit directly to `main`, force-push, or put anything live without Rowan's explicit OK.

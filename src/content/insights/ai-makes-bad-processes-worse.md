@@ -81,19 +81,10 @@ In short, if the process isn’t stable, it’s not ready for AI.
 
 High‑performing service organisations won’t be ‘AI‑first’ or ‘Lean‑first’ – they’ll be **Lean‑powered AI organisations**. Get the work flowing, then let AI help it flow even better.
 
-Zen Consulting helps organisations realise value in digital transformations. We support you in understanding your “why” in technology investments so you can deliver successfully the “how” and “what”. To find more information [**contact us**](https://zenconsulting.co.nz/contact/) or email us directly hello@zenconsulting.co.nz.
-
-
 ***How can Zen Consulting help?***
 
-We provide:
+Zen Consulting helps New Zealand organisations make AI pay off, safely. Whether you're choosing your first use case, scaling a pilot that stalled, or making sure your board can stand behind how AI is used, we'll help you get the groundwork right so the investment delivers.
 
-- *Business Analysis Support to Define Requirements*, [**read more**](/service/business-analysis/)
-
-- *Leadership to Facilitation the Lean Journey*, [**read more**](/service/process-excellence/)
-
-- *Governance to De-Risk Process Transformation Projects*, [**read more**](/service/project-governance/)
-
-- *Organisational Change Guidance to Manage Stakeholders*, [**read more**](/service/organisational-change/)
- 
-
+- [**Explore our AI services**](/#services)
+- [**Take the 5-minute AI Self-Assessment**](/ai-self-assessment/)
+- [**Book a 30-minute call**](/contact/)
