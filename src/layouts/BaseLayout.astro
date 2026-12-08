@@ -1,0 +1,88 @@
+---
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { structuredData } from "../lib/structuredData";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  // Simple header and footer, for the self-assessment.
+  minimal?: boolean;
+  // Extra structured data for search engines and AI assistants.
+  schema?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = "Lean and AI advisory in Aotearoa New Zealand. Zen Consulting helps organisations make AI pay off, safely: process readiness, governance, adoption, independent review and build.",
+  image = "/images/logo.png",
+  noindex = false,
+  minimal = false,
+  schema = [],
+} = Astro.props;
+
+const siteName = "Zen Consulting";
+const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | Make AI pay off, safely`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const jsonLd = structuredData({ path: Astro.url.pathname, title, schema });
+---
+
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <meta name="theme-color" content="#2E3092" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_NZ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && <script is:inline type="application/ld+json" set:html={jsonLd} />}
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {minimal ? (
+      <header class="mini-header">
+        <div class="wrap">
+          <a href="/" aria-label="Zen Consulting home"><img src="/images/logo.png" alt="Zen Consulting" width="100" height="52" /></a>
+          <a class="back" href="/">← Back to site</a>
+        </div>
+      </header>
+    ) : <Header />}
+    <main id="main">
+      <slot />
+    </main>
+    {minimal ? (
+      <footer class="mini-footer">
+        <div class="wrap"><span>Copyright © 2027 Zen Consulting Limited. All rights reserved.</span><a href="/privacy-policy/">Privacy policy</a></div>
+      </footer>
+    ) : <Footer />}
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
+
+<style>
+  .mini-header { background: #fff; border-bottom: 1px solid var(--border); }
+  .mini-header .wrap { padding-top: 14px; padding-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .mini-header img { height: 52px; width: auto; display: block; }
+  .back { font-size: 15px; font-weight: 600; text-decoration: none; }
+  .mini-footer { background: var(--navy); color: var(--lavender-pale); font-size: 13px; }
+  .mini-footer .wrap { max-width: 880px; padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+  .mini-footer a { color: #fff; }
+</style>

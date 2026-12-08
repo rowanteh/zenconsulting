@@ -1,0 +1,16 @@
+---
+// Wording: src/content/privacy-policy.md
+import LegalPage from "../components/LegalPage.astro";
+import { privacyUpdated } from "../data/site";
+import * as policy from "../content/privacy-policy.md";
+---
+
+<LegalPage
+  title="Privacy policy"
+  heading="Our Privacy Policy"
+  eyebrow="Privacy"
+  description="How Zen Consulting collects, holds, uses and protects your personal information."
+  html={await policy.compiledContent()}
+  headings={policy.getHeadings()}
+  updated={privacyUpdated}
+/>

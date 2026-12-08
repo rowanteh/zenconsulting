@@ -1,0 +1,28 @@
+---
+import { links } from "../data/site";
+interface Props { title: string; text?: string }
+const { title, text = "Start with a 30-minute conversation." } = Astro.props;
+---
+
+<section class="bg-indigo" aria-labelledby="cta-title">
+  <div class="wrap cta">
+    <div class="cta-copy">
+      <h2 id="cta-title">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <a class="btn btn-white" href={links.bookCall}>Book a call</a>
+  </div>
+</section>
+
+<style>
+  .cta { padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+  .cta-copy { display: flex; flex-direction: column; gap: 10px; flex: 1 1 480px; }
+  h2 { font-size: 40px; line-height: 1.2; color: #fff; }
+  p { color: #e4e4f4; font-size: 18px; }
+  @media (max-width: 900px) { h2 { font-size: 32px; } }
+  @media (max-width: 560px) {
+    .cta { padding-top: 56px; padding-bottom: 56px; }
+    .cta-copy, .btn { flex: 1 1 100%; }
+    h2 { font-size: 28px; }
+  }
+</style>

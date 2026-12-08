@@ -1,0 +1,198 @@
+---
+// Case study page. The wording comes straight from src/content/case-studies and is never edited here.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseCard from "../../components/CaseCard.astro";
+import PageCta from "../../components/PageCta.astro";
+import { links } from "../../data/site";
+import { caseCard, getCaseStudies, longDate, parseCaseStudy, relatedCaseStudies, type CaseStudy } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const all = await getCaseStudies();
+  return all.map((study) => ({ params: { slug: study.id }, props: { study, related: relatedCaseStudies(study, all) } }));
+}
+
+interface Props { study: CaseStudy; related: CaseStudy[] }
+const { study, related } = Astro.props;
+const { title, industry, services, date, status, image, client, engagement, location } = study.data;
+const { intro, challenge, outcomes, difference, conclusion, testimonial, description } = parseCaseStudy(study);
+
+const glance = [
+  { label: "Client", value: client },
+  { label: "Industry", value: industry },
+  { label: "Engagement", value: engagement },
+  { label: "Location", value: location },
+].filter((g) => g.value);
+const predatesAI = !services.includes("AI Build");
+---
+
+<BaseLayout title={`${title} case study`} description={description} image={image}>
+  <section class:list={["hero", { screenshot: image.endsWith(".png") }]}>
+    <img class="hero-img" src={image} alt="" />
+    <div class="hero-tint"></div>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-inner">
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <a href={links.caseStudies}>Case studies</a> / <span aria-current="page">{title}</span></nav>
+      <div class="hero-copy">
+        <span class="eyebrow">Case study · {industry}</span>
+        <h1>{title}</h1>
+        <div class="tags">
+          {services.map((s) => <span class="tag">{s}</span>)}
+          <span class="when">{longDate(date)} · {status}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap top" aria-label="Introduction">
+    <div class="intro">{intro.map((b) => <p set:html={b.html} />)}</div>
+    <aside class="card glance" aria-labelledby="glance-title">
+      <h2 id="glance-title" class="eyebrow eyebrow-sm">At a glance</h2>
+      <dl>
+        {glance.map((g) => <div><dt>{g.label}</dt><dd>{g.value}</dd></div>)}
+      </dl>
+      {predatesAI && <p class="glance-note">Most of our projects pre-date our AI services. Tags show which of today's services each project's approach relates to.</p>}
+    </aside>
+  </section>
+
+  <section class="wrap challenge" aria-labelledby="challenge-title">
+    <h2 id="challenge-title" class="eyebrow">The Challenge</h2>
+    {challenge.map((b) => b.kind === "p" ? <p set:html={b.html} /> : <ol>{b.items.map((i) => <li set:html={i} />)}</ol>)}
+  </section>
+
+  <section class="bg-tint" aria-labelledby="outcomes-title">
+    <div class="wrap outcomes">
+      <h2 id="outcomes-title" class="eyebrow">Key Outcomes</h2>
+      {outcomes.map((b, i) => b.kind === "p"
+        ? <p class:list={[i === 0 ? "statement" : "after", { long: b.html.length > 130 }]} set:html={b.html} />
+        : (
+          <ol class="outcome-cards">
+            {b.items.map((item, n) => <li class="card lift"><span class="num" aria-hidden="true">{n + 1}</span><span set:html={item} /></li>)}
+          </ol>
+        ))}
+    </div>
+  </section>
+
+  {testimonial && (
+    <section class="quote-wrap" aria-label="Client testimonial">
+      <figure>
+        <svg aria-hidden="true" width="44" height="35" viewBox="0 0 40 32"><path d="M0 32V18C0 8 6 2 16 0l2 4C11 6 8 10 8 16h8v16zm22 0V18c0-10 6-16 16-18l2 4c-7 2-10 6-10 12h8v16z" fill="#A9AAD6" /></svg>
+        <blockquote>“{testimonial.quote}”</blockquote>
+        <figcaption>
+          <div class="logo"><img src={testimonial.logo} alt={testimonial.logoAlt} loading="lazy" /></div>
+          <div><div class="name">{testimonial.name}</div><div class="role">{testimonial.role}</div></div>
+        </figcaption>
+      </figure>
+    </section>
+  )}
+
+  <div class:list={["wrap", "ending", { spaced: !testimonial }]}>
+    <section class="difference" aria-labelledby="difference-title">
+      <h2 id="difference-title" class="eyebrow">Our Difference</h2>
+      {difference.map((b) => b.kind === "p"
+        ? <p class="statement small" set:html={b.html} />
+        : <ul class="ticks">{b.items.map((item) => <li><span class="tick" aria-hidden="true">✓</span><span set:html={item} /></li>)}</ul>)}
+    </section>
+    <section class="conclusion" aria-labelledby="conclusion-title">
+      <h2 id="conclusion-title" class="eyebrow">Conclusion</h2>
+      {conclusion.map((b) => b.kind === "p" ? <p set:html={b.html} /> : <ul>{b.items.map((i) => <li set:html={i} />)}</ul>)}
+    </section>
+  </div>
+
+  <section class="bg-white rule-t" aria-labelledby="related-title">
+    <div class="wrap related">
+      <div class="section-head"><h2 id="related-title">Related case studies</h2><a class="more" href={links.caseStudies}>All case studies →</a></div>
+      <div class="grid">{related.map((c) => <CaseCard card={caseCard(c)} />)}</div>
+    </div>
+  </section>
+
+  <PageCta title="Facing something similar?" text="A 30-minute conversation, no obligation." />
+</BaseLayout>
+
+<style>
+  .hero { position: relative; min-height: 460px; overflow: hidden; background: var(--navy); display: flex; isolation: isolate; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7); }
+  .hero-tint { position: absolute; inset: 0; background: linear-gradient(160deg, var(--indigo) 0%, var(--lavender) 100%); mix-blend-mode: color; opacity: 0.6; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(23, 34, 49, 0.88) 0%, rgba(23, 34, 49, 0.45) 70%, rgba(23, 34, 49, 0.6) 100%); }
+  /* Screenshots are busy, so soften them behind the title. */
+  .screenshot .hero-img { filter: saturate(0.7) blur(5px); transform: scale(1.04); }
+  .screenshot .hero-shade { background: linear-gradient(0deg, rgba(23, 34, 49, 0.92) 0%, rgba(23, 34, 49, 0.72) 100%); }
+  .hero-inner { position: relative; width: 100%; padding-top: 40px; padding-bottom: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+  .crumbs { font-size: 14px; color: #e4e4f4; }
+  .crumbs a { color: inherit; }
+  .crumbs span { color: #fff; }
+  .hero-copy { display: flex; flex-direction: column; gap: 16px; }
+  .hero .eyebrow { color: var(--lavender-pale); }
+  h1 { font-size: 60px; line-height: 1.05; color: #fff; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tag { font-size: 12.5px; font-weight: 600; color: var(--indigo); background: var(--tint); border-radius: 999px; padding: 5px 11px; }
+  .when { font-size: 14px; color: #e4e4f4; margin-left: 8px; }
+
+  h2.eyebrow { letter-spacing: 0.12em; }
+  .top { padding-top: 72px; padding-bottom: 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .intro { flex: 2 1 560px; min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 18px; font-size: 19px; line-height: 1.7; }
+  .glance { flex: 1 1 280px; background: var(--ground); gap: 14px; }
+  dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+  dt { color: var(--text-muted); }
+  dd { margin: 0; font-weight: 600; color: var(--navy); text-align: right; }
+  .glance-note { font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 12px; }
+
+  .challenge { padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 16px; font-size: 18px; line-height: 1.7; }
+  .challenge > p, .challenge > ol { max-width: 860px; margin: 0; }
+  .challenge ol { padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .challenge li::marker { color: var(--indigo); font-weight: 600; }
+
+  .outcomes { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 16px; }
+  .statement { font-size: 32px; line-height: 1.25; font-weight: 600; color: var(--navy); letter-spacing: -0.02em; max-width: 960px; }
+  .statement.long { font-size: 22px; line-height: 1.45; letter-spacing: -0.01em; }
+  .statement.small { font-size: 26px; }
+  .after { font-size: 17px; line-height: 1.7; max-width: 860px; margin-top: 12px; }
+  .outcome-cards { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
+  .outcome-cards li { flex: 1 1 300px; padding: 24px; flex-direction: row; gap: 16px; align-items: flex-start; font-size: 15.5px; line-height: 1.6; }
+  .num { flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--indigo); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+
+  .quote-wrap { max-width: 1000px; margin: 0 auto; padding: 80px var(--gutter); }
+  figure { margin: 0; background: var(--indigo); border-radius: 20px; padding: 48px 56px; display: flex; flex-direction: column; gap: 24px; }
+  blockquote { margin: 0; font-size: 24px; line-height: 1.55; color: #fff; font-weight: 500; }
+  figcaption { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .logo { width: 160px; height: 64px; background: #fff; border-radius: 10px; padding: 8px 14px; display: flex; align-items: center; justify-content: center; }
+  .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .name { font-weight: 600; color: #fff; font-size: 17px; }
+  .role { font-size: 14px; color: var(--lavender-pale); }
+
+  .ending { padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 56px; }
+  .ending.spaced { padding-top: 80px; }
+  .difference { flex: 1 1 520px; display: flex; flex-direction: column; gap: 12px; }
+  .conclusion { flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.7; }
+  .ticks { list-style: none; margin: 8px 0 0; padding: 0; }
+  .ticks li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.6; }
+  .tick { color: var(--indigo); font-weight: 700; }
+  .related { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 28px; }
+  .related h2 { font-size: 32px; }
+
+  @media (max-width: 900px) {
+    h1 { font-size: 46px; }
+    .statement { font-size: 27px; }
+    .statement.small { font-size: 23px; }
+    .statement.long { font-size: 20px; }
+    figure { padding: 40px; }
+  }
+  @media (max-width: 560px) {
+    .hero { min-height: 380px; }
+    .hero-inner { padding-top: 28px; padding-bottom: 32px; }
+    h1 { font-size: 36px; overflow-wrap: anywhere; }
+    .when { margin-left: 0; flex-basis: 100%; }
+    .top { padding-top: 48px; gap: 32px; }
+    .intro, .glance, .difference, .conclusion, .outcome-cards li { flex-basis: 100%; }
+    .intro, .challenge { font-size: 17px; }
+    .challenge { padding-top: 24px; padding-bottom: 48px; }
+    .outcomes, .related, .quote-wrap { padding-top: 48px; padding-bottom: 48px; }
+    .statement { font-size: 23px; }
+    .statement.small { font-size: 21px; }
+    figure { padding: 28px 24px; }
+    blockquote { font-size: 19px; }
+    .ending { padding-bottom: 48px; gap: 40px; }
+    .ending.spaced { padding-top: 48px; }
+    .related h2 { font-size: 27px; }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+// Shared page for the privacy policy and terms. Wording is in src/content.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { links } from "../data/site";
+
+interface Heading { depth: number; slug: string; text: string }
+interface Props { title: string; heading: string; eyebrow: string; description: string; html: string; headings: Heading[]; updated?: string }
+const { title, heading, eyebrow, description, headings, updated } = Astro.props;
+
+// The files start at heading level 3 or 4; the page needs them to start at level 2.
+const top = Math.min(...headings.map((h) => h.depth));
+const html = Astro.props.html
+  .replace(/<(\/?)h([1-6])/g, (_, slash: string, n: string) => `<${slash}h${Number(n) - top + 2}`)
+  .replaceAll("https://zenconsulting.co.nz/contact/", links.contact)
+  .replaceAll("https://zenconsulting.co.nz/privacy-policy/", links.privacy);
+const contents = headings.filter((h) => h.depth <= top + 1);
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap hero-inner">
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <span aria-current="page">{title}</span></nav>
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{heading}</h1>
+      {updated && <p class="updated">Last updated: {updated}</p>}
+    </div>
+  </section>
+  <div class="wrap cols">
+    <nav class="card toc" aria-labelledby="toc-title">
+      <h2 id="toc-title" class="eyebrow">On this page</h2>
+      {contents.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+    </nav>
+    <div class="prose" set:html={html} />
+  </div>
+</BaseLayout>
+
+<style>
+  .hero-inner { padding-top: 40px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: 52px; line-height: 1.1; }
+  .updated { font-size: 14px; color: var(--text-muted); }
+  .cols { padding-top: 16px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .toc { flex: 0 1 280px; padding: 24px; gap: 10px; background: var(--ground); }
+  .toc .eyebrow { font-size: 11.5px; letter-spacing: 0.12em; }
+  .toc a { font-size: 14px; line-height: 1.4; text-decoration: none; padding: 2px 0; }
+  .toc a:hover { text-decoration: underline; }
+  .prose { flex: 1 1 560px; min-width: 0; max-width: 760px; line-height: 1.75; }
+  .prose :global(h2) { font-size: 24px; margin: 36px 0 8px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h3) { font-size: 18px; margin: 28px 0 6px; }
+  .prose :global(h4) { font-size: 16px; margin: 20px 0 4px; letter-spacing: 0; }
+  .prose :global(p + p) { margin-top: 12px; }
+  .prose :global(ul) { padding-left: 22px; margin: 8px 0; }
+  @media (max-width: 900px) { .toc, .prose { flex: 1 1 100%; } .cols { gap: 32px; } }
+  @media (max-width: 560px) { .hero-inner { padding-top: 28px; } h1 { font-size: 36px; } .cols { padding-bottom: 56px; } }
+</style>

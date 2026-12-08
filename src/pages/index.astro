@@ -1,0 +1,400 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Testimonials from "../components/Testimonials.astro";
+import MethodDiagram from "../components/MethodDiagram.astro";
+import { links, services } from "../data/site";
+import { slugify } from "../lib/content";
+
+const stats = [
+  {
+    value: 52, suffix: "%", colour: "indigo",
+    text: "of NZ businesses use AI, and a further 18% plan to.",
+    source: "MBIE / Stats NZ, SOBO 2026",
+    href: "https://www.mbie.govt.nz/about/news/new-zealand-businesses-report-productivity-gains-from-ai",
+  },
+  {
+    value: 88, suffix: "%", colour: "indigo",
+    text: "of organisations worldwide now use AI in at least one business function.",
+    source: "Stanford AI Index 2026",
+    href: "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+  },
+  {
+    value: 2, suffix: "%", colour: "navy",
+    text: "of boards surveyed have a formal AI governance framework.",
+    source: "Cited by the Institute of Directors, 2026",
+    href: "https://www.iod.org.nz/news/articles/boards-face-an-ai-judgement-curve",
+  },
+];
+
+const proof = [
+  { value: 5, suffix: " days", label: "from idea to live app" },
+  { value: 3000, suffix: "+", label: "contacts moved across" },
+  { value: 560, suffix: "+", label: "automated checks" },
+  { value: 30, prefix: "~", label: "rounds of changes" },
+];
+
+const methods = [
+  { id: "lean-before-ai", name: "Lean before AI", text: "AI makes bad processes faster and more expensive. Simplify first." },
+  { id: "see-it-then-decide", name: "See it, then decide", text: "Working versions the same day, so decisions are made on something real." },
+  { id: "protecting-the-data", name: "Protecting the data", text: "Every change to live data is backed up, staged and checked." },
+] as const;
+
+// Case study and article links point at the URLs planned for stage 3.
+const featuredCases = [
+  { title: "Electricity Utilities", industry: "Energy & utilities", image: "/images/project/utilities2.webp", href: "/case-studies/electricity-utilities-1/" },
+  { title: "Regional Bank", industry: "Financial services", image: "/images/project/bank.webp", href: "/case-studies/regional-bank/" },
+  { title: "Local Government", industry: "Public sector", image: "/images/project/tasman.webp", href: "/case-studies/local-government/" },
+];
+
+const industries = [
+  { name: "Energy & utilities", icon: `<path d="M13 2 L5 13 H11 L10 22 L19 10 H13 Z"/>` },
+  { name: "Financial services", icon: `<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 10v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4"/><path d="M5 14v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4"/>` },
+  { name: "Healthcare", icon: `<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 11.5h2.5l1.2-2.2 1.8 4.4 1.2-2.2h2.3"/>` },
+  { name: "Manufacturing", icon: `<path d="M3 21V11l5 3V11l5 3V11l5 3V5h3v16Z"/><path d="M7 18h2M11 18h2M15 18h2"/>` },
+  { name: "Agriculture", icon: `<path d="M12 21V11"/><path d="M12 12C12 7 8 4 4 4c0 4.5 3 8 8 8z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M7 21h10"/>` },
+  { name: "Professional services", icon: `<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 12h18"/><path d="M11 12v2h2v-2"/>` },
+  { name: "Public sector", icon: `<path d="M3 9 12 4l9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9"/><path d="M3 21h18M4 18h16"/>` },
+];
+
+const articles = [
+  { category: "AI Build", title: "Building with AI: faster, but not on autopilot", date: "November 2026", href: "/insights/building-with-ai/" },
+  { category: "Process excellence", title: "AI makes bad processes worse", date: "April 2026", href: "/insights/ai-makes-bad-processes-worse/" },
+  { category: "Governance", title: "Surge in technology partners", date: "November 2025", href: "/insights/surge-in-technology-partners/" },
+];
+const zenCrmStory = articles[0].href;
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero" data-reveal>
+    <svg class="swoosh" aria-hidden="true" viewBox="0 0 1440 640" preserveAspectRatio="none">
+      <path d="M-40 600 C 60 510 170 480 150 550 C 130 625 20 636 70 580 C 160 480 520 550 820 600 C 1080 640 1300 630 1470 410" fill="none" stroke="#2E3092" stroke-opacity=".14" stroke-width="4" stroke-linecap="round" />
+    </svg>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Lean + AI advisory · Aotearoa New Zealand</span>
+        <h1>Make AI pay off, <span class="accent">safely.</span></h1>
+        <p class="lede">You bring the knowledge of your business. AI brings the speed. We make sure the two meet.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={links.assessment}>Take the 5-minute AI Self-Assessment</a>
+          <a class="btn btn-outline-navy" href={links.bookCall}>Book a 30-minute call</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <span class="eyebrow" style="color:#4A4D8C">Our approach · Lean before AI</span>
+        <svg viewBox="0 0 420 340" role="img" aria-label="A tangled process becomes one clean line: simplify, digitise, automate with AI">
+          <path class="dl" d="M18 170 C40 70 80 280 105 150 S150 60 130 210 S90 250 170 170 L398 170" fill="none" stroke="#2E3092" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <g class="pp" style="animation-delay:1.5s"><circle cx="200" cy="170" r="13" fill="#fff" stroke="#2E3092" stroke-width="4" /></g>
+          <g class="pp" style="animation-delay:1.9s"><circle cx="295" cy="170" r="13" fill="#fff" stroke="#2E3092" stroke-width="4" /></g>
+          <path class="pp" d="M392 142 L399 162 L419 170 L399 178 L392 198 L385 178 L365 170 L385 162 Z" fill="#172231" style="animation-delay:2.3s" />
+          <g font-family="Inter Variable,Inter,system-ui,sans-serif" text-anchor="middle">
+            <g class="si" style="animation-delay:1.6s"><text x="200" y="128" font-size="15" font-weight="600" fill="#172231">Simplify</text><text x="200" y="110" font-size="12" fill="#5B6070">Remove waste</text></g>
+            <g class="si" style="animation-delay:2s"><text x="295" y="218" font-size="15" font-weight="600" fill="#172231">Digitise</text><text x="295" y="236" font-size="12" fill="#5B6070">One standard process</text></g>
+            <g class="si" style="animation-delay:2.4s"><text x="370" y="128" font-size="15" font-weight="600" fill="#172231">Automate</text><text x="370" y="110" font-size="12" fill="#5B6070">with AI</text></g>
+            <text x="80" y="300" font-size="12" fill="#5B6070" class="si" style="animation-delay:.4s">Today's process</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market statistics -->
+  <section aria-labelledby="stats-title" class="bg-white rule-y">
+    <div class="wrap stats">
+      <h2 id="stats-title" class="stats-title">AI is everywhere. Oversight isn't.</h2>
+      <div class="grid stat-grid">
+        {stats.map((s) => (
+          <div class:list={["stat", s.colour]}>
+            <div class="stat-num" data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</div>
+            <p>{s.text}</p>
+            <a href={s.href} target="_blank" rel="noopener" class="source">{s.source}<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Services</span>
+          <h2 id="services-title" class="h2">Five ways we help you get value from AI</h2>
+        </div>
+      </div>
+      <div class="grid">
+        {services.map((s) => (
+          <a class="card" href={s.href}>
+            <strong class="card-title">{s.name}</strong>
+            <span class="card-text">{s.summary}</span>
+            <span class="more">Learn more →</span>
+          </a>
+        ))}
+        <div class="start-card">
+          <strong class="card-title">Not sure where to start?</strong>
+          <span>Ten quick questions show where you stand and which of these to focus on first.</span>
+          <a class="btn btn-white" href={links.assessment}>Start the self-assessment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof: Zen CRM -->
+  <section aria-labelledby="proof-title" class="bg-navy">
+    <div class="wrap section proof">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="color:#A9AAD6">We do it ourselves first</span>
+          <h2 id="proof-title" class="proof-title">We built our own sales and billing system with AI</h2>
+        </div>
+        <a href={zenCrmStory} class="proof-link">Read the story →</a>
+      </div>
+      <div class="grid proof-grid">
+        {proof.map((p) => (
+          <div class="proof-item">
+            <div class="proof-num" data-count={p.value} data-prefix={p.prefix} data-suffix={p.suffix}>{p.prefix}{p.value.toLocaleString("en-NZ")}{p.suffix}</div>
+            <div class="proof-label">{p.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach" aria-labelledby="approach-title" data-reveal>
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Our approach</span>
+          <h2 id="approach-title" class="h2">Practical methods, built from real projects</h2>
+        </div>
+        <a href={links.approach} class="more">See all our methods →</a>
+      </div>
+      <div class="grid">
+        {methods.map((m) => (
+          <div class="card lift method">
+            <MethodDiagram method={m.id} />
+            <strong class="card-title method-title">{m.name}</strong>
+            <span class="card-text">{m.text}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Case studies -->
+  <section id="cases" aria-labelledby="cases-title" class="bg-white rule-t" data-reveal>
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Case studies</span>
+          <h2 id="cases-title" class="h2">Trusted on complex transformations</h2>
+        </div>
+        <a href={links.caseStudies} class="more">All case studies →</a>
+      </div>
+      <div class="grid">
+        {featuredCases.map((c) => (
+          <a class="card case-card" href={c.href}>
+            <div class="duo"><img src={c.image} alt="" loading="lazy" /></div>
+            <div class="case-body">
+              <span class="eyebrow eyebrow-sm">{c.industry}</span>
+              <strong class="card-title case-title">{c.title}</strong>
+              <span class="more">Read the case study →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="industries">
+        <p class="count-line"><span class="count-num" data-count="16">16</span> <span>case studies across seven industries</span></p>
+        <ul class="industry-tiles">
+          {industries.map((ind, i) => (
+            <li>
+              <a class="card lift fi industry" href={`${links.caseStudies}?industry=${slugify(ind.name)}`} style={`animation-delay:${(i + 1) / 10}s`}>
+                <span class="industry-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+                    <g fill="none" stroke="#2E3092" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={ind.icon} />
+                  </svg>
+                </span>
+                <span class="industry-name">{ind.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <!-- Insights -->
+  <section id="insights" aria-labelledby="insights-title">
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Insights</span>
+          <h2 id="insights-title" class="h2">Practical thinking on AI and change</h2>
+        </div>
+      </div>
+      <div class="grid">
+        {articles.map((a) => (
+          <a class="card" href={a.href}>
+            <span class="eyebrow eyebrow-sm">{a.category}</span>
+            <strong class="card-title">{a.title}</strong>
+            <span class="article-date">{a.date}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section aria-labelledby="about-title" class="bg-tint">
+    <div class="wrap about">
+      <div class="portrait">
+        <img src="/images/about/rowan-teh-portrait-cutout.png" alt="Rowan Teh, founder of Zen Consulting" width="630" height="1000" loading="lazy" />
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">About</span>
+        <h2 id="about-title" class="about-title">Independent advice, nearly 30 years in the making</h2>
+        <p>Rowan Teh founded Zen Consulting in 2009 after Director-level roles at global management and technology consulting firms. He advises CEOs, CFOs and boards across New Zealand, Australia, the USA and the Middle East on strategy, process and technology, and now on making AI pay off safely.</p>
+        <ul class="badges">
+          <li>Anthropic Claude certified</li>
+          <li>Lean Six Sigma Black Belt</li>
+          <li>PMP</li>
+          <li>ICAgile certified</li>
+        </ul>
+        <a href={links.about} class="more">More about Rowan →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact call to action -->
+  <section id="contact" aria-labelledby="cta-title" class="bg-indigo">
+    <div class="wrap cta">
+      <div class="cta-copy">
+        <h2 id="cta-title">Let's talk about where AI fits for you</h2>
+        <p>A 30-minute conversation, no obligation.</p>
+      </div>
+      <div class="cta-buttons">
+        <a class="btn btn-white" href={links.bookCall}>Book a call</a>
+        <a class="btn btn-ghost-white" href={links.contact}>Send a message</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero { background: linear-gradient(180deg, #fff 0%, var(--ground) 100%); position: relative; overflow: hidden; }
+  .swoosh { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .swoosh path { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: draw 3s ease-out 0.2s forwards; }
+  @keyframes draw { from { stroke-dashoffset: 2200; } to { stroke-dashoffset: 0; } }
+  .dl { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawL 2.4s ease-out forwards; }
+  @keyframes drawL { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .swoosh path, .dl { stroke-dashoffset: 0; } }
+
+  .hero-inner {
+    padding-top: 96px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; position: relative;
+  }
+  .hero-copy { flex: 1 1 540px; display: flex; flex-direction: column; gap: 28px; }
+  h1 { font-size: 64px; line-height: 1.05; letter-spacing: -0.01em; }
+  .accent { color: var(--indigo); }
+  .lede { font-size: 21px; line-height: 1.55; color: var(--text-soft); max-width: 560px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
+  .hero-panel {
+    flex: 1 1 400px; background: var(--tint); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .hero-panel svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  /* Stats */
+  .stats { padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 32px; }
+  .stats-title { font-size: 34px; }
+  .stat-grid > * { flex-basis: 300px; }
+  .stat { border-top: 3px solid var(--indigo); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .stat.navy { border-top-color: var(--navy); }
+  .stat-num { font-size: 60px; font-weight: 600; line-height: 1; color: var(--indigo); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat.navy .stat-num { color: var(--navy); }
+  .stat p { font-size: 16px; line-height: 1.5; }
+  .source { font-size: 13px; color: var(--text-muted); }
+
+  /* Services */
+  .start-card {
+    border-radius: 12px; padding: 28px; background: var(--indigo); color: #e4e4f4; display: flex; flex-direction: column;
+    gap: 12px; justify-content: space-between; font-size: 15px; line-height: 1.6;
+  }
+  .start-card .card-title { color: #fff; }
+  .start-card .btn { align-self: flex-start; }
+
+  /* Proof */
+  .proof { padding-top: 80px; padding-bottom: 80px; }
+  .proof-title { font-size: 38px; line-height: 1.2; color: #fff; }
+  .proof-link { color: #fff; font-weight: 600; text-decoration: none; }
+  .proof-link:hover { color: var(--lavender-pale); }
+  .proof-grid > * { flex-basis: 200px; }
+  .proof-item { border-left: 2px solid #4a4d8c; padding-left: 20px; }
+  .proof-num { font-size: 52px; font-weight: 600; color: #fff; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .proof-label { color: var(--lavender-pale); }
+
+  /* Methods */
+  .method { gap: 16px; }
+  .method-title { font-size: 22px; }
+
+  /* Case studies */
+  .case-card { padding: 0; overflow: hidden; gap: 0; }
+  .case-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .case-title { font-size: 22px; }
+  .industries { display: flex; flex-direction: column; gap: 20px; }
+  .count-line { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 17px; color: var(--text-soft); }
+  .count-num { font-size: 40px; font-weight: 600; color: var(--indigo); line-height: 1; }
+  .industry-tiles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+  .industry-tiles li { flex: 1 1 140px; display: flex; }
+  .industry { flex: 1; padding: 24px 16px; align-items: center; gap: 14px; text-align: center; }
+  .industry-icon {
+    width: 60px; height: 60px; border-radius: 50%; background: var(--tint); display: flex; align-items: center; justify-content: center;
+  }
+  .industry-name { font-size: 15px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+
+  /* Insights */
+  .article-date { font-size: 14px; color: var(--text-muted); margin-top: auto; }
+
+  /* About */
+  .about { padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .portrait { flex: 0 1 360px; width: 360px; max-width: 100%; aspect-ratio: 360 / 440; position: relative; }
+  .portrait img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 100%; width: auto; max-width: none; display: block; }
+  .about-copy { flex: 1 1 480px; display: flex; flex-direction: column; gap: 18px; }
+  .about-title { font-size: 40px; line-height: 1.2; }
+  .about-copy p { font-size: 17px; line-height: 1.7; color: var(--text-soft); }
+  .badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; color: var(--indigo); }
+  .badges li { background: #fff; border-radius: 999px; padding: 7px 14px; }
+
+  /* Contact CTA */
+  .cta { padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+  .cta-copy { display: flex; flex-direction: column; gap: 10px; flex: 1 1 480px; }
+  .cta h2 { font-size: 40px; line-height: 1.2; color: #fff; }
+  .cta p { color: #e4e4f4; font-size: 18px; }
+  .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 900px) {
+    .hero-inner { padding-top: 64px; padding-bottom: 64px; gap: 40px; }
+    h1 { font-size: 48px; }
+    .lede { font-size: 19px; }
+    .hero-panel { padding: 28px; }
+    .proof-title, .about-title, .cta h2 { font-size: 32px; }
+    .stat-num { font-size: 52px; }
+    .proof-num { font-size: 44px; }
+    .about { padding-top: 64px; padding-bottom: 64px; }
+    .portrait { order: 2; margin: 0 auto; width: 300px; }
+  }
+  @media (max-width: 560px) {
+    .hero-inner { padding-top: 48px; padding-bottom: 48px; }
+    .hero-copy, .hero-panel, .about-copy, .cta-copy { flex-basis: 100%; }
+    h1 { font-size: 40px; }
+    .hero-ctas .btn, .cta-buttons .btn { flex: 1 1 100%; }
+    .hero-panel { padding: 20px; }
+    .stats-title { font-size: 28px; }
+    .proof-title, .about-title, .cta h2 { font-size: 28px; }
+    .stat-grid > *, .proof-grid > * { flex-basis: 100%; }
+    .portrait { width: 260px; }
+  }
+</style>

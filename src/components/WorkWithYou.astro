@@ -1,0 +1,29 @@
+---
+// "How we work with you": shared by About and Our approach.
+interface Props { eyebrow?: string }
+const { eyebrow } = Astro.props;
+const items = [
+  { label: "Our purpose", text: "To help you drive value from initiatives in a calm and methodical way, or to be Zen." },
+  { label: "Our approach", text: `Seek first to understand. We start with your "why" before recommending the "how".` },
+  { label: "Our promise", text: "We challenge respectfully, stay transparent and aren't order takers." },
+];
+---
+
+<section class="bg-tint" aria-labelledby="work-title">
+  <div class="wrap section">
+    <div class="head">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2 id="work-title" class="h2">How we work with you</h2>
+    </div>
+    <div class="grid">
+      {items.map((i) => <div class="card lift"><h3 class="eyebrow eyebrow-sm">{i.label}</h3><p>{i.text}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .head { display: flex; flex-direction: column; gap: 10px; }
+  .grid > * { flex-basis: 300px; }
+  h3 { letter-spacing: 0.12em; }
+  p { font-size: 17px; line-height: 1.6; color: var(--navy); }
+</style>

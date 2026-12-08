@@ -1,0 +1,82 @@
+---
+// All six method diagrams. The three used on the homepage come from MethodDiagram;
+// the other three are drawn here.
+import MethodDiagram from "./MethodDiagram.astro";
+import type { MethodId } from "../data/servicePages";
+interface Props { method: MethodId }
+const { method } = Astro.props;
+const font = "Inter Variable,Inter,system-ui,sans-serif";
+---
+
+{(method === "lean-before-ai" || method === "see-it-then-decide" || method === "protecting-the-data") && <MethodDiagram method={method} />}
+
+{method === "five-ai-decisions" && (
+  <div class="diagram">
+    <svg viewBox="0 0 320 135" role="img" aria-label="The five AI decisions: tools, scope, data rules, accountability and oversight, owned by your leadership">
+      <path class="d" d="M160 68 L160 26" stroke="#8182BD" stroke-width="2" style="animation-delay:.2s" />
+      <path class="d" d="M160 68 L250 55" stroke="#8182BD" stroke-width="2" style="animation-delay:.32s" />
+      <path class="d" d="M160 68 L216 102" stroke="#8182BD" stroke-width="2" style="animation-delay:.44s" />
+      <path class="d" d="M160 68 L104 102" stroke="#8182BD" stroke-width="2" style="animation-delay:.56s" />
+      <path class="d" d="M160 68 L70 55" stroke="#8182BD" stroke-width="2" style="animation-delay:.68s" />
+      <g class="pp" style="animation-delay:.1s" font-family={font} font-size="9" font-weight="700" fill="#fff" text-anchor="middle">
+        <circle cx="160" cy="68" r="25" fill="#172231" />
+        <text x="160" y="66">YOUR</text>
+        <text x="160" y="77">CALL</text>
+      </g>
+      <g fill="#2E3092">
+        <circle class="pp" cx="160" cy="26" r="7" style="animation-delay:.6s" />
+        <circle class="pp" cx="250" cy="55" r="7" style="animation-delay:.75s" />
+        <circle class="pp" cx="216" cy="102" r="7" style="animation-delay:.9s" />
+        <circle class="pp" cx="104" cy="102" r="7" style="animation-delay:1.05s" />
+        <circle class="pp" cx="70" cy="55" r="7" style="animation-delay:1.2s" />
+      </g>
+      <g font-family={font} font-size="12" font-weight="600" fill="#4A4D8C">
+        <text class="pp" x="160" y="14" text-anchor="middle" style="animation-delay:.7s">Tools</text>
+        <text class="pp" x="262" y="59" style="animation-delay:.85s">Scope</text>
+        <text class="pp" x="228" y="120" style="animation-delay:1s">Data rules</text>
+        <text class="pp" x="92" y="120" text-anchor="end" style="animation-delay:1.15s">Accountability</text>
+        <text class="pp" x="58" y="59" text-anchor="end" style="animation-delay:1.3s">Oversight</text>
+      </g>
+    </svg>
+  </div>
+)}
+
+{method === "align-equip-sustain" && (
+  <div class="diagram">
+    <svg viewBox="0 0 320 135" role="img" aria-label="Align, equip, sustain, measured throughout">
+      <circle class="pp" cx="80" cy="54" r="42" fill="#C9CBE6" fill-opacity=".85" style="animation-delay:.2s" />
+      <circle class="pp" cx="160" cy="54" r="42" fill="#8182BD" fill-opacity=".8" style="animation-delay:.5s" />
+      <circle class="pp" cx="240" cy="54" r="42" fill="#2E3092" fill-opacity=".9" style="animation-delay:.8s" />
+      <g font-family={font} font-size="13" font-weight="700" text-anchor="middle">
+        <text class="pp" x="72" y="58" fill="#172231" style="animation-delay:.3s">Align</text>
+        <text class="pp" x="160" y="58" fill="#fff" style="animation-delay:.6s">Equip</text>
+        <text class="pp" x="248" y="58" fill="#fff" style="animation-delay:.9s">Sustain</text>
+      </g>
+      <path class="d" d="M38 116 H282" stroke="#172231" stroke-width="3" stroke-linecap="round" style="animation-delay:1.1s" />
+      <path class="pp" d="M282 116 l-7 -5 v10 z" fill="#172231" style="animation-delay:1.8s" />
+      <text class="pp" x="160" y="132" text-anchor="middle" font-family={font} font-size="11.5" font-weight="600" fill="#4A4D8C" style="animation-delay:1.6s">Measured throughout: people and numbers</text>
+    </svg>
+  </div>
+)}
+
+{method === "evidence-before-commitment" && (
+  <div class="diagram">
+    <svg viewBox="0 0 320 135" role="img" aria-label="Evidence before commitment: scope, evidence, test, recommend">
+      <path class="pp" d="M8 12 L296 46 L296 82 L8 116 Z" fill="#EEEEF8" style="animation-delay:.1s;transform-origin:left" />
+      <path class="d" d="M40 64 H262" stroke="#8182BD" stroke-width="2.5" stroke-linecap="round" style="animation-delay:.3s" />
+      <circle class="pp" cx="40" cy="64" r="9" fill="#C9CBE6" style="animation-delay:.5s" />
+      <circle class="pp" cx="114" cy="64" r="9" fill="#8182BD" style="animation-delay:.75s" />
+      <circle class="pp" cx="188" cy="64" r="9" fill="#2E3092" style="animation-delay:1s" />
+      <g class="pp" style="animation-delay:1.3s">
+        <path d="M276 46 L294 64 L276 82 L258 64 Z" fill="#172231" />
+        <path d="M269 64.5 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g font-family={font} font-size="12" font-weight="600" fill="#4A4D8C" text-anchor="middle">
+        <text x="40" y="40">Scope</text>
+        <text x="114" y="100">Evidence</text>
+        <text x="188" y="40">Test</text>
+        <text x="276" y="106">Recommend</text>
+      </g>
+    </svg>
+  </div>
+)}

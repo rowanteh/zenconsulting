@@ -1,0 +1,126 @@
+---
+// Insights list: the latest article, then the rest with topic filters. Content: src/content/insights
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import InsightCard from "../../components/InsightCard.astro";
+import { links } from "../../data/site";
+import { getInsights, insightHref, readingTime, shortDate, slugify } from "../../lib/content";
+
+const [latest, ...rest] = await getInsights();
+const topics = ["AI", "Process & Lean", "Technology partners"];
+---
+
+<BaseLayout title="Insights" description="Practical thinking on AI, process and change: lessons from real projects, written for leaders who want AI to pay off safely.">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <span aria-current="page">Insights</span></nav>
+      <span class="eyebrow">Insights</span>
+      <h1>Practical thinking on AI, process and change</h1>
+      <p class="lede">Lessons from real projects, written for leaders who want AI to pay off safely.</p>
+    </div>
+  </section>
+
+  <section class="wrap latest" aria-label="Latest article">
+    <a class="card feature" href={insightHref(latest)}>
+      <div class="duo"><img src={latest.data.image} alt="" /></div>
+      <div class="feature-copy">
+        <span class="eyebrow eyebrow-sm">Latest · {latest.data.category}</span>
+        <h2>{latest.data.title}</h2>
+        <span class="summary">{latest.data.summary}</span>
+        <span class="date">{shortDate(latest.data.date)} · {readingTime(latest)}</span>
+        <span class="more">Read the article →</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="wrap list" aria-labelledby="more-title">
+    <h2 id="more-title" class="visually-hidden">More articles</h2>
+    <div class="filter" id="topic-filter" role="group" aria-label="Filter by topic">
+      <button type="button" class="chip" data-value="" aria-pressed="true">All</button>
+      {topics.map((t) => <button type="button" class="chip" data-value={slugify(t)} aria-pressed="false">{t}</button>)}
+    </div>
+    <p class="visually-hidden" id="topic-count" aria-live="polite"></p>
+    <ul class="cards">
+      {rest.map((a) => <li data-topics={a.data.topics.map(slugify).join(" ")}><InsightCard article={a} /></li>)}
+    </ul>
+  </section>
+
+  <section class="bg-tint" aria-labelledby="follow-title">
+    <div class="wrap follow">
+      <div class="follow-copy">
+        <h2 id="follow-title">Get new insights as they’re published</h2>
+        <p>Follow Zen Consulting on LinkedIn, or take the AI Self-Assessment to see where you stand.</p>
+      </div>
+      <div class="follow-ctas">
+        <a class="btn btn-primary" href={links.linkedin} target="_blank" rel="noopener">Follow on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="btn btn-outline" href={links.assessment}>AI Self-Assessment</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>("#topic-filter .chip")];
+  const cards = [...document.querySelectorAll<HTMLElement>(".cards > li")];
+  const count = document.getElementById("topic-count")!;
+  chips.forEach((chip) =>
+    chip.addEventListener("click", () => {
+      const value = chip.dataset.value;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      cards.forEach((card) => (card.hidden = Boolean(value) && !card.dataset.topics!.split(" ").includes(value!)));
+      const shown = cards.filter((c) => !c.hidden).length;
+      count.textContent = shown === 1 ? "1 article" : `${shown} articles`;
+    })
+  );
+</script>
+
+<style>
+  .hero { background: linear-gradient(180deg, #fff 0%, var(--ground) 100%); }
+  .hero-inner { padding-top: 40px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 20px; }
+  .crumbs { font-size: 14px; color: var(--text-muted); }
+  .crumbs a { color: inherit; }
+  .crumbs span { color: var(--navy); }
+  h1 { font-size: 56px; line-height: 1.08; max-width: 820px; }
+  .lede { font-size: 19px; line-height: 1.65; color: var(--text-soft); max-width: 720px; }
+  .latest { padding-top: 8px; padding-bottom: 40px; }
+  .feature { padding: 0; overflow: hidden; flex-direction: row; flex-wrap: wrap; gap: 0; }
+  .feature .duo { flex: 1 1 520px; height: auto; min-height: 340px; }
+  .feature .duo img { position: absolute; inset: 0; }
+  .feature-copy { flex: 1 1 420px; padding: 40px; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+  .feature h2 { font-size: 34px; line-height: 1.2; }
+  .summary { font-size: 17px; line-height: 1.65; color: var(--text-soft); }
+  .date { font-size: 13px; color: var(--text-muted); }
+  .list { padding-top: 16px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 24px; }
+  .filter { display: flex; flex-wrap: wrap; gap: 10px; }
+  :global(html:not(.js)) .filter { display: none; }
+  .chip {
+    font: 600 14px var(--font); border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer;
+    background: #fff; color: var(--navy); border: 1.5px solid var(--lavender-pale); transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .chip:hover { border-color: var(--indigo); }
+  .chip[aria-pressed="true"] { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .cards > li { display: flex; min-width: 0; animation: slideIn 0.45s ease-out both; }
+  .cards > li[hidden] { display: none; }
+  .follow { padding-top: 64px; padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .follow-copy { flex: 1 1 480px; display: flex; flex-direction: column; gap: 8px; color: var(--text-soft); }
+  .follow h2 { font-size: 30px; line-height: 1.2; }
+  .follow-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 900px) {
+    h1 { font-size: 44px; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .list { padding-bottom: 72px; }
+  }
+  @media (max-width: 600px) {
+    .hero-inner { padding-top: 28px; padding-bottom: 32px; }
+    h1 { font-size: 36px; }
+    .cards { grid-template-columns: 1fr; }
+    .feature .duo { flex-basis: 100%; min-height: 220px; }
+    .feature-copy { flex-basis: 100%; padding: 24px; }
+    .feature h2 { font-size: 26px; }
+    .follow { padding-top: 48px; padding-bottom: 48px; }
+    .follow-copy, .follow-ctas .btn { flex-basis: 100%; }
+    .follow h2 { font-size: 26px; }
+    .list { padding-bottom: 56px; }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { links } from "../data/site";
+---
+
+<BaseLayout title="Page not found" noindex>
+  <section class="page-hero">
+    <div class="inner">
+      <div class="art">
+        <svg viewBox="0 0 320 160" role="img" aria-label="A tangled path that loses its way">
+          <path d="M20 120 C60 40 100 150 140 80 S200 20 180 110 S120 150 160 60 S260 40 250 100" fill="none" stroke="#8182BD" stroke-width="5" stroke-linecap="round" />
+          <circle cx="250" cy="100" r="9" fill="#2E3092" />
+          <text x="275" y="72" font-family="Inter Variable,Inter,system-ui,sans-serif" font-size="40" font-weight="700" fill="#172231">?</text>
+        </svg>
+      </div>
+      <div class="copy">
+        <span class="eyebrow">Error 404</span>
+        <h1>This page took a wrong turn</h1>
+        <p class="lede">The page you’re looking for has moved or no longer exists. Our website has been redesigned, so some old links have changed.</p>
+        <div class="ctas"><a class="btn btn-primary" href="/">Go to the homepage</a><a class="btn btn-outline-navy" href={links.contact}>Contact us</a></div>
+        <nav aria-labelledby="popular">
+          <h2 id="popular">Popular pages</h2>
+          <ul>
+            <li><a href="/services/ai-governance/">AI Governance</a></li>
+            <li><a href="/services/ai-process-readiness/">AI Process Readiness</a></li>
+            <li><a href={links.caseStudies}>Case studies</a></li>
+            <li><a href={links.insights}>Insights</a></li>
+            <li><a href={links.assessment}>AI Self-Assessment</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .inner { max-width: 1000px; margin: 0 auto; padding: 96px var(--gutter) 120px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .art { flex: 1 1 340px; min-width: 0; background: var(--tint); border-radius: 20px; padding: 36px; }
+  .art svg { width: 100%; height: auto; display: block; }
+  .copy { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  h1 { font-size: 48px; line-height: 1.1; }
+  .lede { font-size: 18px; line-height: 1.65; color: var(--text-soft); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  nav { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  h2 { font-size: 13px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; }
+  @media (max-width: 560px) {
+    .inner { padding-top: 40px; padding-bottom: 64px; gap: 32px; }
+    .art, .copy { flex-basis: 100%; }
+    .art { padding: 24px; }
+    h1 { font-size: 36px; }
+  }
+</style>

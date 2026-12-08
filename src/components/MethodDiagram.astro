@@ -1,0 +1,74 @@
+---
+// Animated method diagrams. The other three methods are added with the Our approach page (stage 4).
+interface Props {
+  method: "lean-before-ai" | "see-it-then-decide" | "protecting-the-data";
+}
+const { method } = Astro.props;
+---
+
+<div class="diagram">
+  {method === "lean-before-ai" && (
+    <svg viewBox="0 0 320 130" role="img" aria-label="Steps: simplify, digitise, then automate with AI">
+      <rect class="gr" x="20" y="84" width="88" height="34" rx="6" fill="#C9CBE6" style="animation-delay:.2s" />
+      <rect class="gr" x="116" y="60" width="88" height="58" rx="6" fill="#8182BD" style="animation-delay:.5s" />
+      <rect class="gr" x="212" y="36" width="88" height="82" rx="6" fill="#2E3092" style="animation-delay:.8s" />
+      <path class="pp" d="M256 6 L260 16 L270 20 L260 24 L256 34 L252 24 L242 20 L252 16 Z" fill="#172231" style="animation-delay:1.3s" />
+      <g font-family="Inter Variable,Inter,system-ui,sans-serif" font-weight="600" font-size="12" text-anchor="middle">
+        <text x="64" y="106" fill="#172231">Simplify</text>
+        <text x="160" y="106" fill="#fff">Digitise</text>
+        <text x="256" y="106" fill="#fff">Automate</text>
+      </g>
+    </svg>
+  )}
+
+  {method === "see-it-then-decide" && (
+    <svg viewBox="0 0 320 130" role="img" aria-label="See it, then decide: a loop of describe, see, react and adjust">
+      <path class="d" d="M160 22 A43 43 0 1 1 159.9 22" fill="none" stroke="#8182BD" stroke-width="2.5" />
+      <g fill="#2E3092">
+        <circle class="pp" cx="160" cy="22" r="7" style="animation-delay:.6s" />
+        <circle class="pp" cx="203" cy="65" r="7" style="animation-delay:.8s" />
+        <circle class="pp" cx="160" cy="108" r="7" style="animation-delay:1s" />
+        <circle class="pp" cx="117" cy="65" r="7" style="animation-delay:1.2s" />
+      </g>
+      <circle class="mv" r="4.5" fill="#172231">
+        <animateMotion dur="6s" repeatCount="indefinite" path="M160 22 A43 43 0 1 1 159.9 22" />
+      </circle>
+      <g font-family="Inter Variable,Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#4A4D8C">
+        <text x="174" y="18">Describe</text>
+        <text x="216" y="69">See</text>
+        <text x="174" y="124">React</text>
+        <text x="104" y="69" text-anchor="end">Adjust</text>
+      </g>
+    </svg>
+  )}
+
+  {method === "protecting-the-data" && (
+    <svg viewBox="0 0 320 130" role="img" aria-label="Protecting the data: back up, stage, check, then go live">
+      <path class="d" d="M40 55 H280" fill="none" stroke="#8182BD" stroke-width="2.5" stroke-linecap="round" />
+      <g class="pp" style="animation-delay:.4s">
+        <circle cx="40" cy="55" r="18" fill="#fff" stroke="#2E3092" stroke-width="2.5" />
+        <path d="M40 45 L48 48.5 V55 C48 60.5 44.5 63.5 40 65.5 C35.5 63.5 32 60.5 32 55 V48.5 Z" fill="#2E3092" />
+      </g>
+      <g class="pp" style="animation-delay:.7s">
+        <circle cx="120" cy="55" r="18" fill="#fff" stroke="#2E3092" stroke-width="2.5" />
+        <path d="M120 45 L130 50.5 L120 56 L110 50.5 Z" fill="#2E3092" />
+        <path d="M110 56.5 L120 62 L130 56.5" fill="none" stroke="#2E3092" stroke-width="2.5" stroke-linejoin="round" />
+      </g>
+      <g class="pp" style="animation-delay:1s">
+        <circle cx="200" cy="55" r="18" fill="#fff" stroke="#2E3092" stroke-width="2.5" />
+        <circle cx="197.5" cy="52.5" r="6" fill="none" stroke="#2E3092" stroke-width="2.5" />
+        <path d="M202 57 L207.5 62.5" stroke="#2E3092" stroke-width="3" stroke-linecap="round" />
+      </g>
+      <g class="pp" style="animation-delay:1.3s">
+        <circle cx="280" cy="55" r="18" fill="#172231" />
+        <path d="M272 55.5 L277.5 61 L288 49.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g font-family="Inter Variable,Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#4A4D8C" text-anchor="middle">
+        <text x="40" y="100">Back up</text>
+        <text x="120" y="100">Stage</text>
+        <text x="200" y="100">Check</text>
+        <text x="280" y="100">Go live</text>
+      </g>
+    </svg>
+  )}
+</div>
