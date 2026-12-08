@@ -36,10 +36,10 @@ export const assessmentSummary = (d, result) => ({
 });
 
 // Sent to Zen Consulting for every form, so a lead is never lost even if the CRM is unavailable.
-export const notification = (d, result, crmError) => ({
+export const notification = (d, result, crmError, deal) => ({
   subject: `Website ${d.type === "contact" ? "enquiry" : "self-assessment"}: ${d.organisation || d.name}`,
   html: page(
-    (crmError ? `<p style="background:#FBE9E9;padding:12px">This was <strong>not added to Zen CRM</strong> (${escape(crmError)}). Please add it yourself.</p>` : "<p>Added to Zen CRM as a new lead.</p>") +
+    (crmError ? `<p style="background:#FBE9E9;padding:12px">This was <strong>not added to Zen CRM</strong> (${escape(crmError)}). Please add it yourself.</p>` : deal ? `<p>Added to the notes of an existing deal in Zen CRM: <strong>${escape(deal)}</strong>.</p>` : "<p>Added to Zen CRM as a new lead.</p>") +
       rows([
         ["Name", d.name], ["Email", d.email], ["Organisation", d.organisation || "Not given"],
         ...(result

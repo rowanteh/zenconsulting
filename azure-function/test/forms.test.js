@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { handle, crmFields, validate } from "../src/handler.js";
+import { handle, crmFields, findDeal, validate } from "../src/handler.js";
 import { areas, band, score } from "../src/assessment.js";
 import { greeting, notification } from "../src/emails.js";
 import * as site from "../../src/data/assessment.ts";
@@ -11,14 +11,16 @@ const contact = { type: "contact", name: "Ana Smith", email: "ana@example.org", 
 const assessment = { type: "assessment", role: "board", name: "Ana", email: "ana@example.org", consent: "on", website: "", answers: [2, 2, 1, 0, 2, 1, 1, 2, 3, 2] };
 let n = 0;
 
-async function send(body, { fail = [], origin = "https://zenconsulting.co.nz", ip = `10.0.0.${++n}`, method = "POST" } = {}) {
-  const mail = [], items = [], logs = [];
+async function send(body, { fail = [], origin = "https://zenconsulting.co.nz", ip = `10.0.0.${++n}`, method = "POST", deals = [] } = {}) {
+  const mail = [], items = [], logs = [], updates = [];
   const graph = {
+    listItems: async () => { if (fail.includes("lookup")) throw new Error("lookup down"); return deals; },
+    updateListItem: async (_, id, f) => { if (fail.includes("update")) throw new Error("update down"); updates.push({ id, f }); },
     addListItem: async (_, f) => { if (fail.includes("crm")) throw new Error("crm down"); items.push(f); },
     sendMail: async (_, m) => { if (fail.includes(m.to === "owner@example.com" ? "notice" : "reply")) throw new Error("mail down"); mail.push(m); },
   };
   const res = await handle({ method, origin, ip, text: typeof body === "string" ? body : JSON.stringify(body) }, { env, graph, log: (m) => logs.push(m) });
-  return { ...res, mail, items, logs };
+  return { ...res, mail, items, logs, updates };
 }
 
 test("contact form: adds a lead, tells Zen, thanks the visitor", async () => {
@@ -124,4 +126,35 @@ test("names can't carry messages or break email headers", () => {
 test("CRM columns come from settings", () => {
   const f = crmFields(validate(contact).data, undefined, env);
   assert.deepEqual(Object.keys(f).sort(), ["Company", "DealNotes", "ReferralSource", "Stage", "Title"]);
+});
+
+const deal = (id, notes, Outcome = "Open") => ({ id: String(id), fields: { Outcome, DealNotes: notes } });
+test("repeat visitor: adds to the top of the newest open deal, with no second lead", async () => {
+  const deals = [deal(9, "Contact: Ana, ANA@example.org"), { id: "82", fields: { Title: "Acme <1>", Outcome: "Open", DealNotes: "Contact: Ana, ana@example.org\nOrganisation: Acme" } }, deal(90, "Contact: Ana, ana@example.org", "Lost")];
+  for (const form of [contact, assessment]) {
+    const r = await send(form, { deals });
+    assert.equal(r.status, 200);
+    assert.equal(r.items.length, 0);
+    assert.equal(r.updates.length, 1);
+    assert.equal(r.updates[0].id, "82");
+    assert.deepEqual(Object.keys(r.updates[0].f), ["DealNotes"]);
+    assert.match(r.updates[0].f.DealNotes, /^(Website enquiry|AI Self-Assessment): .+ \(\d+ \w+ \d{4}\)\n[\s\S]+\n\nContact: Ana, ana@example.org\nOrganisation: Acme$/);
+    assert.equal(r.mail.length, 2);
+    assert.match(r.mail[0].html, /existing deal in Zen CRM: <strong>Acme &lt;1&gt;</);
+  }
+});
+test("closed deals and similar addresses don't count as the same person", async () => {
+  const deals = [deal(1, "ana@example.org", "Won"), deal(2, "joana@example.org"), deal(3, "ana@example.org.nz"), deal(4, undefined), deal(5, "x.ana@example.org")];
+  assert.equal(findDeal(deals, "ana@example.org", "DealNotes"), undefined);
+  assert.equal((await send(contact, { deals })).items.length, 1);
+  assert.equal(findDeal([deal(6, "Email ana@example.org.")], "ana@example.org", "DealNotes").id, "6");
+  assert.equal(findDeal([deal(7, "a+b@example.org")], "a+b@example.org", "DealNotes").id, "7");
+});
+test("if the lookup or update fails, the lead is still added", async () => {
+  for (const what of ["lookup", "update"]) {
+    const r = await send(contact, { deals: [deal(1, "ana@example.org")], fail: [what] });
+    assert.equal(r.status, 200);
+    assert.equal(r.items.length, 1);
+    assert.ok(!r.logs.join().includes("ana@"));
+  }
 });

@@ -11,17 +11,20 @@ async function token(env) {
   return cached.token;
 }
 
-async function post(env, path, body) {
+async function call(env, method, path, body) {
   const response = await fetch(`https://graph.microsoft.com/v1.0${path}`, {
-    method: "POST",
+    method,
     headers: { Authorization: `Bearer ${await token(env)}`, "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    ...(body && { body: JSON.stringify(body) }),
   });
   if (!response.ok) {
     const code = await response.json().then((e) => e?.error?.code, () => "");
     throw new Error(`Graph ${path.split("/")[1]} failed (${response.status} ${code})`);
   }
+  return response;
 }
+
+const post = (env, path, body) => call(env, "POST", path, body);
 
 export const sendMail = (env, { to, subject, html, replyTo }) =>
   post(env, `/users/${encodeURIComponent(env.MAILBOX)}/sendMail`, {
@@ -35,3 +38,17 @@ export const sendMail = (env, { to, subject, html, replyTo }) =>
   });
 
 export const addListItem = (env, fields) => post(env, `/sites/${env.CRM_SITE_ID}/lists/${env.CRM_LIST_ID}/items`, { fields });
+
+// Every item in the list, as { id, fields }.
+export async function listItems(env) {
+  const items = [];
+  let path = `/sites/${env.CRM_SITE_ID}/lists/${env.CRM_LIST_ID}/items?$expand=fields&$top=200`;
+  while (path) {
+    const page = await (await call(env, "GET", path)).json();
+    items.push(...page.value);
+    path = page["@odata.nextLink"]?.replace("https://graph.microsoft.com/v1.0", "");
+  }
+  return items;
+}
+
+export const updateListItem = (env, id, fields) => call(env, "PATCH", `/sites/${env.CRM_SITE_ID}/lists/${env.CRM_LIST_ID}/items/${id}/fields`, fields);

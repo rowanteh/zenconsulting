@@ -15,6 +15,8 @@ Run the tests with `npm test` in this folder.
 | `CRM_DEFAULTS` | Fixed values: `{"StageLookupId":1,"SourceLookupId":7,"Outcome":"Open"}`. The numbers are Lead in the Stages list and Website in the Sources list |
 | `ALLOWED_ORIGINS` | Optional. Websites allowed to use it, separated by commas |
 
+Someone whose email address is already in an open deal's notes gets a note at the top of that deal, not a second lead. If that check fails, a new lead is added.
+
 The column names above are the real ones in Zen CRM's Deals list. Company is left blank, because it has to match an existing company.
 
 ## In Azure
