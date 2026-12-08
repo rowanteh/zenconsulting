@@ -4,7 +4,7 @@ export const escape = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;
 const bookings = "https://bookings.cloud.microsoft/book/ZenConsultingBookings@zenconsulting.co.nz/"; // same as bookingsUrl in src/data/site.ts
 const page = (html) => `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#393A3A;max-width:600px">${html}</div>`;
 const rows = (list) => `<table style="border-collapse:collapse;font-size:15px">${list.map(([k, v]) => `<tr><td style="padding:6px 18px 6px 0;color:#5B6070;vertical-align:top">${escape(k)}</td><td style="padding:6px 0;color:#172231"><strong>${escape(v)}</strong></td></tr>`).join("")}</table>`;
-const signOff = `<p>Kind regards,<br>Zen Consulting<br><a href="https://zenconsulting.co.nz" style="color:#2E3092">zenconsulting.co.nz</a></p>`;
+const signOff = `<p>Kind regards,<br>Rowan Teh<br><a href="https://zenconsulting.co.nz" style="color:#2E3092">zenconsulting.co.nz</a></p>`;
 
 // Only the first name is used, and only if it looks like one, so nobody can use the form to send messages to strangers.
 export const greeting = (name) => {

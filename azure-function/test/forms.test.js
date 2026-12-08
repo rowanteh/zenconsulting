@@ -4,6 +4,7 @@ import { handle, crmFields, validate } from "../src/handler.js";
 import { areas, band, score } from "../src/assessment.js";
 import { greeting, notification } from "../src/emails.js";
 import * as site from "../../src/data/assessment.ts";
+import { services } from "../../src/data/site.ts";
 
 const env = { MAILBOX: "hello@example.com", NOTIFY: "owner@example.com", CRM_FIELDS: '{"title":"Title","organisation":"Company","notes":"DealNotes"}', CRM_DEFAULTS: '{"Stage":"Lead","ReferralSource":"Website"}' };
 const contact = { type: "contact", name: "Ana Smith", email: "ana@example.org", organisation: "Acme", topic: "AI Build", message: "Hello <b>there</b>", consent: "on", website: "" };
@@ -29,6 +30,8 @@ test("contact form: adds a lead, tells Zen, thanks the visitor", async () => {
   assert.deepEqual(r.mail.map((m) => m.to), ["owner@example.com", "ana@example.org"]);
   assert.equal(r.mail[0].replyTo, "ana@example.org");
   assert.ok(r.mail[0].html.includes("Hello &lt;b&gt;there"));
+  assert.match(r.items[0].DealNotes, /Contact: Ana Smith, ana@example.org\nOrganisation: Acme$/);
+  assert.match(r.mail[1].html, /Kind regards,<br>Rowan Teh</);
   assert.ok(!r.mail[1].html.includes("there"), "the visitor's message is never sent back out");
 });
 
@@ -38,6 +41,8 @@ test("self-assessment: emails the summary", async () => {
   assert.match(r.mail[1].subject, /Building/);
   assert.match(r.mail[1].html, /Where to focus first: Governance/);
   assert.match(r.items[0].DealNotes, /Readiness band: Building/);
+  assert.match(r.items[0].DealNotes, /Organisation: Not given$/);
+  assert.match(r.mail[1].html, /Kind regards,<br>Rowan Teh</);
 });
 
 test("scoring matches the website", () => {
@@ -46,6 +51,10 @@ test("scoring matches the website", () => {
   site.questions.forEach((q, i) => assert.equal(q.area, site.areas[Math.floor(i / 2)].id));
   assert.equal(site.questions.length, 10);
   assert.deepEqual(score(assessment.answers).areas.map((a) => a.percent), [67, 17, 50, 50, 83]);
+});
+
+test("service links in the summary match the website's pages", () => {
+  assert.deepEqual(areas.map((a) => [a.service, a.href]), services.map((s) => [s.name, `https://zenconsulting.co.nz${s.href}`]));
 });
 
 test("CRM down: the lead still reaches Zen, with a warning", async () => {

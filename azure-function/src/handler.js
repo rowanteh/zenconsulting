@@ -49,6 +49,7 @@ export function crmFields(d, result, env) {
       ? [`Answering as: ${d.role === "board" ? "Board director" : "Executive or manager"}`, `Readiness band: ${result.band}`, ...result.areas.map((a) => `${a.name}: ${a.level} (${a.percent}%)`), `Contact: ${d.name}, ${d.email}`].join("\n")
       : [`Help with: ${d.topic}`, "", d.message, "", `Contact: ${d.name}, ${d.email}`].join("\n"),
   };
+  values.notes += `\nOrganisation: ${d.organisation || "Not given"}`;
   const fields = { ...JSON.parse(env.CRM_DEFAULTS || "{}") };
   for (const [key, column] of Object.entries(JSON.parse(env.CRM_FIELDS))) if (values[key]) fields[column] = values[key];
   return fields;
