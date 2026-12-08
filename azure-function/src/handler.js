@@ -55,6 +55,30 @@ export function crmFields(d, result, env) {
   return fields;
 }
 
+// The newest open deal that already has this email address in its notes.
+export function findDeal(items, email, notesColumn) {
+  const escaped = email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const whole = new RegExp(`(?<![\\w.+'-])${escaped}(?![\\w-]|\\.\\w)`, "i");
+  return items.filter((i) => i.fields.Outcome === "Open" && whole.test(i.fields[notesColumn] ?? "")).sort((a, b) => b.id - a.id)[0];
+}
+
+// Someone with an open deal gets a note at the top of it, and its name is returned; anyone else is a new lead.
+async function saveLead(d, result, { env, graph, log, now }) {
+  const fields = crmFields(d, result, env);
+  const { title, notes } = JSON.parse(env.CRM_FIELDS);
+  try {
+    const deal = findDeal(await graph.listItems(env), d.email, notes);
+    if (deal) {
+      const date = new Date(now).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric", timeZone: "Pacific/Auckland" });
+      await graph.updateListItem(env, deal.id, { [notes]: `${fields[title]} (${date})\n${fields[notes]}\n\n${deal.fields[notes]}` });
+      return deal.fields[title] || "Untitled";
+    }
+  } catch (e) {
+    log(`CRM lookup: ${e.message}`); // a duplicate is better than a lost lead
+  }
+  await graph.addListItem(env, fields);
+}
+
 export async function handle({ method, origin, ip, text }, { env, graph, log, now = Date.now() }) {
   const allowed = env.ALLOWED_ORIGINS ? env.ALLOWED_ORIGINS.split(",") : ORIGINS;
   const headers = { Vary: "Origin" };
@@ -87,8 +111,9 @@ export async function handle({ method, origin, ip, text }, { env, graph, log, no
     }
   };
 
-  const crmError = await attempt("CRM", () => graph.addListItem(env, crmFields(data, result, env)));
-  const noticeError = await attempt("Notification", () => graph.sendMail(env, { to: env.NOTIFY || env.MAILBOX, replyTo: data.email, ...notification(data, result, crmError) }));
+  let existing;
+  const crmError = await attempt("CRM", async () => { existing = await saveLead(data, result, { env, graph, log, now }); });
+  const noticeError = await attempt("Notification", () => graph.sendMail(env, { to: env.NOTIFY || env.MAILBOX, replyTo: data.email, ...notification(data, result, crmError, existing) }));
   // Nothing was saved anywhere, so the website must not say it was.
   if (crmError && noticeError) return reply(502, { error: "Not sent" });
 
