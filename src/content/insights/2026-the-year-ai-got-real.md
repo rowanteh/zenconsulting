@@ -1,6 +1,6 @@
 ---
 title: "2026: the year AI got real, and why it changed what I do"
-date: 2027-01-19
+date: 2026-12-09
 category: "AI"
 topics: ["AI"]
 image: "/images/blog/2026-ai-got-real.webp"
@@ -16,7 +16,7 @@ At the start of the year, most of my conversations about AI began with "should w
 
 The numbers back it up. In November, MBIE and Stats NZ reported that 52% of New Zealand businesses are now using AI, with a further 18% planning to. Almost 60% of those using it reported higher worker productivity [(1)](https://www.mbie.govt.nz/about/news/new-zealand-businesses-report-productivity-gains-from-ai). AI is no longer something a few early adopters are trying. It's in the inbox, the contact centre, the finance team and the boardroom.
 
-So, as I start 2027 with a new website and a new set of services, I want to share what 2026 taught me, and why it changed what I do.
+So, as I head into 2027 with a new website and a new set of services, I want to share what 2026 taught me, and why it changed what I do.
 
 ### What I saw in 2026
 
@@ -53,7 +53,7 @@ One thing I hear often is "New Zealand doesn't regulate AI, so we're fine." That
 
 **Parliament has started on AI harms.** In May, the Deepfake Digital Harm and Exploitation Bill passed its first reading with unanimous support and went to select committee [(11)](https://www.odt.co.nz/news/national/deepfake-bill-pases-first-hurdle-rnz). It targets sexualised deepfakes, but it shows Parliament will legislate where AI causes clear harm.
 
-AI policy was a talking point in last year's election, and the settings may well tighten. But everything above applies today.
+AI policy was a talking point in this year's election, and the settings may well tighten. But everything above applies today.
 
 ### Why it changed what I do
 
