@@ -347,7 +347,7 @@ export const servicePages: ServicePage[] = [
       name: "Protecting the data",
       text: "Every change to live data is backed up, staged and checked before it goes live, so building fast never puts your information at risk.",
     },
-    cases: { title: "Tools we have built with AI", items: [caseCards.professionalServices] },
+    cases: { title: "Tools we have built with AI", items: [caseCards.professionalServices, caseCards.website] },
     faqs: [
       { q: "Do we need developers?", a: "Not to get started. You describe what you need in plain words, and we build it with you using AI. Before you rely on the tool, we’ll agree who will look after it. If it needs specialist IT support, we’ll tell you early." },
       { q: "Who owns what we build?", a: "You do. The tool and your data are yours, and we hand over what your team needs to run it. Where possible, we build on platforms you already have, such as Microsoft 365. Any software it runs on stays under that provider’s own licence." },
