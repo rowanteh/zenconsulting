@@ -3,7 +3,7 @@
 Astro site, live since 8 December 2026 (it replaced the old Hugo site). Progress and decisions are in the "Zen Website" project on claude.ai (build-progress.md, website-build-plan.md).
 
 ## Where things are
-- GitHub repo: rowanteh/zenconsulting. This folder is a git worktree of ../zenconsulting, on the `astro-site` branch.
+- GitHub repo: rowanteh/zenconsulting. The site lives in Documents/zen-website, on the `astro-site` branch.
 - `src/pages`: pages. `src/components`, `src/layouts`: shared parts. `src/styles/global.css`: brand colours and shared styles.
 - `src/content`: case studies, insights, privacy policy and terms (wording in markdown).
 - `src/data`: service page wording (`servicePages.ts`), self-assessment questions (`assessment.ts`), links and launch settings (`site.ts`), old-address redirects (`redirects.mjs`).
@@ -39,3 +39,4 @@ GitHub Pages publishes from `main` using GitHub Actions (`.github/workflows/main
 - Say "method", not "framework", for our own methods. ("Framework" is fine for a client's governance framework.)
 - Don't cite Gartner, Datacom, Deloitte, IDC or BoardPro, name Prosci, or mention ISO/IEC 42001.
 - No passwords or keys in this folder.
+- The forms' hidden `website` field is the spam honeypot (`azure-function/src/handler.js`: a filled-in `website` gets a fake success). If a company-website question is ever added to a form, rename the honeypot field in the form and the function in the same release.
