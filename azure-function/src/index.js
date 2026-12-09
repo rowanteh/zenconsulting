@@ -2,6 +2,9 @@
 import { app } from "@azure/functions";
 import { handle } from "./handler.js";
 import * as graph from "./graph.js";
+import { table } from "./table.js";
+
+const limits = table(process.env);
 
 app.http("forms", {
   route: "forms",
@@ -16,7 +19,7 @@ app.http("forms", {
         ip: (request.headers.get("x-forwarded-for") ?? "").split(",").pop().trim().replace(/:\d+$/, ""),
         text: request.method === "POST" ? await request.text() : "",
       },
-      { env: process.env, graph, log: (m) => context.error(m) }
+      { env: process.env, graph, table: limits, log: (m) => context.error(m) }
     );
     return { status: result.status, headers: result.headers, jsonBody: result.body };
   },
