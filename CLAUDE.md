@@ -3,7 +3,7 @@
 Astro site, live since 8 December 2026 (it replaced the old Hugo site). Progress and decisions are in the "Zen Website" project on claude.ai (build-progress.md, website-build-plan.md).
 
 ## Where things are
-- GitHub repo: rowanteh/zenconsulting. This folder is a git worktree of ../zenconsulting, on the `astro-site` branch.
+- GitHub repo: rowanteh/zenconsulting. The site lives in Documents/zen-website, on the `astro-site` branch.
 - `src/pages`: pages. `src/components`, `src/layouts`: shared parts. `src/styles/global.css`: brand colours and shared styles.
 - `src/content`: case studies, insights, privacy policy and terms (wording in markdown).
 - `src/data`: service page wording (`servicePages.ts`), self-assessment questions (`assessment.ts`), links and launch settings (`site.ts`), old-address redirects (`redirects.mjs`).
