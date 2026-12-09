@@ -39,3 +39,4 @@ GitHub Pages publishes from `main` using GitHub Actions (`.github/workflows/main
 - Say "method", not "framework", for our own methods. ("Framework" is fine for a client's governance framework.)
 - Don't cite Gartner, Datacom, Deloitte, IDC or BoardPro, name Prosci, or mention ISO/IEC 42001.
 - No passwords or keys in this folder.
+- The forms' hidden `website` field is the spam honeypot (`azure-function/src/handler.js`: a filled-in `website` gets a fake success). If a company-website question is ever added to a form, rename the honeypot field in the form and the function in the same release.
