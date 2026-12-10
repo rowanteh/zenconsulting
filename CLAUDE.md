@@ -21,10 +21,11 @@ Astro site, live since 8 December 2026 (it replaced the old Hugo site). Progress
 
 ## Releasing
 GitHub Pages publishes from `main` using GitHub Actions (`.github/workflows/main.yml`). **Anything merged into `main` goes live within a minute or so.**
-1. Rowan runs `npm run build`, checks the preview, then commits and pushes `astro-site` in VS Code.
-2. Claude checks `astro-site` on GitHub has his latest commit, and says in plain words what will go live.
-3. On Rowan's OK, Claude opens a pull request from `astro-site` into `main` and merges it. Keep the `astro-site` branch afterwards.
-4. Claude watches the Actions run finish and checks the live site.
+1. Each change starts on a new branch off an up-to-date `main`. Claude creates it and tells Rowan the name.
+2. Rowan previews with `npm run build` / the localhost preview, or Claude does, and Rowan confirms.
+3. Claude pushes the branch, opens a pull request into `main`, says in plain words what will go live, and merges only on Rowan's OK.
+4. After merging, Claude deletes the branch, both locally and on GitHub.
+5. Claude watches the Actions run finish and checks the live site.
 
 - `test` holds the old Hugo site and is retired. Never merge it into `main`: that would publish.
 - `gh-pages` no longer feeds the live site.
