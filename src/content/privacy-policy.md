@@ -52,7 +52,7 @@ If we can keep this unsolicited personal information under applicable law, we wi
 
 #### 5. Collecting through our website and digital platforms
 ##### Website visits
-We don't use analytics or tracking tools on this website. GitHub, which hosts the website, and Microsoft, which runs our forms and booking page, may record technical details such as your IP address to keep their services secure and working. Our forms also use your IP address briefly, without saving it, to limit repeated submissions.
+We don't use analytics or tracking tools on this website. GitHub, which hosts the website, and Microsoft, which runs our forms and booking page, may record technical details such as your IP address to keep their services secure and working. To protect our forms from spam, we keep a coded version of your IP address, made with a secret key, for up to 24 hours. We don't store the address itself, and the coded version is deleted automatically.
 
 Our websites and digital platforms may contain links to websites and digital platforms external to Zen Consulting. We are not responsible for the content or privacy policies that govern these external sites.
 
