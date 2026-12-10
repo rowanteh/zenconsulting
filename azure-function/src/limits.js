@@ -4,7 +4,7 @@
 import { createHmac } from "node:crypto";
 
 export const LIMIT = 5; // forms per address, per hour
-const HOUR = 3600000;
+export const HOUR = 3600000;
 const TRIES = 3;
 
 export const nzDate = (now) => new Date(now).toLocaleDateString("en-CA", { timeZone: "Pacific/Auckland" });

@@ -36,6 +36,8 @@ Kept in the `formlimits` table, so every running copy shares them and they survi
 
 If the table can't be reached, the form still goes through, saved as a deal only, and the notification says so.
 
+**Hourly clean-up** (`src/cleanup.js`, the `cleanup` timer, every hour at minute 7 UTC): deletes `ip` rows whose times are all over an hour old (or unreadable), so no coded address is kept more than about two hours, and `crm` rows more than 30 days before today's NZ date. It decides from `Times` and the RowKey date, not the table's own timestamp. Each delete carries the row's ETag, so a row a form has just updated is left for the next run. It logs one line of counts (`Clean-up: deleted 3 ip, 1 crm; skipped 0; failed 0`), and the status code of any failure, never keys or times.
+
 ## In Azure
 
 Everything is in the `zen-website` resource group (New Zealand North): the function `zen-website-forms` (Flex Consumption, Node 24), storage `zenwebsiteforms`, and logs `zen-website-logs` (30 days, capped at 0.1 GB a day). The budget alert `website-5-a-month` covers the whole subscription.

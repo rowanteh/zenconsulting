@@ -4,7 +4,9 @@ import { handle, validate } from "../src/handler.js";
 import { dealText, forgetRefs, nameKey } from "../src/crm.js";
 import { areas, band, score } from "../src/assessment.js";
 import { greeting, notification } from "../src/emails.js";
-import { nzDate } from "../src/limits.js";
+import { HOUR, nzDate } from "../src/limits.js";
+import { cleanUp, crmCutoff, runCleanUp } from "../src/cleanup.js";
+import { table as tableStore } from "../src/table.js";
 import * as site from "../../src/data/assessment.ts";
 import { services } from "../../src/data/site.ts";
 
@@ -37,8 +39,9 @@ function fakeCrm(seed = {}, fail = []) {
   };
 }
 
-// The formlimits table in memory, with ETags. `before` runs just before a write, to simulate another copy of the function.
-function fakeTable({ down = false, before } = {}) {
+// The formlimits table in memory, with ETags. `before` runs just before a write and `beforeRemove` just before a delete,
+// to simulate another copy of the function. Deleting a RowKey in `failRemove` fails with 503.
+function fakeTable({ down = false, before, beforeRemove, failRemove = [] } = {}) {
   const rows = new Map();
   let tag = 0;
   const conflict = () => Object.assign(new Error("Table PUT failed (412)"), { conflict: true });
@@ -47,6 +50,22 @@ function fakeTable({ down = false, before } = {}) {
     async get(pk, rk) { if (down) throw new Error("Table GET failed (503)"); const r = rows.get(`${pk}|${rk}`); return r ? structuredClone(r) : null; },
     async insert(e) { await before?.(t, e); if (rows.has(`${e.PartitionKey}|${e.RowKey}`)) throw conflict(); rows.set(`${e.PartitionKey}|${e.RowKey}`, { entity: e, etag: `${++tag}` }); },
     async replace(e, etag) { await before?.(t, e); const r = rows.get(`${e.PartitionKey}|${e.RowKey}`); if (!r || r.etag !== etag) throw conflict(); rows.set(`${e.PartitionKey}|${e.RowKey}`, { entity: e, etag: `${++tag}` }); },
+    async query(filter) {
+      if (down) throw Object.assign(new Error("Table GET failed (503)"), { status: 503 });
+      const m = filter.match(/^PartitionKey eq '(\w+)'(?: and RowKey lt '([\d-]+)')?$/);
+      if (!m) throw new Error(`unexpected filter ${filter}`);
+      return [...rows.values()].filter((r) => r.entity.PartitionKey === m[1] && (!m[2] || r.entity.RowKey < m[2])).map((r) => structuredClone(r));
+    },
+    async remove(pk, rk, etag) {
+      await beforeRemove?.(t, pk, rk);
+      if (failRemove.includes(rk)) throw Object.assign(new Error("Table DELETE failed (503)"), { status: 503 });
+      const r = rows.get(`${pk}|${rk}`);
+      if (!r) return "gone";
+      if (r.etag !== etag) return "changed";
+      rows.delete(`${pk}|${rk}`);
+      return "deleted";
+    },
+    seed(pk, rk, fields) { rows.set(`${pk}|${rk}`, { entity: { PartitionKey: pk, RowKey: rk, ...fields }, etag: `${++tag}` }); },
   };
   return t;
 }
@@ -312,5 +331,137 @@ test("table storage down or not set up: the form still gets through, as a deal o
     assert.equal(r.lists.contacts.length, 0);
     assert.match(r.mail[0].html, /limits couldn.*deal only/);
     assert.match(r.logs.join(), /^Limits: /);
+  }
+});
+
+// ---- hourly clean-up of the formlimits table (src/cleanup.js) ----
+const NOW = Date.UTC(2026, 11, 10, 11, 30); // 11:30 UTC on 10 Dec is already 00:30 on 11 Dec in NZ
+const keys = (table) => [...table.rows.keys()].sort();
+const run = async (table, now = NOW) => {
+  const logs = [], errors = [];
+  await runCleanUp(table, now, { log: (m) => logs.push(m), error: (m) => errors.push(m) });
+  return { logs, errors };
+};
+
+test("clean-up: ip rows go when every time is over an hour old, or Times is missing or unreadable", async () => {
+  const table = fakeTable();
+  table.seed("ip", "aa01", { Times: JSON.stringify([NOW - 2 * HOUR, NOW - HOUR]) });
+  table.seed("ip", "aa02", { Times: JSON.stringify([NOW - 3 * HOUR, NOW - HOUR + 1000]) });
+  table.seed("ip", "aa03", {});
+  table.seed("ip", "aa04", { Times: "not json" });
+  table.seed("ip", "aa05", { Times: "[]" });
+  const { counts } = await cleanUp(table, NOW);
+  assert.deepEqual(keys(table), ["ip|aa02"]);
+  assert.deepEqual(counts, { ip: 4, crm: 0, skipped: 0, failed: 0 });
+});
+
+test("clean-up: rows the rate limit writes are kept for the hour, then deleted", async () => {
+  const table = fakeTable();
+  await send(contact, { ip: "203.0.113.7", table, now: NOW });
+  const ipRows = () => keys(table).filter((k) => k.startsWith("ip|")).length;
+  await cleanUp(table, NOW + HOUR - 1);
+  assert.equal(ipRows(), 1);
+  await cleanUp(table, NOW + HOUR);
+  assert.equal(ipRows(), 0);
+});
+
+test("clean-up: crm rows over 30 days before today's NZ date go; 30 days and today stay", async () => {
+  assert.equal(nzDate(NOW), "2026-12-11");
+  assert.equal(crmCutoff(NOW), "2026-11-11");
+  const table = fakeTable();
+  for (const day of ["2026-10-01", "2026-11-10", "2026-11-11", "2026-12-10", "2026-12-11"]) table.seed("crm", day, { Count: 3 });
+  const { counts } = await cleanUp(table, NOW);
+  // By the UTC date (10 Dec), 10 Nov would be exactly 30 days old and kept: the NZ date makes it 31.
+  assert.deepEqual(keys(table), ["crm|2026-11-11", "crm|2026-12-10", "crm|2026-12-11"]);
+  assert.deepEqual(counts, { ip: 0, crm: 2, skipped: 0, failed: 0 });
+  assert.equal(crmCutoff(Date.UTC(2026, 0, 15, 12)), "2025-12-17", "across a year end");
+});
+
+test("clean-up: a row a form changes between the query and the delete is skipped, not deleted", async () => {
+  const table = fakeTable({
+    beforeRemove: async (t, pk, rk) => { if (rk === "bb01") t.seed("ip", "bb01", { Times: JSON.stringify([NOW]) }); },
+  });
+  table.seed("ip", "bb01", { Times: JSON.stringify([NOW - 2 * HOUR]) });
+  table.seed("ip", "bb02", { Times: JSON.stringify([NOW - 2 * HOUR]) });
+  const { counts } = await cleanUp(table, NOW);
+  assert.deepEqual(keys(table), ["ip|bb01"]);
+  assert.deepEqual(counts, { ip: 1, crm: 0, skipped: 1, failed: 0 });
+});
+
+test("clean-up: one failed delete doesn't stop the rest, and is counted and logged by status only", async () => {
+  const table = fakeTable({ failRemove: ["cc02"] });
+  for (const rk of ["cc01", "cc02", "cc03"]) table.seed("ip", rk, { Times: JSON.stringify([NOW - 2 * HOUR]) });
+  table.seed("crm", "2026-09-01", { Count: 1 });
+  const { logs, errors } = await run(table);
+  assert.deepEqual(keys(table), ["ip|cc02"]);
+  assert.deepEqual(logs, ["Clean-up: deleted 2 ip, 1 crm; skipped 0; failed 1"]);
+  assert.deepEqual(errors, ["Clean-up: ip delete failed (503)"]);
+});
+
+test("clean-up: a failed query is counted, and the other partition is still cleaned", async () => {
+  const table = fakeTable();
+  table.seed("crm", "2026-09-01", { Count: 1 });
+  const query = table.query;
+  table.query = async (filter) => { if (filter.includes("'ip'")) throw Object.assign(new Error("x"), { status: 500 }); return query(filter); };
+  const { logs, errors } = await run(table);
+  assert.deepEqual(logs, ["Clean-up: deleted 0 ip, 1 crm; skipped 0; failed 1"]);
+  assert.deepEqual(errors, ["Clean-up: ip query failed (500)"]);
+});
+
+test("clean-up: the log holds counts only, never keys or times", async () => {
+  const table = fakeTable({ failRemove: ["dd02"] });
+  const times = JSON.stringify([NOW - 5 * HOUR]);
+  table.seed("ip", "dd01", { Times: times });
+  table.seed("ip", "dd02", { Times: times });
+  table.seed("crm", "2026-08-15", { Count: 7 });
+  const { logs, errors } = await run(table);
+  const all = [...logs, ...errors].join("\n");
+  for (const secret of ["dd01", "dd02", "2026-08-15", String(NOW - 5 * HOUR)]) assert.ok(!all.includes(secret), secret);
+  assert.match(logs[0], /^Clean-up: deleted \d+ ip, \d+ crm; skipped \d+; failed \d+$/);
+});
+
+test("clean-up: no table set up: one log line, no error thrown", async () => {
+  const { logs, errors } = await run(null);
+  assert.deepEqual([logs, errors], [[], ["Clean-up: LIMITS_TABLE_URL is not set"]]);
+});
+
+test("table storage: query follows continuation pages; deletes carry the ETag; quotes are doubled", async () => {
+  const calls = [];
+  const pages = {
+    "": { rows: ["e1", "e2"], next: "e3" },
+    e3: { rows: ["e3"], next: "e4" },
+    e4: { rows: ["e4"] },
+  };
+  const deletes = { "'q'": 204, e2: 412, e3: 404 };
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    if (url.startsWith("http://identity")) return Response.json({ access_token: "made-up", expires_on: String(Date.now() / 1000 + 3600) });
+    calls.push({ url, method: init.method, headers: init.headers });
+    if (init.method === "DELETE") {
+      const rk = decodeURIComponent(url).match(/RowKey='(.*)'\)$/)[1].replaceAll("''", "'");
+      return new Response(null, { status: deletes[rk] ?? 503 });
+    }
+    const page = pages[new URL(url).searchParams.get("NextRowKey") ?? ""];
+    const headers = page.next ? { "x-ms-continuation-NextPartitionKey": "ip", "x-ms-continuation-NextRowKey": page.next } : {};
+    return Response.json({ value: page.rows.map((rk) => ({ "odata.etag": `W/"${rk}"`, PartitionKey: "ip", RowKey: rk })) }, { headers });
+  };
+  try {
+    const t = tableStore({ LIMITS_TABLE_URL: "https://made-up.table.core.windows.net/", IDENTITY_ENDPOINT: "http://identity", IDENTITY_HEADER: "x" });
+    const rows = await t.query("PartitionKey eq 'ip'");
+    assert.deepEqual(rows.map((r) => [r.entity.RowKey, r.etag]), [["e1", 'W/"e1"'], ["e2", 'W/"e2"'], ["e3", 'W/"e3"'], ["e4", 'W/"e4"']]);
+    assert.ok(!("odata.etag" in rows[0].entity));
+    assert.equal(calls.length, 3);
+    assert.match(calls[1].url, /NextPartitionKey=ip&NextRowKey=e3$/);
+    assert.equal(calls[0].headers.Accept, "application/json;odata=minimalmetadata");
+    assert.equal(await t.remove("ip", "'q'", 'W/"1"'), "deleted");
+    assert.equal(await t.remove("ip", "e2", 'W/"2"'), "changed");
+    assert.equal(await t.remove("ip", "e3", 'W/"3"'), "gone");
+    await assert.rejects(t.remove("ip", "e9", 'W/"9"'), (e) => e.status === 503);
+    await assert.rejects(t.remove("ip", "e9"), /needs an ETag/);
+    const del = calls.find((c) => c.method === "DELETE");
+    assert.equal(decodeURIComponent(del.url), "https://made-up.table.core.windows.net/formlimits(PartitionKey='ip',RowKey='''q''')");
+    assert.equal(del.headers["If-Match"], 'W/"1"');
+  } finally {
+    globalThis.fetch = real;
   }
 });
