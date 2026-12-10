@@ -1,20 +1,27 @@
-// Microsoft Graph, signed in as the function's own managed identity, so there are no passwords or keys to store.
-let cached = { token: "", expires: 0 };
+// Microsoft Graph and Azure Table storage, signed in as the function's own managed identity, so there are no passwords
+// or keys to store.
+const tokens = new Map();
 
-async function token(env) {
-  if (Date.now() < cached.expires) return cached.token;
-  const url = `${env.IDENTITY_ENDPOINT}?resource=${encodeURIComponent("https://graph.microsoft.com")}&api-version=2019-08-01`;
+export async function token(env, resource) {
+  const cached = tokens.get(resource);
+  if (cached && Date.now() < cached.expires) return cached.token;
+  const url = `${env.IDENTITY_ENDPOINT}?resource=${encodeURIComponent(resource)}&api-version=2019-08-01`;
   const response = await fetch(url, { headers: { "X-IDENTITY-HEADER": env.IDENTITY_HEADER } });
   if (!response.ok) throw new Error(`Sign-in failed (${response.status})`);
   const data = await response.json();
-  cached = { token: data.access_token, expires: Number(data.expires_on) * 1000 - 300000 };
-  return cached.token;
+  tokens.set(resource, { token: data.access_token, expires: Number(data.expires_on) * 1000 - 300000 });
+  return data.access_token;
 }
 
 async function call(env, method, path, body) {
   const response = await fetch(`https://graph.microsoft.com/v1.0${path}`, {
     method,
-    headers: { Authorization: `Bearer ${await token(env)}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${await token(env, "https://graph.microsoft.com")}`,
+      "Content-Type": "application/json",
+      // Every filter is on an indexed column; without this header Graph refuses filters on list columns.
+      Prefer: "HonorNonIndexedQueriesWarningMayFailRandomly",
+    },
     ...(body && { body: JSON.stringify(body) }),
   });
   if (!response.ok) {
@@ -24,10 +31,8 @@ async function call(env, method, path, body) {
   return response;
 }
 
-const post = (env, path, body) => call(env, "POST", path, body);
-
 export const sendMail = (env, { to, subject, html, replyTo }) =>
-  post(env, `/users/${encodeURIComponent(env.MAILBOX)}/sendMail`, {
+  call(env, "POST", `/users/${encodeURIComponent(env.MAILBOX)}/sendMail`, {
     message: {
       subject,
       body: { contentType: "HTML", content: html },
@@ -37,18 +42,26 @@ export const sendMail = (env, { to, subject, html, replyTo }) =>
     saveToSentItems: true,
   });
 
-export const addListItem = (env, fields) => post(env, `/sites/${env.CRM_SITE_ID}/lists/${env.CRM_LIST_ID}/items`, { fields });
+// Zen CRM lists, by the names in CRM_LISTS: {"deals":"<list id>","companies":…,"contacts":…,"dealContacts":…,"stages":…,"sources":…}.
+function list(env, name) {
+  const id = JSON.parse(env.CRM_LISTS)[name];
+  if (!id) throw new Error(`CRM_LISTS has no ${name}`);
+  return `/sites/${env.CRM_SITE_ID}/lists/${id}`;
+}
+const fieldsOf = (select) => `$expand=fields($select=${select.join(",")})`;
+const item = (i) => ({ id: Number(i.id), fields: i.fields });
 
-// Every item in the list, as { id, fields }.
-export async function listItems(env) {
-  const items = [];
-  let path = `/sites/${env.CRM_SITE_ID}/lists/${env.CRM_LIST_ID}/items?$expand=fields&$top=200`;
+// Items matching an OData filter on an indexed column (or every item, for the small Stages and Sources lists).
+export async function items(env, name, { filter, select }) {
+  const found = [];
+  let path = `${list(env, name)}/items?${fieldsOf(select)}&$top=200${filter ? `&$filter=${encodeURIComponent(filter)}` : ""}`;
   while (path) {
     const page = await (await call(env, "GET", path)).json();
-    items.push(...page.value);
+    found.push(...page.value.map(item));
     path = page["@odata.nextLink"]?.replace("https://graph.microsoft.com/v1.0", "");
   }
-  return items;
+  return found;
 }
-
-export const updateListItem = (env, id, fields) => call(env, "PATCH", `/sites/${env.CRM_SITE_ID}/lists/${env.CRM_LIST_ID}/items/${id}/fields`, fields);
+export const getItem = async (env, name, id, select) => item(await (await call(env, "GET", `${list(env, name)}/items/${id}?${fieldsOf(select)}`)).json());
+export const addItem = async (env, name, fields) => item(await (await call(env, "POST", `${list(env, name)}/items`, { fields })).json());
+export const updateItem = (env, name, id, fields) => call(env, "PATCH", `${list(env, name)}/items/${id}/fields`, fields);

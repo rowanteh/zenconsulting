@@ -1,20 +1,11 @@
 // Checks each form, adds the lead to Zen CRM, and sends the emails.
 import { score } from "./assessment.js";
 import { assessmentSummary, contactReply, notification } from "./emails.js";
+import { saveLead } from "./crm.js";
+import { capReached, countWrite, tooMany } from "./limits.js";
 
 const ORIGINS = ["https://zenconsulting.co.nz", "https://www.zenconsulting.co.nz"];
 const TOPICS = ["Not sure yet", "AI Process Readiness", "AI Governance", "AI Adoption", "AI Independent Review", "AI Build", "Transformation & ERP"];
-const LIMIT = 5; // forms per address, per hour
-const HOUR = 3600000;
-const recent = new Map();
-
-function tooMany(ip, now) {
-  for (const [key, times] of recent) if (now - times.at(-1) > HOUR) recent.delete(key);
-  const times = (recent.get(ip) ?? []).filter((t) => now - t < HOUR);
-  if (times.length >= LIMIT) return true;
-  recent.set(ip, [...times, now]);
-  return false;
-}
 
 const line = (value, max) => (typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) : "");
 
@@ -38,48 +29,7 @@ export function validate(raw) {
   return { data: d };
 }
 
-// CRM_FIELDS says which Zen CRM column each detail goes in; CRM_DEFAULTS are fixed values, such as the stage and source.
-export function crmFields(d, result, env) {
-  const values = {
-    title: d.type === "contact" ? `Website enquiry: ${d.organisation || d.name}` : `AI Self-Assessment: ${d.organisation || d.name}`,
-    name: d.name,
-    email: d.email,
-    organisation: d.organisation,
-    notes: result
-      ? [`Answering as: ${d.role === "board" ? "Board director" : "Executive or manager"}`, `Readiness band: ${result.band}`, ...result.areas.map((a) => `${a.name}: ${a.level} (${a.percent}%)`), `Contact: ${d.name}, ${d.email}`].join("\n")
-      : [`Help with: ${d.topic}`, "", d.message, "", `Contact: ${d.name}, ${d.email}`].join("\n"),
-  };
-  values.notes += `\nOrganisation: ${d.organisation || "Not given"}`;
-  const fields = { ...JSON.parse(env.CRM_DEFAULTS || "{}") };
-  for (const [key, column] of Object.entries(JSON.parse(env.CRM_FIELDS))) if (values[key]) fields[column] = values[key];
-  return fields;
-}
-
-// The newest open deal that already has this email address in its notes.
-export function findDeal(items, email, notesColumn) {
-  const escaped = email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const whole = new RegExp(`(?<![\\w.+'-])${escaped}(?![\\w-]|\\.\\w)`, "i");
-  return items.filter((i) => i.fields.Outcome === "Open" && whole.test(i.fields[notesColumn] ?? "")).sort((a, b) => b.id - a.id)[0];
-}
-
-// Someone with an open deal gets a note at the top of it, and its name is returned; anyone else is a new lead.
-async function saveLead(d, result, { env, graph, log, now }) {
-  const fields = crmFields(d, result, env);
-  const { title, notes } = JSON.parse(env.CRM_FIELDS);
-  try {
-    const deal = findDeal(await graph.listItems(env), d.email, notes);
-    if (deal) {
-      const date = new Date(now).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric", timeZone: "Pacific/Auckland" });
-      await graph.updateListItem(env, deal.id, { [notes]: `${fields[title]} (${date})\n${fields[notes]}\n\n${deal.fields[notes]}` });
-      return deal.fields[title] || "Untitled";
-    }
-  } catch (e) {
-    log(`CRM lookup: ${e.message}`); // a duplicate is better than a lost lead
-  }
-  await graph.addListItem(env, fields);
-}
-
-export async function handle({ method, origin, ip, text }, { env, graph, log, now = Date.now() }) {
+export async function handle({ method, origin, ip, text }, { env, graph, table, log, now = Date.now() }) {
   const allowed = env.ALLOWED_ORIGINS ? env.ALLOWED_ORIGINS.split(",") : ORIGINS;
   const headers = { Vary: "Origin" };
   if (!allowed.includes(origin)) return { status: 403, headers, body: { error: "Not allowed" } };
@@ -98,7 +48,23 @@ export async function handle({ method, origin, ip, text }, { env, graph, log, no
   if (raw?.website) return reply(200, { ok: true });
   const { data, error } = validate(raw);
   if (error) return reply(400, { error });
-  if (tooMany(ip, now)) return reply(429, { error: "Too many messages" });
+
+  // Limits live in Table storage. If it can't be reached, let the form through (a real enquiry is never refused) but
+  // save the deal only, as when the daily cap is reached.
+  let people = true;
+  let limitNote = "";
+  try {
+    if (!table) throw new Error("LIMITS_TABLE_URL is not set");
+    if (await tooMany(table, env, ip, now)) return reply(429, { error: "Too many messages" });
+    if (await capReached(table, env, now)) {
+      people = false;
+      limitNote = "Today's limit on new Zen CRM contacts and companies from the website was reached, so this was saved as a deal only. Link its contact and company in Zen CRM.";
+    }
+  } catch (e) {
+    log(`Limits: ${e.message}`);
+    people = false;
+    limitNote = "The form limits couldn't be checked, so this was saved as a deal only. Link its contact and company in Zen CRM.";
+  }
 
   const result = data.type === "assessment" ? score(data.answers) : undefined;
   const attempt = async (what, run) => {
@@ -111,9 +77,11 @@ export async function handle({ method, origin, ip, text }, { env, graph, log, no
     }
   };
 
-  let existing;
-  const crmError = await attempt("CRM", async () => { existing = await saveLead(data, result, { env, graph, log, now }); });
-  const noticeError = await attempt("Notification", () => graph.sendMail(env, { to: env.NOTIFY || env.MAILBOX, replyTo: data.email, ...notification(data, result, crmError, existing) }));
+  let saved = {};
+  const crmError = await attempt("CRM", async () => { saved = await saveLead(data, result, { env, graph, log, now, people }); });
+  if (saved.added) await attempt("Limits", () => countWrite(table, now));
+  const warning = [limitNote, saved.warning].filter(Boolean).join(" ");
+  const noticeError = await attempt("Notification", () => graph.sendMail(env, { to: env.NOTIFY || env.MAILBOX, replyTo: data.email, ...notification(data, result, crmError, saved.existing, warning) }));
   // Nothing was saved anywhere, so the website must not say it was.
   if (crmError && noticeError) return reply(502, { error: "Not sent" });
 
