@@ -140,8 +140,8 @@ export const servicePages: ServicePage[] = [
     },
     deliver: {
       title: "Practical governance you can run",
-      // Don't add ISO/IEC 42001 to this note (Rowan asked for it to be removed).
-      note: "Our frameworks are aligned with recognised guidance, including the NZ Public Service AI Framework.",
+      // ISO/IEC 42001 appears only as Rowan's BSI training ("BSI-trained", never "certified"). Keep the NZ Public Service AI Framework sentence as it is.
+      note: "Our frameworks are aligned with recognised guidance, including the NZ Public Service AI Framework. Led by a BSI-trained AI governance practitioner (ISO/IEC 42001 readiness).",
       items: [
         { title: "Board AI briefing & framework", text: "A working session for directors, then a governance framework sized to your organisation." },
         { title: "AI policy & register of use", text: "A clear policy, a register of where AI is used, and a risk register your team maintains." },
@@ -300,7 +300,7 @@ export const servicePages: ServicePage[] = [
     cases: { title: "Independent reviews and governance we have delivered", items: [caseCards.localGovernment, caseCards.forest, caseCards.infrastructure] },
     testimonial: "Chris Blythe",
     faqs: [
-      { q: "Are you independent of AI vendors?", a: "Yes. We don’t sell AI software or take commissions from vendors, so our advice rests on what suits you. We’re certified in Anthropic’s Claude and use it in our own work. If that’s relevant to your review, we’ll say so up front." },
+      { q: "Are you independent of AI vendors?", a: "Yes. We don’t sell AI software or take commissions from vendors, so our advice rests on what suits you. Rowan is Claude certified, and we use Claude in our own work. If that’s relevant to your review, we’ll say so up front." },
       { q: "Can you review a programme already under way?", a: "Yes. We look at where the programme is now: its benefits, risks, plan and who owns what. You get practical recommendations on what to keep, change or stop, while there’s still time to act on them." },
       { q: "How long does a review take?", a: "Reviewing a single business case or vendor usually takes one to two weeks. A programme already under way can take longer, depending on how many people and documents are involved. We’ll agree the scope and timing with you before we start." },
     ],
@@ -318,6 +318,7 @@ export const servicePages: ServicePage[] = [
     points: {
       eyebrow: "We did it ourselves first",
       title: "Our own sales and billing system, built with AI",
+      text: "Built by a Claude-certified practitioner.",
       items: [
         { title: "5 days", text: "from idea to live app." },
         { title: "3,000+", text: "contacts moved across." },

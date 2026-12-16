@@ -16,7 +16,7 @@ Astro site, live since 8 December 2026 (it replaced the old Hugo site). Progress
 - `npm test` in `azure-function`: form tests. Run them after changing `azure-function` or `src/data/assessment.ts`: the scoring must match in both places.
 
 ## How Rowan works
-- Rowan previews and commits in VS Code. He doesn't use GitHub directly: Claude handles pushing, pull requests, merging and checking releases.
+- Rowan previews in VS Code or the browser. Claude commits and pushes (since December 2026 Rowan no longer commits himself), and handles pull requests, merging and checking releases. Rowan doesn't use GitHub directly.
 - Explain git and GitHub in plain language.
 
 ## Releasing
@@ -38,6 +38,7 @@ GitHub Pages publishes from `main` using GitHub Actions (`.github/workflows/main
 - Never change case study or testimonial wording: clients have approved it.
 - Service names: AI Process Readiness, AI Governance, AI Adoption, AI Independent Review, AI Build. "AI" then a space, never a hyphen. Don't use "assurance".
 - Say "method", not "framework", for our own methods. ("Framework" is fine for a client's governance framework.)
-- Don't cite Gartner, Datacom, Deloitte, IDC or BoardPro, name Prosci, or mention ISO/IEC 42001.
+- Don't cite Gartner, Datacom, Deloitte, IDC or BoardPro, or name Prosci.
+- Rowan's credentials: he is "Claude certified", never "Anthropic certified". His BSI courses (AI Governance & ISO 42001 Readiness; ISO/IEC 22989 Fundamentals of AI) are certificates of completion: write "BSI-trained", never "BSI-certified" or "certified in ISO 42001". ISO/IEC 42001 may be mentioned in that context, including on the AI Governance page (this replaced an earlier rule not to mention it, December 2026).
 - No passwords or keys in this folder.
 - The forms' hidden `website` field is the spam honeypot (`azure-function/src/handler.js`: a filled-in `website` gets a fake success). If a company-website question is ever added to a form, rename the honeypot field in the form and the function in the same release.
