@@ -13,10 +13,10 @@ export const areas = [
   },
   {
     name: "People & adoption", service: "AI Adoption", focus: "See how we help your people use AI well, so the change sticks.", href: `${site}/services/ai-adoption/`,
-    steps: ["Agree a simple, shared reason for using AI.", "Build skills on people's real work, not generic training.", "Check how it's going a few weeks after launch, not just on the day."],
+    steps: ["Agree a simple, shared reason for using AI.", "Build skills on people's real work, not generic training.", "Look at how it's going a few weeks after launch, not just on the day."],
   },
   {
-    name: "Review & measurement", service: "AI Independent Review", focus: "See how we help you check the evidence before you commit.", href: `${site}/services/ai-independent-review/`,
+    name: "Review & measurement", service: "AI Independent View", focus: "See how we help you look at the evidence before you commit.", href: `${site}/services/ai-independent-view/`,
     steps: ["Write down what each AI investment is meant to achieve, and how you'll know.", "Ask vendors for evidence, not just a demo.", "Get an independent view before the larger commitments."],
   },
   {

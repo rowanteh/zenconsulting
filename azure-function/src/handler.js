@@ -5,7 +5,9 @@ import { saveLead } from "./crm.js";
 import { capReached, countWrite, tooMany } from "./limits.js";
 
 const ORIGINS = ["https://zenconsulting.co.nz", "https://www.zenconsulting.co.nz"];
-const TOPICS = ["Not sure yet", "AI Process Readiness", "AI Governance", "AI Adoption", "AI Independent Review", "AI Build", "Transformation & ERP"];
+const TOPICS = ["Not sure yet", "AI Process Readiness", "AI Governance", "AI Adoption", "AI Independent View", "AI Build", "Transformation & ERP"];
+// Old topic names still sent by pages cached before a rename, and the name each one has now.
+const OLD_TOPICS = { "AI Independent Review": "AI Independent View" };
 
 const line = (value, max) => (typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) : "");
 
@@ -17,7 +19,8 @@ export function validate(raw) {
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;".]{2,}$/.test(d.email)) return { error: "Email is not valid" };
   if (!raw.consent) return { error: "Consent is missing" };
   if (d.type === "contact") {
-    d.topic = TOPICS.includes(raw.topic) ? raw.topic : TOPICS[0];
+    const topic = Object.hasOwn(OLD_TOPICS, raw.topic) ? OLD_TOPICS[raw.topic] : raw.topic;
+    d.topic = TOPICS.includes(topic) ? topic : TOPICS[0];
     d.message = typeof raw.message === "string" ? raw.message.trim().slice(0, 5000) : "";
     if (!d.message) return { error: "Message is missing" };
   } else {

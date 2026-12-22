@@ -1,7 +1,7 @@
 // Checks the settings at the top of each case study and article file.
 import { z } from "astro/zod";
 
-const service = z.enum(["AI Process Readiness", "AI Governance", "AI Adoption", "AI Independent Review", "AI Build"]);
+const service = z.enum(["AI Process Readiness", "AI Governance", "AI Adoption", "AI Independent View", "AI Build"]);
 
 // Case study text is approved by the clients concerned: do not edit the wording below the settings.
 export const caseStudySchema = z.object({

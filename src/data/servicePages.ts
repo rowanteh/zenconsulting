@@ -68,7 +68,7 @@ export const servicePages: ServicePage[] = [
       title: "Know where AI fits before you buy",
       items: [
         { title: "Where is the waste?", text: "Rework, waiting and duplicate effort, measured." },
-        { title: "What should stay human?", text: "Judgement, relationships and accountability." },
+        { title: "What stays human?", text: "Judgement, relationships and accountability." },
         { title: "Which steps suit AI?", text: "Repetitive, rules-based and high-volume work." },
         { title: "What data do you need?", text: "And whether it is good enough today." },
         { title: "What is it worth?", text: "Time and cost saved, before you invest." },
@@ -100,7 +100,7 @@ export const servicePages: ServicePage[] = [
     testimonial: "Ramesh Vedachalam",
     faqs: [
       { q: "Do we need to be using AI already?", a: "No. It’s often easier to start before you’ve bought anything, because you can fix the process first and then choose the tools that suit it. If you’re already using AI, we’ll look at where it’s helping and where it’s just speeding up a messy process." },
-      { q: "How long does a process review take?", a: "It depends on the size of the process and how many teams are involved. Mapping and reviewing a single process usually takes a day or two. Designing the future process takes longer. We’ll agree the timing with you before we start." },
+      { q: "How long does it take to map a process?", a: "It depends on the size of the process and how many teams are involved. Mapping a single process and finding where it can improve usually takes a day or two. Designing the future process takes longer. We’ll agree the timing with you before we start." },
       { q: "Is this about cutting jobs?", a: "No. It’s about removing rework, waiting and duplicate effort, so your people can spend more time on work that needs their judgement. What you do with the time saved is your decision, and we encourage you to be open with your team about it from the start." },
     ],
     cta: "Ready to find where AI will pay off?",
@@ -132,7 +132,7 @@ export const servicePages: ServicePage[] = [
       text: "AI can lay out the options. Choosing between them, and owning the choice, stays with you.",
       items: [
         { title: "Tools & licences", text: "Which platforms, for whom, at what cost." },
-        { title: "Scope", text: "What AI should and shouldn't touch." },
+        { title: "Scope", text: "Where AI is and isn't used." },
         { title: "Data rules", text: "What data goes where, and what's protected." },
         { title: "Accountability", text: "Who owns each AI-assisted decision." },
         { title: "Board oversight", text: "How AI risk and value reach the board." },
@@ -152,7 +152,7 @@ export const servicePages: ServicePage[] = [
       title: "From first conversation to a working framework",
       items: [
         { title: "Understand your why", text: "Where AI is used today and what you want from it." },
-        { title: "Assess the gaps", text: "Policy, accountability, data and risk." },
+        { title: "Find the gaps", text: "Policy, accountability, data and risk." },
         { title: "Design with you", text: "Right-sized framework, not a generic template." },
         { title: "Embed and hand over", text: "Your team owns and runs it." },
       ],
@@ -166,7 +166,7 @@ export const servicePages: ServicePage[] = [
     testimonial: "Ross McMillan",
     faqs: [
       { q: "Is AI governance a legal requirement in New Zealand?", a: "Not by name: New Zealand has no AI-specific law. But existing laws, such as the Privacy Act 2020, still apply when you use AI. Good governance helps you meet them, and shows customers and insurers that you’re managing the risk. This is general information, not legal advice." },
-      { q: "We're a small to mid-sized organisation. Is this overkill?", a: "It shouldn’t be. For many organisations, a short policy, a list of where AI is used and a one-page board report are enough to start with. We size it to your organisation, so your team can run it without extra staff." },
+      { q: "We're a small to mid-sized organisation. Is this overkill?", a: "No. For many organisations, a short policy, a list of where AI is used and a one-page board report are enough to start with. We size it to your organisation, so your team can run it without extra staff." },
       { q: "How long does it take?", a: "A first version usually takes one to two weeks: a working session with your leaders, then a policy, a register and a board report for you to review. Your team can build on it from there." },
     ],
     cta: "Ready to put AI oversight in place?",
@@ -222,7 +222,7 @@ export const servicePages: ServicePage[] = [
       title: "How we embed new ways of working",
       items: [
         { title: "Understand your why", text: "What success looks like for your people." },
-        { title: "Assess readiness", text: "Skills, culture and current use of AI." },
+        { title: "Gauge readiness", text: "Skills, culture and current use of AI." },
         { title: "Equip and coach", text: "Training, champions and leadership support." },
         { title: "Embed and measure", text: "Your team owns it and keeps improving." },
       ],
@@ -236,22 +236,22 @@ export const servicePages: ServicePage[] = [
     faqs: [
       { q: "Our people are wary of AI. Where do we start?", a: "Start by listening. Wariness usually has a reason, such as worry about jobs, mistakes or privacy. We help leaders give honest answers and be clear about what AI will and won’t be used for. Then we start small, with a task people would be glad to spend less time on." },
       { q: "Do you train staff directly?", a: "Yes. We run hands-on workshops based on your team’s real work, and coach leaders and champions so they can keep supporting others after we’ve gone." },
-      { q: "How long does it take?", a: "Training for one team usually takes a day or two. Building new habits takes longer, so we check in over the following two to three months to see what’s working and what needs more support." },
+      { q: "How long does it take?", a: "Training for one team usually takes a day or two. Building new habits takes longer, so we keep in touch over the following two to three months to see what’s working and what needs more support." },
     ],
     cta: "Ready to help your people adopt AI well?",
   },
   {
-    slug: "ai-independent-review",
-    name: "AI Independent Review",
-    description: "An independent review of AI programmes, vendors and business cases, so decisions rest on evidence, not hype.",
+    slug: "ai-independent-view",
+    name: "AI Independent View",
+    description: "An independent view of AI programmes, vendors and business cases, so decisions rest on evidence, not hype.",
     headline: "A second opinion before you commit.",
-    lede: "An independent review of AI programmes, vendors and business cases, so decisions rest on evidence, not hype.",
+    lede: "An independent view of AI programmes, vendors and business cases, so decisions rest on evidence, not hype.",
     // The design says "quality assurance" here; Rowan avoids "assurance" for liability reasons.
     builtOn: "Built on nearly 30 years’ consulting experience, including independent project governance and quality reviews.",
-    heroCta: "Book a review conversation",
+    heroCta: "Book a conversation",
     panel: {
       kind: "checklist",
-      label: "What we review",
+      label: "What we look at",
       items: [
         { title: "Business cases", text: "Are the benefits realistic and measurable?" },
         { title: "Vendors and solutions", text: "Do the claims hold up for your context?" },
@@ -277,19 +277,19 @@ export const servicePages: ServicePage[] = [
     deliver: {
       title: "Clear findings you can act on",
       items: [
-        { title: "Business case review", text: "A plain-language assessment of benefits, costs and risks." },
-        { title: "Vendor and solution assessment", text: "A structured comparison against your needs, not the sales pitch." },
-        { title: "Programme health check", text: "An independent view of a programme already under way, with practical recommendations." },
+        { title: "Business case view", text: "A plain-language look at benefits, costs and risks." },
+        { title: "Vendor and solution comparison", text: "A structured comparison against your needs, not the sales pitch." },
+        { title: "Programme health check", text: "An independent view of a programme already under way, with practical options." },
       ],
-      note: "Our reviews provide independent advice to inform your decisions.",
+      note: "We give you an independent view to inform your decisions. The decisions stay yours.",
     },
     steps: {
-      title: "How a review works",
+      title: "How it works",
       items: [
         { title: "Agree scope", text: "The decision you need to make." },
-        { title: "Review the evidence", text: "Documents, data and demos." },
+        { title: "Look at the evidence", text: "Documents, data and demos." },
         { title: "Test with stakeholders", text: "Interviews across the business." },
-        { title: "Report and recommend", text: "Findings, risks and next steps." },
+        { title: "Report", text: "Findings, risks and options." },
       ],
     },
     method: {
@@ -297,12 +297,12 @@ export const servicePages: ServicePage[] = [
       name: "Evidence before commitment",
       text: "Test the assumptions while it is still cheap to change course.",
     },
-    cases: { title: "Independent reviews and governance we have delivered", items: [caseCards.localGovernment, caseCards.forest, caseCards.infrastructure] },
+    cases: { title: "Independent views and governance work we have delivered", items: [caseCards.localGovernment, caseCards.forest, caseCards.infrastructure] },
     testimonial: "Chris Blythe",
     faqs: [
-      { q: "Are you independent of AI vendors?", a: "Yes. We don’t sell AI software or take commissions from vendors, so our advice rests on what suits you. Rowan is Claude certified, and we use Claude in our own work. If that’s relevant to your review, we’ll say so up front." },
-      { q: "Can you review a programme already under way?", a: "Yes. We look at where the programme is now: its benefits, risks, plan and who owns what. You get practical recommendations on what to keep, change or stop, while there’s still time to act on them." },
-      { q: "How long does a review take?", a: "Reviewing a single business case or vendor usually takes one to two weeks. A programme already under way can take longer, depending on how many people and documents are involved. We’ll agree the scope and timing with you before we start." },
+      { q: "Are you independent of AI vendors?", a: "Yes. We don’t sell AI software or take commissions from vendors, so our view rests on what suits you. Rowan is Claude certified, and we use Claude in our own work. If that’s relevant to your work with us, we’ll say so up front." },
+      { q: "Can you look at a programme already under way?", a: "Yes. We look at where the programme is now: its benefits, risks, plan and who owns what. You get practical options on what to keep, change or stop, while there’s still time to act on them." },
+      { q: "How long does it take?", a: "Looking at a single business case or vendor usually takes one to two weeks. A programme already under way can take longer, depending on how many people and documents are involved. We’ll agree the scope and timing with you before we start." },
     ],
     cta: "Want an independent view before you commit?",
   },

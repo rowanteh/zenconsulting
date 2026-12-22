@@ -37,4 +37,5 @@ export const redirects = {
   "/search": "/",
   "/en": "/",
   "/thankyou": "/contact/",
+  "/services/ai-independent-review": "/services/ai-independent-view/",
 };

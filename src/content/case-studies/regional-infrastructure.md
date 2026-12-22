@@ -2,7 +2,7 @@
 title: "Regional Infrastructure"
 date: 2022-12-31
 industry: "Energy & utilities"
-services: ["AI Independent Review"]
+services: ["AI Independent View"]
 image: "/images/project/utilities1.webp"
 engagement: "Project governance"
 location: "New Zealand"

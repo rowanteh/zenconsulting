@@ -66,7 +66,7 @@ That gap is where I've found myself fulfilling, and it's become my passion. So I
 - [**AI Process Readiness**](/services/ai-process-readiness/): how to fix your processes before you automate them, and find where AI will genuinely pay off.
 - [**AI Governance**](/services/ai-governance/): how to give your board clear oversight of AI, with the policy and accountability to match New Zealand's rules and ISO/IEC 42001.
 - [**AI Adoption**](/services/ai-adoption/): how to bring your people with you, so AI tools get used well and the change sticks.
-- [**AI Independent Review**](/services/ai-independent-review/): how to test AI programmes, vendors and business cases independently before you commit.
+- [**AI Independent View**](/services/ai-independent-view/): how to test AI programmes, vendors and business cases independently before you commit.
 - [**AI Build**](/services/ai-build/): how to get working business tools in days, not months, through guided build-and-see sessions with your team.
 
 We've also launched a new website, including a free, 5-minute [AI Self-Assessment](/ai-self-assessment/) that shows where your organisation stands and where to start.

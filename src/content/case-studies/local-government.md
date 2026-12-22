@@ -2,7 +2,7 @@
 title: "Local Government"
 date: 2026-08-28
 industry: "Public sector"
-services: ["AI Independent Review", "AI Governance"]
+services: ["AI Independent View", "AI Governance"]
 image: "/images/project/tasman.webp"
 client: "Tasman District Council"
 engagement: "Benefits management"

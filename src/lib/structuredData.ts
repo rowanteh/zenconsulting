@@ -22,7 +22,7 @@ const organisation = {
   url: `${site}/`,
   logo: url("/images/logo.png"),
   image: url("/images/logo.png"),
-  description: "Lean and AI advisory in Aotearoa New Zealand: AI process readiness, governance, adoption, independent review and build.",
+  description: "Lean and AI advisory in Aotearoa New Zealand: AI process readiness, governance, adoption, independent view and build.",
   foundingDate: "2009",
   founder: { "@type": "Person", "@id": founder["@id"], name: founder.name },
   email: contactEmail,

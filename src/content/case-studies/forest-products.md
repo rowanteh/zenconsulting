@@ -2,7 +2,7 @@
 title: "Forest Products"
 date: 2024-05-31
 industry: "Manufacturing"
-services: ["AI Independent Review", "AI Governance"]
+services: ["AI Independent View", "AI Governance"]
 image: "/images/project/lumber.webp"
 client: "Pan Pac Forest Products"
 engagement: "Project governance & QA"

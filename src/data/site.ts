@@ -40,9 +40,9 @@ export const services = [
     summary: "Bring your people with you, so AI tools get used well and the change sticks.",
   },
   {
-    name: "AI Independent Review",
-    href: "/services/ai-independent-review/",
-    summary: "An independent review of AI programmes, vendors and business cases before you commit.",
+    name: "AI Independent View",
+    href: "/services/ai-independent-view/",
+    summary: "An independent view of AI programmes, vendors and business cases before you commit.",
   },
   {
     name: "AI Build",
