@@ -16,7 +16,7 @@ const methods = [
   {
     id: "decide", diagram: "five-ai-decisions", stage: "Set the rules", name: "The five AI decisions",
     text: "AI can lay out the options. Choosing between them, and owning the choice, stays with your leadership.",
-    steps: [["Tools", "Which platforms, for whom, at what cost."], ["Scope", "What AI should and shouldn’t touch."], ["Data rules", "What data goes where, and what’s protected."], ["Accountability", "Who owns each AI-assisted decision."], ["Oversight", "How AI risk and value reach the board."]],
+    steps: [["Tools", "Which platforms, for whom, at what cost."], ["Scope", "Where AI is and isn’t used."], ["Data rules", "What data goes where, and what’s protected."], ["Accountability", "Who owns each AI-assisted decision."], ["Oversight", "How AI risk and value reach the board."]],
     used: "AI Governance", href: service("ai-governance"),
   },
   {
@@ -38,31 +38,31 @@ const methods = [
     used: "AI Adoption", href: service("ai-adoption"),
   },
   {
-    id: "evidence", diagram: "evidence-before-commitment", stage: "Check first", name: "Evidence before commitment",
+    id: "evidence", diagram: "evidence-before-commitment", stage: "Evidence first", name: "Evidence before commitment",
     text: "Test the assumptions while it is still cheap to change course.",
-    steps: [["Scope", "Agree the decision you need to make."], ["Evidence", "Review documents, data and demos."], ["Test", "Check the findings with stakeholders."], ["Recommend", "Clear findings, risks and next steps."]],
-    used: "AI Independent Review", href: service("ai-independent-review"),
+    steps: [["Scope", "Agree the decision you need to make."], ["Evidence", "Look at documents, data and demos."], ["Test", "Test the findings with stakeholders."], ["Report", "Clear findings, risks and options."]],
+    used: "AI Independent View", href: service("ai-independent-view"),
   },
 ] as const;
 
 const journey = [
-  { stage: "Assess", name: "AI Self-Assessment", href: links.assessment, methods: [{ name: "Ten quick questions", href: links.assessment }] },
+  { stage: "Start", name: "AI Self-Assessment", href: links.assessment, methods: [{ name: "Ten quick questions", href: links.assessment }] },
   { stage: "Fix the process", name: "AI Process Readiness", href: service("ai-process-readiness"), methods: [{ name: "Lean before AI", href: "#lean" }] },
   { stage: "Set the rules", name: "AI Governance", href: service("ai-governance"), methods: [{ name: "The five AI decisions", href: "#decide" }] },
   { stage: "Build safely", name: "AI Build", href: service("ai-build"), methods: [{ name: "See it, then decide", href: "#see" }, { name: "Protecting the data", href: "#data" }] },
   { stage: "Bring people along", name: "AI Adoption", href: service("ai-adoption"), methods: [{ name: "Align, equip, sustain", href: "#adopt" }] },
-  { stage: "Check first", name: "AI Independent Review", href: service("ai-independent-review"), methods: [{ name: "Evidence before commitment", href: "#evidence" }] },
+  { stage: "Evidence first", name: "AI Independent View", href: service("ai-independent-view"), methods: [{ name: "Evidence before commitment", href: "#evidence" }] },
 ];
 ---
 
-<BaseLayout title="Our approach" description="Six simple, repeatable methods, one for each stage of your AI journey: fix the process, set the rules, build safely, bring people along, and check before you commit.">
+<BaseLayout title="Our approach" description="Six simple, repeatable methods, one for each stage of your AI journey: fix the process, set the rules, build safely, bring people along, and look at the evidence before you commit.">
   <section class="page-hero">
     <div class="wrap hero-inner">
       <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <span aria-current="page">Our approach</span></nav>
       <div class="hero-copy">
         <span class="eyebrow">Our approach</span>
         <h1>Practical methods, built from real projects</h1>
-        <p class="lede">Simple, repeatable ways of working, one for each stage of your AI journey: fix the process, set the rules, build safely, bring people along, and check before you commit.</p>
+        <p class="lede">Simple, repeatable ways of working, one for each stage of your AI journey: fix the process, set the rules, build safely, bring people along, and look at the evidence before you commit.</p>
       </div>
       <nav class="jumps" aria-label="On this page">
         {methods.map((m) => <a class="card jump" href={`#${m.id}`}><span class="eyebrow">{m.stage}</span><strong>{m.name}</strong></a>)}
@@ -75,7 +75,7 @@ const journey = [
       <div class="head">
         <span class="eyebrow">How it fits together</span>
         <h2 id="journey-title">One journey, a method for each step</h2>
-        <p>Start wherever you are. Each service uses the method built for that stage, so the work connects from first assessment to independent review.</p>
+        <p>Start wherever you are. Each service uses the method built for that stage, so the work connects from your first self-assessment to an independent view.</p>
       </div>
       <ol class="journey">
         {journey.map((j, i) => (

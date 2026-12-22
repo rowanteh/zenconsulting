@@ -2,7 +2,7 @@
 title: "Electricity Utilities Provider"
 date: 2022-12-07
 industry: "Energy & utilities"
-services: ["AI Process Readiness", "AI Independent Review"]
+services: ["AI Process Readiness", "AI Independent View"]
 image: "/images/project/utilities2.webp"
 engagement: "Process excellence & project governance"
 location: "New Zealand"

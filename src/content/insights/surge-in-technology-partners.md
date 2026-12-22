@@ -5,7 +5,7 @@ category: "Technology partners"
 topics: ["Technology partners"]
 image: "/images/blog/alliances.webp"
 summary: "A one-size-fits-all approach to technology partners is no longer the norm. What technology partner alliances are, and how to make them work."
-service: "AI Independent Review"
+service: "AI Independent View"
 serviceTitle: "Choosing technology partners?"
 ---
 

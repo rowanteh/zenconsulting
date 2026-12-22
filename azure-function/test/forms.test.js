@@ -189,6 +189,11 @@ test("names can't carry messages or break email headers", () => {
   const { data } = validate({ ...contact, organisation: "Acme\r\nBcc: x@y.z" });
   assert.ok(!/[\r\n]/.test(notification(data).subject));
 });
+test("contact topics: every service on the website, and the old AI Independent Review name", () => {
+  for (const s of services) assert.equal(validate({ ...contact, topic: s.name }).data.topic, s.name);
+  for (const topic of ["AI Independent View", "AI Independent Review"]) assert.match(dealText(validate({ ...contact, topic }).data).notes, /^Help with: AI Independent View\n/);
+  for (const topic of ["Something else", "toString", "__proto__", undefined]) assert.equal(validate({ ...contact, topic }).data.topic, "Not sure yet");
+});
 test("deal title and notes", () => {
   const t = dealText(validate(contact).data);
   assert.equal(t.title, "Website enquiry: Acme");

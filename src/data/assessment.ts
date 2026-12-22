@@ -19,8 +19,8 @@ export const areas = [
     focus: "See how we help your people use AI well, so the change sticks.",
   },
   {
-    id: "review", name: "Review & measurement", service: "AI Independent Review", href: "/services/ai-independent-review/",
-    focus: "See how we help you check the evidence before you commit.",
+    id: "review", name: "Review & measurement", service: "AI Independent View", href: "/services/ai-independent-view/",
+    focus: "See how we help you look at the evidence before you commit.",
   },
   {
     id: "build", name: "Ability to build", service: "AI Build", href: "/services/ai-build/",
@@ -131,5 +131,5 @@ export function suggest<T extends { percent: number }>(scores: T[]) {
 export const bandText: Record<Band, string> = {
   Exploring: "You’re at the start of your AI journey. The next step is choosing where AI can genuinely help, and agreeing the ground rules before you invest.",
   Building: "You have some good foundations for AI. The next step is making them consistent and well governed, so the value is repeatable.",
-  Scaling: "You have strong foundations for AI. The next step is extending what works, and checking independently that it keeps paying off.",
+  Scaling: "You have strong foundations for AI. The next step is extending what works, and getting an independent view of whether it keeps paying off.",
 };

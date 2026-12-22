@@ -36,7 +36,7 @@ GitHub Pages publishes from `main` using GitHub Actions (`.github/workflows/main
 - Never commit directly to `main`, force-push, or put anything live without Rowan's explicit OK.
 - Don't edit site files unless Rowan asks.
 - Never change case study or testimonial wording: clients have approved it.
-- Service names: AI Process Readiness, AI Governance, AI Adoption, AI Independent Review, AI Build. "AI" then a space, never a hyphen. Don't use "assurance".
+- Service names: AI Process Readiness, AI Governance, AI Adoption, AI Independent View, AI Build. "AI" then a space, never a hyphen. Don't use "assurance".
 - Say "method", not "framework", for our own methods. ("Framework" is fine for a client's governance framework.)
 - Don't cite Gartner, Datacom, Deloitte, IDC or BoardPro, or name Prosci.
 - Rowan's credentials: he is "Claude certified", never "Anthropic certified". His BSI courses (AI Governance & ISO 42001 Readiness; ISO/IEC 22989 Fundamentals of AI) are certificates of completion: write "BSI-trained", never "BSI-certified" or "certified in ISO 42001". ISO/IEC 42001 may be mentioned in that context, including on the AI Governance page (this replaced an earlier rule not to mention it, December 2026).
